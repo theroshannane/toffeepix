@@ -1,0 +1,136 @@
+# ToffeePix behind the server's existing Traefik. Started by deploy/deploy.sh.
+name: uci
+
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+x-app: &app
+  image: uci-app
+  pull_policy: never
+  restart: unless-stopped
+  init: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  env_file: /opt/uci/stack.conf
+  volumes:
+    - /opt/uci/assets:/data/assets
+  logging: *logs
+
+x-app-env: &app-env
+  NODE_ENV: production
+  APP_URL: https://${APP_HOST:?Set APP_HOST}
+  # 1 lets search engines list the site. Turn on once APP_HOST is the public address.
+  ALLOW_INDEXING: ${ALLOW_INDEXING:-0}
+  DATABASE_URL: postgres://uci:${DB_PASSWORD:?Set DB_PASSWORD}@db:5432/uci
+  ASSETS_DIR: /data/assets
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      POSTGRES_USER: uci
+      POSTGRES_DB: uci
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uci -d uci"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *logs
+
+  # Updates the database, then runs jobs. The web app waits for it.
+  worker:
+    <<: *app
+    depends_on:
+      db: { condition: service_healthy }
+    command: ["node", "dist/worker.js"]
+    environment: *app-env
+    mem_limit: 1536m
+    cpus: 2
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/uci-worker) )) -lt 45"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+
+  web:
+    <<: *app
+    depends_on:
+      db: { condition: service_healthy }
+      worker: { condition: service_healthy }
+    command: ["node", "server.js"]
+    environment: *app-env
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3040/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 30s
+    labels:
+      traefik.enable: "true"
+      # Traefik runs on the host, so it can reach this stack's own network. Staying off the
+      # shared one keeps this app away from the other apps' databases.
+      traefik.docker.network: uci_default
+      traefik.http.routers.uci.rule: Host(`${APP_HOST}`)
+      traefik.http.routers.uci.entrypoints: websecure
+      traefik.http.routers.uci.tls: "true"
+      traefik.http.routers.uci.tls.certresolver: letsencrypt
+      traefik.http.services.uci.loadbalancer.server.port: "3040"
+      # Up to three other addresses (www, a second domain, an old one) send visitors to APP_HOST.
+      # One router each, so an address whose DNS is not ready cannot hold up the others' certificates.
+      traefik.http.routers.uci-alias1.rule: Host(`${ALIAS_HOST_1:-alias-1.invalid}`)
+      traefik.http.routers.uci-alias1.entrypoints: websecure
+      traefik.http.routers.uci-alias1.tls: "true"
+      traefik.http.routers.uci-alias1.tls.certresolver: letsencrypt
+      traefik.http.routers.uci-alias1.middlewares: uci-canonical
+      traefik.http.routers.uci-alias2.rule: Host(`${ALIAS_HOST_2:-alias-2.invalid}`)
+      traefik.http.routers.uci-alias2.entrypoints: websecure
+      traefik.http.routers.uci-alias2.tls: "true"
+      traefik.http.routers.uci-alias2.tls.certresolver: letsencrypt
+      traefik.http.routers.uci-alias2.middlewares: uci-canonical
+      traefik.http.routers.uci-alias3.rule: Host(`${ALIAS_HOST_3:-alias-3.invalid}`)
+      traefik.http.routers.uci-alias3.entrypoints: websecure
+      traefik.http.routers.uci-alias3.tls: "true"
+      traefik.http.routers.uci-alias3.tls.certresolver: letsencrypt
+      traefik.http.routers.uci-alias3.middlewares: uci-canonical
+      traefik.http.middlewares.uci-canonical.redirectregex.regex: ^https?://[^/]+/(.*)$$
+      traefik.http.middlewares.uci-canonical.redirectregex.replacement: https://${APP_HOST}/$${1}
+      traefik.http.middlewares.uci-canonical.redirectregex.permanent: "true"
+
+  # A database copy once a day into one of BACKUP_KEEP slots, so the oldest is replaced.
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: uci
+      PGDATABASE: uci
+      PGPASSWORD: ${DB_PASSWORD}
+      KEEP: ${BACKUP_KEEP:-14}
+    volumes:
+      - /opt/uci/backups:/backups
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        umask 077
+        while true; do
+          slot=$$(( $$(date +%s) / 86400 % KEEP ))
+          pg_dump -Fc -f /backups/writing.dump && mv /backups/writing.dump "/backups/uci-$$slot.dump" && echo "backup uci-$$slot.dump"
+          sleep 86400
+        done
+    logging: *logs
+
+volumes:
+  db-data:

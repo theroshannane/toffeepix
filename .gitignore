@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+.data
+coverage
+.env*
+!.env.example
+.DS_Store
+next-env.d.ts
+
+# Logo drafts from ChatGPT, kept local
+brand/logo-concepts-*.png
+
+# Web pages fetched by tools
+.claude-crawl/

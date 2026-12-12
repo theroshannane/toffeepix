@@ -1,0 +1,43 @@
+/** Settings are read when used, so tests can change them. */
+export const env = {
+  get appUrl() { return (process.env.APP_URL ?? "http://localhost:3040").replace(/\/$/, ""); },
+  /** Search engines may list the site. Off until the public address is live. */
+  get allowIndexing() { return process.env.ALLOW_INDEXING === "1"; },
+  get secret() {
+    const value = process.env.APP_SECRET;
+    if (value && value.length >= 32) return value;
+    if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") throw new Error("APP_SECRET must be set to at least 32 characters");
+    return "development-only-secret-not-for-production";
+  },
+  get falKey() { return process.env.FAL_KEY ?? ""; },
+  get geminiKey() { return process.env.GEMINI_API_KEY ?? ""; },
+  get planningModel() { return process.env.GEMINI_PLANNING_MODEL ?? "gemini-4-hydrogen"; },
+  get embeddingModel() { return process.env.GEMINI_EMBEDDING_MODEL ?? "gemini-embedding-001"; },
+  get writingModel() { return process.env.GEMINI_WRITING_MODEL ?? "gemini-3.5-flash-lite"; },
+  /** Sample output, so the product can be tried before a provider key is added. */
+  get sandbox() { return process.env.SANDBOX === "1"; },
+  /** When set, sign-up needs this code. */
+  get inviteCode() { return process.env.INVITE_CODE ?? ""; },
+  /** Google sign-in, from an OAuth client in Google Cloud. Both halves are needed. */
+  get googleClientId() { return process.env.GOOGLE_CLIENT_ID ?? ""; },
+  get googleClientSecret() { return process.env.GOOGLE_CLIENT_SECRET ?? ""; },
+  get hasGoogle() { return this.googleClientId !== "" && this.googleClientSecret !== ""; },
+  /** Needed to join with one of ADMIN_EMAILS, so a guest cannot claim the owner's address. */
+  get ownerCode() { return process.env.OWNER_CODE ?? ""; },
+  get adminEmails() { return (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean); },
+  get razorpayKeyId() { return process.env.RAZORPAY_KEY_ID ?? ""; },
+  get razorpaySecret() { return process.env.RAZORPAY_KEY_SECRET ?? ""; },
+  get razorpayWebhookSecret() { return process.env.RAZORPAY_WEBHOOK_SECRET ?? ""; },
+  /** Where password reset emails are sent from: an n8n webhook. */
+  get mailWebhookUrl() { return process.env.MAIL_WEBHOOK_URL ?? ""; },
+  get mailToken() { return process.env.MAIL_TOKEN ?? ""; },
+  /** Shown on the terms and privacy pages. */
+  get contactEmail() { return process.env.CONTACT_EMAIL ?? ""; },
+  get legalName() { return process.env.LEGAL_NAME ?? ""; },
+  get reportToken() { return process.env.REPORT_TOKEN ?? ""; },
+  get assetsDir() { return process.env.ASSETS_DIR ?? ".data/assets"; },
+  /** Refuse new work when the disk has less than this free. */
+  get minFreeGb() { return Number(process.env.MIN_FREE_GB ?? 3); },
+  /** Refuse new work when stored files pass this. */
+  get assetCapGb() { return Number(process.env.ASSET_CAP_GB ?? 8); },
+};
