@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { env } from "@/server/env";
 
 /** Pages anyone can open without an account. Someone's own work never goes in here. */
-const PUBLIC_PAGES = ["", "/pricing", "/create", "/motion", "/film", "/sound", "/designs", "/objects", "/worlds", "/marketing", "/copilot", "/workflows", "/agents", "/templates", "/characters", "/products", "/looks", "/terms", "/privacy"];
+const PUBLIC_PAGES = ["", "/pricing", "/create", "/motion", "/film", "/sound", "/designs", "/objects", "/worlds", "/marketing", "/copilot", "/workflows", "/agents", "/templates", "/characters", "/products", "/looks", "/terms", "/privacy", "/refund-policy", "/contact"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

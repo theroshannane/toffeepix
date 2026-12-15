@@ -26,7 +26,7 @@ const COLUMNS = [
   { title: "Make", links: [{ href: "/create?kind=image", label: "Create image" }, { href: "/create?kind=video", label: "Create video" }, { href: "/film", label: "Short films" }, { href: "/sound", label: "Voices and music" }, { href: "/designs", label: "Posts" }] },
   { title: "Automate", links: [{ href: "/copilot", label: "Copilot" }, { href: "/marketing", label: "Campaigns" }, { href: "/workflows", label: "Workflows" }, { href: "/agents", label: "Agents" }, { href: "/templates", label: "Templates" }] },
   { title: "Kit", links: [{ href: "/characters", label: "Characters" }, { href: "/products", label: "Products" }, { href: "/looks", label: "Looks" }, { href: "/objects", label: "3D objects" }, { href: "/worlds", label: "Worlds" }] },
-  { title: "ToffeePix", links: [{ href: "/pricing", label: "Pricing" }, { href: SOURCE, label: "Source code" }, { href: "/terms", label: "Terms" }, { href: "/privacy", label: "Privacy" }] },
+  { title: "ToffeePix", links: [{ href: "/pricing", label: "Pricing" }, { href: SOURCE, label: "Source code" }, { href: "/terms", label: "Terms" }, { href: "/privacy", label: "Privacy" }, { href: "/refund-policy", label: "Refunds" }, { href: "/contact", label: "Contact" }] },
 ];
 
 export function SiteFooter({ isOpen }: { isOpen: boolean }) {

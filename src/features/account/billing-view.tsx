@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { problem } from "@/client/api";
 import { refreshWork, useBilling, useMe, useUsage } from "@/client/hooks";
 import { Problem, Spinner, useSay } from "@/components/ui";
@@ -51,7 +52,7 @@ export function BillingView() {
 
       <section aria-labelledby="plans" className="mb-12">
         <h2 id="plans" className="text-2xl">Plans</h2>
-        <p className="mt-1 mb-5 text-muted">One payment, 30 days. It does not renew by itself.</p>
+        <p className="mt-1 mb-5 text-muted">One payment, 30 days. It does not renew by itself. Payments are not refunded: <Link href="/refund-policy" className="underline underline-offset-4">refund policy</Link>.</p>
         {!data.isConnected && <p className="mb-5 rounded-2xl border border-warn-line bg-warn-wash px-4 py-3 text-sm text-warn">Payments are not switched on yet.</p>}
         <PlanCards current={me.workspace.plan} action={(id) => id === "free" ? <p className="flex min-h-[44px] items-center justify-center rounded-xl bg-black/25 text-sm text-soft">Included when you join</p> : buyButton(`plan-${id}`, me.workspace.plan === id ? "Buy again" : "Choose", "light")} />
       </section>

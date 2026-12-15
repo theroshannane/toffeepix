@@ -54,8 +54,9 @@ export const env = {
   get mailToken() { return process.env.MAIL_TOKEN ?? ""; },
   /** Google Analytics 4. Loaded only for visitors who say yes. Anything that is not a G- ID turns it off. */
   get gaMeasurementId() { const id = (process.env.GA_MEASUREMENT_ID ?? "").trim(); return isMeasurementId(id) ? id : ""; },
-  /** Shown on the terms and privacy pages. */
+  /** Shown on the legal and contact pages. The phone is left out until it is set. */
   get contactEmail() { return process.env.CONTACT_EMAIL ?? ""; },
+  get contactPhone() { return (process.env.CONTACT_PHONE ?? "").trim(); },
   get legalName() { return process.env.LEGAL_NAME ?? ""; },
   get reportToken() { return process.env.REPORT_TOKEN ?? ""; },
   get assetsDir() { return process.env.ASSETS_DIR ?? ".data/assets"; },
