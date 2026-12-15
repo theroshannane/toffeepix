@@ -1,5 +1,7 @@
+import { generateKeyPairSync } from "node:crypto";
 import { existsSync } from "node:fs";
 import { eq } from "drizzle-orm";
+import { jwtVerify } from "jose";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createAuth } from "@/server/auth";
 import { schema, type Db } from "@/server/db/client";
@@ -167,14 +169,14 @@ describe("joining through a team invite", () => {
     expect(await signUp("other@example.test", { "x-forwarded-for": "198.51.100.4" })).toBe(200);
   });
 
-  test("a Google sign-in makes a new account only when sign-ups are open, or for the owner", async () => {
-    const { mayJoinWithGoogle } = await import("@/server/auth");
+  test("a Google or Apple sign-in makes a new account only when sign-ups are open, or for the owner", async () => {
+    const { mayJoinWithProvider } = await import("@/server/auth");
     vi.stubEnv("ADMIN_EMAILS", "boss@example.test");
     vi.stubEnv("INVITE_CODE", "preview-code");
-    expect(mayJoinWithGoogle("guest@example.test")).toBe(false);
-    expect(mayJoinWithGoogle("Boss@Example.test")).toBe(true);
+    expect(mayJoinWithProvider("guest@example.test")).toBe(false);
+    expect(mayJoinWithProvider("Boss@Example.test")).toBe(true);
     vi.stubEnv("INVITE_CODE", "");
-    expect(mayJoinWithGoogle("guest@example.test")).toBe(true);
+    expect(mayJoinWithProvider("guest@example.test")).toBe(true);
   });
 
   test("Google sign-in is on only when both halves of its key are set", async () => {
@@ -183,6 +185,47 @@ describe("joining through a team invite", () => {
     expect(Object.keys(createAuth(db).options.socialProviders ?? {})).toEqual([]);
     vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
     expect(Object.keys(createAuth(db).options.socialProviders ?? {})).toEqual(["google"]);
+  });
+
+  test("GitHub sign-in is on only when both halves of its key are set, and buttons follow the same settings", async () => {
+    const { env } = await import("@/server/env");
+    vi.stubEnv("GOOGLE_CLIENT_ID", "id.apps.googleusercontent.com");
+    vi.stubEnv("GOOGLE_CLIENT_SECRET", "secret");
+    vi.stubEnv("GITHUB_CLIENT_ID", "Iv1.abc");
+    vi.stubEnv("GITHUB_CLIENT_SECRET", "");
+    expect(Object.keys(createAuth(db).options.socialProviders ?? {})).toEqual(["google"]);
+    expect(env.socialLogins).toEqual(["google"]);
+    vi.stubEnv("GITHUB_CLIENT_SECRET", "secret");
+    expect(Object.keys(createAuth(db).options.socialProviders ?? {})).toEqual(["google", "github"]);
+    expect(env.socialLogins).toEqual(["google", "github"]);
+  });
+
+  test("Apple sign-in is on only when all four of its settings are set, and trusts Apple's return post", async () => {
+    const { privateKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
+    vi.stubEnv("GOOGLE_CLIENT_ID", "");
+    vi.stubEnv("APPLE_CLIENT_ID", "com.example.web");
+    vi.stubEnv("APPLE_TEAM_ID", "TEAM123456");
+    vi.stubEnv("APPLE_KEY_ID", "KEY1234567");
+    vi.stubEnv("APPLE_PRIVATE_KEY", "");
+    expect(Object.keys(createAuth(db).options.socialProviders ?? {})).toEqual([]);
+    vi.stubEnv("APPLE_PRIVATE_KEY", privateKey.export({ type: "pkcs8", format: "pem" }).toString().replace(/\n/g, "\\n"));
+    const options = createAuth(db).options;
+    expect(Object.keys(options.socialProviders ?? {})).toEqual(["apple"]);
+    expect(options.trustedOrigins).toContain("https://appleid.apple.com");
+    expect(String((options.socialProviders as { apple: { clientSecret: string } }).apple.clientSecret).split(".")).toHaveLength(3);
+  });
+
+  test("Apple's client secret is an ES256 token for the Services ID that Apple can check", async () => {
+    const { appleClientSecret, applePem } = await import("@/server/apple-secret");
+    const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
+    const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+    const body = pem.split("\n").filter((line) => line && !line.startsWith("-----")).join("");
+    expect(applePem(body)).toBe(pem);
+    const now = Date.UTC(2026, 11, 13);
+    const token = appleClientSecret({ teamId: "TEAM123456", keyId: "KEY1234567", clientId: "com.example.web", privateKey: body }, now);
+    const { payload, protectedHeader } = await jwtVerify(token, publicKey, { issuer: "TEAM123456", audience: "https://appleid.apple.com", subject: "com.example.web", currentDate: new Date(now) });
+    expect(protectedHeader).toEqual({ alg: "ES256", kid: "KEY1234567" });
+    expect(payload.exp! - payload.iat!).toBeLessThanOrEqual(15_777_000);
   });
 
   test("never lets in the owner's address", async () => {

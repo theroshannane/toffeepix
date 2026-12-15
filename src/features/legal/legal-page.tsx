@@ -15,8 +15,8 @@ export function LegalPage({ title, lead, sections }: { title: string; lead: stri
     <>
       <header className="border-b border-line"><div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between px-5 sm:px-8"><Link href="/" aria-label="ToffeePix"><Wordmark /></Link><nav aria-label="Legal" className="flex gap-5 text-sm"><Link href="/terms" className="hover:underline">Terms</Link><Link href="/privacy" className="hover:underline">Privacy</Link></nav></div></header>
       <main className="mx-auto grid max-w-[1080px] gap-x-16 gap-y-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <div className="lg:col-span-2"><h1 className="text-[36px] sm:text-[52px]">{title}</h1><p className="mt-4 max-w-2xl text-lg text-[#475467]">{lead}</p><p className="mt-3 text-sm text-muted">Preview version. Last changed {CHANGED}.</p></div>
-        <nav aria-label="On this page" className="hidden lg:block"><ol className="nums sticky top-8 flex flex-col gap-2 text-sm">{sections.map((s, i) => <li key={s.title}><a href={`#s${i + 1}`} className="text-[#475467] hover:text-ink hover:underline">{i + 1}. {s.title}</a></li>)}</ol></nav>
+        <div className="lg:col-span-2"><h1 className="caps text-[36px] sm:text-[52px]">{title}</h1><p className="mt-4 max-w-2xl text-lg text-soft">{lead}</p><p className="mt-3 text-sm text-muted">Preview version. Last changed {CHANGED}.</p></div>
+        <nav aria-label="On this page" className="hidden lg:block"><ol className="nums sticky top-8 flex flex-col gap-2 text-sm">{sections.map((s, i) => <li key={s.title}><a href={`#s${i + 1}`} className="text-soft hover:text-ink hover:underline">{i + 1}. {s.title}</a></li>)}</ol></nav>
         <div className="flex max-w-2xl flex-col gap-10">
           {sections.map((s, i) => (
             <section key={s.title} id={`s${i + 1}`} aria-labelledby={`t${i + 1}`} className="scroll-mt-8">

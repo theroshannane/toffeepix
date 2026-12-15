@@ -9,7 +9,7 @@ export const APP_ICON = AppWindow;
 
 /** What sort of step it is, by colour. */
 export const TONE: Record<(typeof STEPS)[StepKind]["group"], { chip: string; line: string }> = {
-  Start: { chip: "bg-[#eef2f7] text-[#344054]", line: "#98a2b3" }, Make: { chip: "bg-blue-wash text-blue-deep", line: "#2563eb" }, Decide: { chip: "bg-violet-wash text-violet-deep", line: "#7c3aed" }, Finish: { chip: "bg-green-wash text-green-deep", line: "#16a34a" },
+  Start: { chip: "bg-raised text-soft", line: "#98a2b3" }, Make: { chip: "bg-accent-wash text-accent-deep", line: "#2563eb" }, Decide: { chip: "bg-violet-wash text-violet-deep", line: "#7c3aed" }, Finish: { chip: "bg-green-wash text-green-deep", line: "#16a34a" },
 };
 export const toneOf = (kind: StepKind) => TONE[STEPS[kind].group];
 

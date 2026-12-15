@@ -62,7 +62,7 @@ function Studio({ film, edit, make, making }: Props) {
         </div>
         <a href={`/api/v1/films/${film.id}/export`} className="btn btn-plain"><Download size={18} />Download everything</a>
       </div>
-      {film.sample && <p className="mb-5 rounded-2xl border border-[#fde3a7] bg-[#fffaeb] px-4 py-3 text-sm text-[#7a4a05]"><strong className="font-semibold">This is a sample plan.</strong> No AI writing model is connected yet, so the words are placeholders.</p>}
+      {film.sample && <p className="mb-5 rounded-2xl border border-warn-line bg-warn-wash px-4 py-3 text-sm text-warn"><strong className="font-semibold">This is a sample plan.</strong> No AI writing model is connected yet, so the words are placeholders.</p>}
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-5 max-xl:contents">

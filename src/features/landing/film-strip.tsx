@@ -21,7 +21,7 @@ export function FilmStrip() {
                 <img src={s.src} alt="" width={640} height={400} loading="lazy" className="h-32 w-full object-cover sm:h-52" />
                 <span className="nums absolute inset-x-0 top-0 flex justify-between bg-[linear-gradient(180deg,rgb(11_18_32/62%),transparent)] px-3 pt-2 pb-6 text-[13px] font-medium text-white"><span>0{i + 1}</span><span>{s.seconds} s</span></span>
               </span>
-              <span className={`flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] leading-tight ${s.line ? "bg-blue-wash text-blue-deep" : "bg-white/60 max-sm:invisible"}`}>{s.line && <><Mic size={13} className="shrink-0" aria-hidden="true" />{s.line}</>}</span>
+              <span className={`flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] leading-tight ${s.line ? "bg-accent-wash text-accent-deep" : "bg-surface/60 max-sm:invisible"}`}>{s.line && <><Mic size={13} className="shrink-0" aria-hidden="true" />{s.line}</>}</span>
             </li>
           ))}
         </ol>

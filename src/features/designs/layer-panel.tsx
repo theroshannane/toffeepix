@@ -16,8 +16,8 @@ export function PaintPicker({ label, value, style, onChange }: { label: string; 
     <fieldset>
       <legend className="mb-1.5 text-sm font-medium">{label}</legend>
       <div className="flex flex-wrap gap-2">
-        {shown.map((p) => <button key={p.id} type="button" onClick={() => onChange(p.id)} aria-pressed={value === p.id} aria-label={p.name} title={p.name} className="size-9 rounded-full ring-1 ring-black/15 aria-pressed:ring-3 aria-pressed:ring-blue" style={{ background: colorFor(p.id, style) }} />)}
-        <label className={`relative grid size-9 place-items-center overflow-hidden rounded-full text-[11px] ring-1 ring-black/15 ${custom ? "ring-3 ring-blue" : ""}`} style={{ background: custom ? value : "conic-gradient(#e5484d,#f5a524,#46a758,#0091ff,#8e4ec6,#e5484d)" }} title="Any colour"><span className="sr-only">Any colour</span><input type="color" value={custom ? value : "#2563eb"} onChange={(e) => onChange(e.target.value as Paint)} className="absolute inset-0 size-full cursor-pointer opacity-0" /></label>
+        {shown.map((p) => <button key={p.id} type="button" onClick={() => onChange(p.id)} aria-pressed={value === p.id} aria-label={p.name} title={p.name} className="size-9 rounded-full ring-1 ring-black/15 aria-pressed:ring-3 aria-pressed:ring-accent" style={{ background: colorFor(p.id, style) }} />)}
+        <label className={`relative grid size-9 place-items-center overflow-hidden rounded-full text-[11px] ring-1 ring-black/15 ${custom ? "ring-3 ring-accent" : ""}`} style={{ background: custom ? value : "conic-gradient(#e5484d,#f5a524,#46a758,#0091ff,#8e4ec6,#e5484d)" }} title="Any colour"><span className="sr-only">Any colour</span><input type="color" value={custom ? value : "#2563eb"} onChange={(e) => onChange(e.target.value as Paint)} className="absolute inset-0 size-full cursor-pointer opacity-0" /></label>
       </div>
     </fieldset>
   );
@@ -26,7 +26,7 @@ export function PaintPicker({ label, value, style, onChange }: { label: string; 
 interface Props { layer: Layer; style: Style; shownId: string | null; onChange: (change: Partial<Layer>, group?: string) => void; onMove: (by: 1 | -1) => void; onCopy: () => void; onRemove: () => void; writing: Ref<HTMLTextAreaElement> }
 
 function Range({ label, value, min, max, step, show, onChange }: { label: string; value: number; min: number; max: number; step: number; show: string; onChange: (n: number) => void }) {
-  return <label className="block text-sm font-medium"><span className="mb-1 flex justify-between">{label}<span className="nums font-normal text-muted">{show}</span></span><input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-blue" /></label>;
+  return <label className="block text-sm font-medium"><span className="mb-1 flex justify-between">{label}<span className="nums font-normal text-muted">{show}</span></span><input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-accent" /></label>;
 }
 
 function Words({ layer, style, onChange, writing }: Pick<Props, "style" | "onChange" | "writing"> & { layer: TextLayer }) {
@@ -42,8 +42,8 @@ function Words({ layer, style, onChange, writing }: Pick<Props, "style" | "onCha
       <Choice<TextLayer["align"]> label="Line up" value={layer.align} onChange={(align) => onChange({ align })} options={[{ value: "left", label: <AlignLeft size={17} aria-label="Left" /> }, { value: "center", label: <AlignCenter size={17} aria-label="Middle" /> }, { value: "right", label: <AlignRight size={17} aria-label="Right" /> }]} />
       <PaintPicker label="Colour" value={layer.color} style={style} onChange={(color) => onChange({ color }, `color:${layer.id}`)} />
       <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" className="size-[18px] accent-blue" checked={layer.caps ?? false} onChange={(e) => onChange({ caps: e.target.checked })} />Capitals</label>
-        <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" className="size-[18px] accent-blue" checked={layer.fill !== undefined} onChange={(e) => onChange(e.target.checked ? { fill: "accent", pad: 24, radius: 16 } : { fill: undefined, pad: 0 })} />Plate behind</label>
+        <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" className="size-[18px] accent-accent" checked={layer.caps ?? false} onChange={(e) => onChange({ caps: e.target.checked })} />Capitals</label>
+        <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" className="size-[18px] accent-accent" checked={layer.fill !== undefined} onChange={(e) => onChange(e.target.checked ? { fill: "accent", pad: 24, radius: 16 } : { fill: undefined, pad: 0 })} />Plate behind</label>
       </div>
       {layer.fill !== undefined && <PaintPicker label="Plate colour" value={layer.fill} style={style} onChange={(fill) => onChange({ fill }, `fill:${layer.id}`)} />}
     </>

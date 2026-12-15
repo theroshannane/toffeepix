@@ -16,7 +16,7 @@ export function FilmList() {
         {data.map((f) => (
           <li key={f.id}>
             <Link href={`/film/${f.id}`} className="group block">
-              <span className="flex aspect-[21/9] gap-1 overflow-hidden rounded-2xl bg-[#eef2f7] transition-shadow group-hover:shadow-lift">
+              <span className="flex aspect-[21/9] gap-1 overflow-hidden rounded-2xl bg-raised transition-shadow group-hover:shadow-lift">
                 {f.covers.length > 0
                   // eslint-disable-next-line @next/next/no-img-element
                   ? f.covers.map((id) => <img key={id} src={fileUrl(id, 320)} alt="" loading="lazy" className="h-full w-0 min-w-0 flex-1 object-cover" />)

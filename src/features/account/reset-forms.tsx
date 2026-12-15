@@ -6,7 +6,7 @@ import { auth } from "@/client/auth";
 import { Field, Problem, Spinner } from "@/components/ui";
 import { AuthFrame } from "./auth-form";
 
-const BackToSignIn = () => <p className="mt-6 text-sm"><Link href="/sign-in" className="font-medium text-blue-deep underline underline-offset-4">Back to sign in</Link></p>;
+const BackToSignIn = () => <p className="mt-6 text-sm"><Link href="/sign-in" className="font-medium text-accent-deep underline underline-offset-4">Back to sign in</Link></p>;
 
 export function ForgotForm({ canEmail }: { canEmail: boolean }) {
   const [email, setEmail] = useState("");
@@ -55,7 +55,7 @@ export function ResetForm({ token }: { token: string }) {
       <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-4">
         <Field label="New password" hint="10 letters or more">{(ids) => <input {...ids} className="input" type="password" required minLength={10} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
         {error && <Problem>{error}</Problem>}
-        {error && <Link href="/forgot" className="text-sm font-medium text-blue-deep underline underline-offset-4">Ask for a new link</Link>}
+        {error && <Link href="/forgot" className="text-sm font-medium text-accent-deep underline underline-offset-4">Ask for a new link</Link>}
         <button type="submit" disabled={busy} className="btn btn-primary mt-2 min-h-[50px] text-base">{busy && <Spinner label="One moment" />}Save password</button>
       </form>
     </AuthFrame>

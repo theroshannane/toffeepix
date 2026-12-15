@@ -48,10 +48,10 @@ function Spaces({ team }: { team: Team }) {
         {team.spaces.map((s) => (
           <li key={s.id}>
             <button type="button" disabled={s.isCurrent || busy !== ""} onClick={() => go(s.id)} aria-current={s.isCurrent ? "true" : undefined}
-              className={`group flex w-full items-center gap-4 rounded-3xl border p-4 text-left transition-colors ${s.isCurrent ? "border-blue bg-blue-wash" : "border-line bg-white hover:border-field hover:bg-paper"}`}>
-              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-lg font-semibold ${s.isCurrent ? "bg-blue text-white" : "bg-paper text-ink"}`} aria-hidden="true">{s.name.slice(0, 1).toUpperCase() || "W"}</span>
+              className={`group flex w-full items-center gap-4 rounded-3xl border p-4 text-left transition-colors ${s.isCurrent ? "border-accent bg-accent-wash" : "border-line bg-surface hover:border-field hover:bg-paper"}`}>
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-lg font-semibold ${s.isCurrent ? "bg-accent text-canvas" : "bg-paper text-ink"}`} aria-hidden="true">{s.name.slice(0, 1).toUpperCase() || "W"}</span>
               <span className="min-w-0 flex-1"><span className="block truncate font-medium">{s.name}{s.isPersonal && <span className="ml-2 text-[13px] font-normal text-muted">just you</span>}</span><span className="text-[13px] text-muted">{ROLE[s.role].name}</span></span>
-              {s.isCurrent ? <Check size={18} className="text-blue-deep" aria-label="You are here" /> : busy === s.id ? <Spinner label="Moving" /> : <span className="text-sm font-medium text-blue-deep opacity-0 transition-opacity group-hover:opacity-100">Open</span>}
+              {s.isCurrent ? <Check size={18} className="text-accent-deep" aria-label="You are here" /> : busy === s.id ? <Spinner label="Moving" /> : <span className="text-sm font-medium text-accent-deep opacity-0 transition-opacity group-hover:opacity-100">Open</span>}
             </button>
           </li>
         ))}
@@ -86,7 +86,7 @@ function Members({ team }: { team: Team }) {
   return (
     <section aria-labelledby="people" className="mb-12">
       <h2 id="people" className="mb-4 flex items-center gap-2 text-2xl">People <span className="nums text-base font-normal text-muted">{team.members.length}</span></h2>
-      <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+      <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
         {team.members.map((m) => (
           <li key={m.userId} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-paper font-semibold" aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>
@@ -121,11 +121,11 @@ function Invites({ team }: { team: Team }) {
     <section aria-labelledby="invite" className="mb-12">
       <h2 id="invite" className="mb-1 text-2xl">Invite someone</h2>
       <p className="mb-5 text-muted">Each link lets one person in and lasts a week. Send it any way you like.</p>
-      <div className="rounded-[28px] border border-line bg-white p-5">
+      <div className="rounded-[28px] border border-line bg-surface p-5">
         <fieldset className="mb-4 min-w-0"><legend className="mb-2 text-sm font-medium">They join as</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {INVITABLE.filter((r) => r !== "admin" || team.role === "owner").map((r) => (
-              <label key={r} className={`cursor-pointer rounded-2xl border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${role === r ? "border-blue bg-blue-wash" : "border-line hover:bg-paper"}`}>
+              <label key={r} className={`cursor-pointer rounded-2xl border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${role === r ? "border-accent bg-accent-wash" : "border-line hover:bg-paper"}`}>
                 <input type="radio" name="invite-role" value={r} checked={role === r} onChange={() => setRole(r)} className="sr-only" />
                 <span className="block font-medium">{ROLE[r].name}</span><span className="text-[13px] text-muted">{ROLE[r].can}</span>
               </label>

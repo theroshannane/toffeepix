@@ -61,17 +61,17 @@ export function ShareReview({ projectId, assets }: { projectId: string; assets: 
               <ul className="grid max-h-[42vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-5">
                 {shareable.map((a) => (
                   <li key={a.id}>
-                    <label className={`relative block aspect-square cursor-pointer overflow-hidden rounded-2xl border-2 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${picked.has(a.id) ? "border-blue" : "border-transparent"}`}>
+                    <label className={`relative block aspect-square cursor-pointer overflow-hidden rounded-2xl border-2 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${picked.has(a.id) ? "border-accent" : "border-transparent"}`}>
                       <input type="checkbox" className="sr-only" checked={picked.has(a.id)} onChange={() => flip(a.id)} aria-label={a.title} />
                       <Thumb asset={a} />
-                      {picked.has(a.id) && <span className="absolute top-1.5 right-1.5 grid h-6 w-6 place-items-center rounded-full bg-blue text-white"><Check size={14} aria-hidden="true" /></span>}
+                      {picked.has(a.id) && <span className="absolute top-1.5 right-1.5 grid h-6 w-6 place-items-center rounded-full bg-accent text-canvas"><Check size={14} aria-hidden="true" /></span>}
                     </label>
                   </li>
                 ))}
               </ul>
             </fieldset>
             <Field label="A note for them (optional)">{(ids) => <textarea {...ids} className="input" rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="First round of the launch posts. Tell us what to change." />}</Field>
-            <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={mayDownload} onChange={(e) => setMayDownload(e.target.checked)} className="h-5 w-5 accent-blue" />Let them download the files</label>
+            <label className="flex items-center gap-3 text-sm"><input type="checkbox" checked={mayDownload} onChange={(e) => setMayDownload(e.target.checked)} className="h-5 w-5 accent-accent" />Let them download the files</label>
             <button type="submit" className="btn btn-primary" disabled={picked.size === 0 || make.isPending}>{make.isPending && <Spinner label="Making the link" />}Make the link</button>
           </form>
         )}
@@ -85,7 +85,7 @@ function Answers({ shares, assets, onClose }: { shares: ShareLink[]; assets: Ass
   return (
     <section aria-label="What clients said" className="mt-6 grid w-full gap-3">
       {shares.map((s) => (
-        <div key={s.id} className="rounded-3xl border border-line bg-white p-4">
+        <div key={s.id} className="rounded-3xl border border-line bg-surface p-4">
           <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
             <span className="font-medium">Sent {new Date(s.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</span>
             <span className="text-muted">{s.assetIds.length} files, {s.answers.filter((a) => a.verdict === "yes").length} approved</span>

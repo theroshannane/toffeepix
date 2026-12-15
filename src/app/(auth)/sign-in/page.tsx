@@ -11,5 +11,5 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const { next: wanted, error } = await searchParams;
   const next = safeNext(wanted);
   if (await currentUser()) redirect(next);
-  return <AuthForm mode="in" next={next} hasGoogle={env.hasGoogle} problem={error?.slice(0, 60)} />;
+  return <AuthForm mode="in" next={next} socials={env.socialLogins} problem={error?.slice(0, 60)} />;
 }

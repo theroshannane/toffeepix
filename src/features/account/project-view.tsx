@@ -41,15 +41,15 @@ function Head({ project, assets }: { project: Project; assets: Asset[] }) {
   return (
     <div className="mb-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="min-w-0 flex-1 text-[30px] sm:text-[38px]"><input aria-label="Project name" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} onBlur={keepName} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} className="-ml-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-white" /></h1>
+        <h1 className="min-w-0 flex-1 text-[30px] sm:text-[38px]"><input aria-label="Project name" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} onBlur={keepName} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} className="-ml-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-surface" /></h1>
         <div className="flex gap-2">
           <button type="button" onClick={() => save.mutate({ archived: !project.archived })} className="btn btn-plain"><Archive size={18} />{project.archived ? "Reopen" : "Archive"}</button>
           <Link href={`/create?project=${project.id}`} className="btn btn-primary"><Plus size={18} />Make something</Link>
         </div>
       </div>
-      <textarea aria-label="Project notes" value={brief} rows={2} maxLength={4000} placeholder="Add notes for this project" onChange={(e) => setBrief(e.target.value)} onBlur={() => { if (brief.trim() !== project.brief) save.mutate({ brief: brief.trim() }); }} className="mt-1 -ml-2 w-full max-w-2xl resize-none rounded-xl bg-transparent px-2 py-1 text-[#475467] hover:bg-paper focus:bg-white" />
+      <textarea aria-label="Project notes" value={brief} rows={2} maxLength={4000} placeholder="Add notes for this project" onChange={(e) => setBrief(e.target.value)} onBlur={() => { if (brief.trim() !== project.brief) save.mutate({ brief: brief.trim() }); }} className="mt-1 -ml-2 w-full max-w-2xl resize-none rounded-xl bg-transparent px-2 py-1 text-soft hover:bg-paper focus:bg-surface" />
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <label className="flex items-center gap-2 rounded-full border border-line bg-white pl-4 text-sm text-muted focus-within:border-blue">For
+        <label className="flex items-center gap-2 rounded-full border border-line bg-surface pl-4 text-sm text-muted focus-within:border-accent">For
           <input value={who} maxLength={120} placeholder="a client" onChange={(e) => setWho(e.target.value)} onBlur={() => { if (who.trim() !== project.client) save.mutate({ client: who.trim() }); }} className="min-h-[40px] w-40 rounded-full bg-transparent pr-4 text-ink outline-none" />
         </label>
         <ShareReview projectId={project.id} assets={assets} />

@@ -82,7 +82,7 @@ function DeleteAccount({ isOwner }: { isOwner: boolean }) {
           <p>Download anything you want to keep first. Unused credits are lost.</p>
           <Field label="Your password">{(ids) => <input {...ids} className="input" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
           {error && <Problem>{error}</Problem>}
-          <div className="flex gap-2"><button type="submit" disabled={busy || !password} className="btn bg-red-deep text-white">Delete everything</button><button type="button" className="btn btn-quiet" onClick={() => setOpen(false)}>Keep my account</button></div>
+          <div className="flex gap-2"><button type="submit" disabled={busy || !password} className="btn bg-red-deep text-canvas">Delete everything</button><button type="button" className="btn btn-quiet" onClick={() => setOpen(false)}>Keep my account</button></div>
         </form>
       </Dialog>
     </section>

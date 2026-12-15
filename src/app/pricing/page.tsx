@@ -20,27 +20,27 @@ export default async function PricingPage() {
   const buy = isIn ? "/billing" : "/sign-up?next=%2Fbilling";
   return (
     <>
-      <SiteHeader isIn={isIn} />
+      <SiteHeader isIn={isIn} path="/pricing" />
       <main>
-        <section className="mx-auto max-w-[1280px] px-5 pt-14 sm:px-8 sm:pt-20">
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_460px]">
+        <section className="mx-auto max-w-[1600px] px-3 pt-8 sm:px-5 sm:pt-12">
+          <div className="grid items-center gap-10 rounded-[24px] border border-line bg-[radial-gradient(80%_120%_at_50%_-20%,rgb(255_178_31/16%),transparent_60%)] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_460px]">
             <div>
-              <h1 className="text-[clamp(2.4rem,1.3rem+4vw,4.4rem)] leading-[1.04] font-semibold">Pay for what you make, and nothing that fails</h1>
-              <p className="mt-5 max-w-md text-lg text-[#475467]">One credit is worth up to eight tenths of a cent of AI time. You start with {PLANS.free.credits} free, no card. Try the numbers here, or open any studio and see the real price there.</p>
+              <h1 className="caps text-[clamp(2.4rem,1.3rem+3.6vw,4.6rem)]">Pay for what you make,<br /><span className="text-accent">nothing that fails</span></h1>
+              <p className="mt-5 max-w-md text-lg text-soft">One credit is worth up to eight tenths of a cent of AI time. You start with {PLANS.free.credits} free, no card. Try the numbers here, or open any studio and see the real price there.</p>
               <div className="mt-7 flex flex-wrap gap-3"><Link href="/create" className="btn btn-primary min-h-[50px] px-6 text-base">Open a studio</Link><a href="#plans" className="btn btn-plain min-h-[50px] px-6 text-base">See the plans</a></div>
             </div>
             <PriceTry />
           </div>
         </section>
-        <section id="plans" aria-labelledby="plans-title" className="mx-auto max-w-[1280px] scroll-mt-20 px-5 py-24 sm:px-8">
-          <h2 id="plans-title" className="mb-8 text-[34px] sm:text-[44px]">Plans</h2>
-          <PlanCards action={(id) => <Link href={id === "free" ? "/create" : buy} className={`btn w-full ${id === "pro" ? "btn-primary" : "btn-plain text-ink"}`}>{id === "free" ? "Start making" : `Choose ${PLANS[id].name}`}</Link>} />
+        <section id="plans" aria-labelledby="plans-title" className="mx-auto max-w-[1600px] scroll-mt-20 px-3 py-16 sm:px-5">
+          <h2 id="plans-title" className="caps mb-5 text-[26px] sm:text-[34px]">All plans</h2>
+          <PlanCards action={(id) => <Link href={id === "free" ? "/create" : buy} className="btn btn-light w-full">{id === "free" ? "Start making" : `Choose ${PLANS[id].name}`}</Link>} />
           <p className="mt-4 text-sm text-muted">Image and video counts use our standard models.</p>
         </section>
-        <section aria-labelledby="rules" className="bg-paper py-24">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-            <h2 id="rules" className="max-w-xl text-[34px] sm:text-[44px]">How credits work</h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">{RULES.map((r, i) => <li key={r.title} className="border-t-2 border-ink pt-5"><p className="nums text-sm font-semibold text-violet-deep">0{i + 1}</p><h3 className="mt-2 text-2xl">{r.title}</h3><p className="mt-2 max-w-sm text-[#475467]">{r.text}</p></li>)}</ol>
+        <section aria-labelledby="rules" className="pb-8">
+          <div className="mx-auto max-w-[1600px] px-3 sm:px-5">
+            <h2 id="rules" className="caps text-[26px] sm:text-[34px]">How credits work</h2>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">{RULES.map((r, i) => <li key={r.title} className="card p-6"><p className="caps nums text-[40px] text-accent">0{i + 1}</p><h3 className="mt-4 text-[22px]">{r.title}</h3><p className="mt-2 max-w-sm text-soft">{r.text}</p></li>)}</ol>
           </div>
         </section>
       </main>

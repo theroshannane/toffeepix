@@ -20,9 +20,9 @@ function Shapes({ value, onChange }: { value: FormatId; onChange: (id: FormatId)
     <fieldset className="sm:col-span-2">
       <legend className="mb-2 text-sm font-medium">Shape</legend>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">{FORMAT_IDS.map((id) => { const [w, h] = FORMATS[id].size; const k = PREVIEW / Math.max(w, h); return (
-        <label key={id} className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-line px-2 pt-3 pb-2.5 text-center transition-colors hover:border-field has-checked:border-blue has-checked:bg-blue-wash has-focus-visible:outline-2 has-focus-visible:outline-blue">
+        <label key={id} className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-line px-2 pt-3 pb-2.5 text-center transition-colors hover:border-field has-checked:border-accent has-checked:bg-accent-wash has-focus-visible:outline-2 has-focus-visible:outline-accent">
           <input type="radio" name="format" className="peer sr-only" checked={value === id} onChange={() => onChange(id)} />
-          <span className="grid h-10 place-items-center"><span className="rounded-[4px] border-[1.5px] border-[#98a2b3] peer-checked:border-blue" style={{ width: w * k, height: h * k }} /></span><span className="text-[12px] leading-tight font-medium">{FORMATS[id].name}</span>
+          <span className="grid h-10 place-items-center"><span className="rounded-[4px] border-[1.5px] border-white/25 peer-checked:border-accent" style={{ width: w * k, height: h * k }} /></span><span className="text-[12px] leading-tight font-medium">{FORMATS[id].name}</span>
         </label>); })}</div>
     </fieldset>
   );
@@ -61,7 +61,7 @@ export function DesignsView({ start }: { start: { words: string; plan: string; p
   return (
     <>
       <div className="mb-14 grid items-start gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-        <div className="lg:pt-6"><h1 className="text-[34px] sm:text-[46px]">Posts you can still change.</h1><p className="mt-3 max-w-sm text-muted">Say what they are about. You get a whole set, written and laid out in your colours. Every word and picture stays editable.</p></div>
+        <div className="lg:pt-6"><h1 className="caps text-[34px] sm:text-[46px]">Posts you can still change.</h1><p className="mt-3 max-w-sm text-muted">Say what they are about. You get a whole set, written and laid out in your colours. Every word and picture stays editable.</p></div>
         <form className="card grid gap-5 p-5 sm:grid-cols-2 sm:p-6" onSubmit={(e) => { e.preventDefault(); if (!busy) make.mutate(false); }}>
           <Field label="What are they about?" className="sm:col-span-2" hint="Put in any price, date or fact you want on them.">{(ids) => <textarea {...ids} className="input" rows={3} required minLength={6} maxLength={4000} value={form.words} onChange={(e) => set({ words: e.target.value })} placeholder="Our Diwali candle box: six scents, 1,499 rupees, order by 2 November" />}</Field>
           <Shapes value={form.format} onChange={(format) => set({ format })} />

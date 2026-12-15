@@ -58,8 +58,8 @@ export function MaskPainter({ asset, ref, onChange }: { asset: Asset; ref: Ref<M
         <img src={fileUrl(asset.id, 1200)} alt={asset.title} className="block max-h-[62dvh] max-w-full select-none" draggable={false} />
         <canvas ref={canvas} width={Math.min(1200, width)} height={Math.round(Math.min(1200, width) * (height / width))} onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} role="img" aria-label="Brush over the part to change" className="absolute inset-0 size-full cursor-crosshair touch-none opacity-55" />
       </div>
-      <div className="flex flex-wrap items-center gap-4 rounded-full bg-white py-1.5 pr-2 pl-5 shadow-rest">
-        <label className="flex items-center gap-3 text-sm font-medium">Brush<input type="range" min={0.02} max={0.25} step={0.01} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-32 accent-blue" /></label>
+      <div className="flex flex-wrap items-center gap-4 rounded-full bg-surface py-1.5 pr-2 pl-5 shadow-rest">
+        <label className="flex items-center gap-3 text-sm font-medium">Brush<input type="range" min={0.02} max={0.25} step={0.01} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-32 accent-accent" /></label>
         <button type="button" onClick={() => setStrokes((list) => list.slice(0, -1))} disabled={strokes.length === 0} className="btn btn-quiet btn-small"><Undo2 size={16} />Undo</button>
       </div>
     </div>

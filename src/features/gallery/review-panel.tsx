@@ -16,7 +16,7 @@ function Score({ mark }: { mark: Mark }) {
       <div className="flex items-center justify-between gap-3">
         <span className="text-[14px] font-medium">{MARK_LABEL[mark.id]}</span>
         <span className="flex items-center gap-2"><span className="nums text-[13px] text-soft">{mark.score} of {BEST}</span>
-          <span aria-hidden="true" className="flex gap-[3px]">{Array.from({ length: BEST }, (_, i) => <span key={i} className={`h-3.5 w-2 rounded-[3px] ${i < mark.score ? tone(mark.score) : "bg-[#e4e8ee]"}`} />)}</span>
+          <span aria-hidden="true" className="flex gap-[3px]">{Array.from({ length: BEST }, (_, i) => <span key={i} className={`h-3.5 w-2 rounded-[3px] ${i < mark.score ? tone(mark.score) : "bg-raised"}`} />)}</span>
         </span>
       </div>
       <p className="mt-0.5 text-[13px] text-soft">{mark.note}</p>

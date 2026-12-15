@@ -44,7 +44,7 @@ export function ExportMenu({ design, content, page, onClose }: { design: DesignD
   return (
     <Dialog open onClose={onClose} title="Download">
       <ul className="flex flex-col gap-2">{options.map(({ way: id, icon: Icon, title, note }) => (
-        <li key={id}><button type="button" onClick={() => run.mutate(id)} disabled={run.isPending} className="flex w-full items-center gap-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors hover:border-blue hover:bg-blue-wash disabled:opacity-60"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-wash text-blue-deep">{run.isPending && way === id ? <Spinner label="Working" /> : <Icon size={21} />}</span><span><span className="block font-medium">{title}</span><span className="block text-sm text-muted">{note}</span></span></button></li>
+        <li key={id}><button type="button" onClick={() => run.mutate(id)} disabled={run.isPending} className="flex w-full items-center gap-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors hover:border-accent hover:bg-accent-wash disabled:opacity-60"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-wash text-accent-deep">{run.isPending && way === id ? <Spinner label="Working" /> : <Icon size={21} />}</span><span><span className="block font-medium">{title}</span><span className="block text-sm text-muted">{note}</span></span></button></li>
       ))}</ul>
     </Dialog>
   );

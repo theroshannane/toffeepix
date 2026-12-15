@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailResetLink, ownedFiles, removeFiles } from "./account";
+import { currentAppleSecret } from "./apple-secret";
 import { getDb, schema, type Db } from "./db/client";
 import { env } from "./env";
 import { openInvite } from "./invites";
@@ -23,8 +24,8 @@ export function mayJoin(email: string, given: string): boolean {
   return code ? isSame(given.trim(), code) : !isOwner;
 }
 
-/** Whether a Google sign-in may make a new account. Google has checked the address, so the owner needs no code. */
-export function mayJoinWithGoogle(email: string): boolean {
+/** Whether a Google, GitHub or Apple sign-in may make a new account. They have checked the address, so the owner needs no code. */
+export function mayJoinWithProvider(email: string): boolean {
   return env.inviteCode === "" || env.adminEmails.includes(email.trim().toLowerCase());
 }
 
@@ -43,19 +44,25 @@ export function createAuth(db: Db) {
     baseURL: env.appUrl,
     basePath: "/api/auth",
     secret: env.secret,
-    trustedOrigins: [env.appUrl],
+    // Apple sends people back with a form post from its own site.
+    trustedOrigins: env.hasApple ? [env.appUrl, "https://appleid.apple.com"] : [env.appUrl],
     database: drizzleAdapter(db, { provider: "pg", schema: { user: schema.users, session: schema.sessions, account: schema.accounts, verification: schema.verifications } }),
     // Traefik replaces X-Forwarded-For with the real client address.
     advanced: { database: { generateId: "uuid" }, ipAddress: { ipAddressHeaders: ["x-forwarded-for"] } },
-    // Prompts for an account each time, so someone on a shared computer can pick theirs.
-    socialProviders: env.hasGoogle ? { google: { clientId: env.googleClientId, clientSecret: env.googleClientSecret, prompt: "select_account" } } : {},
+    socialProviders: {
+      // Prompts for an account each time, so someone on a shared computer can pick theirs.
+      ...(env.hasGoogle ? { google: { clientId: env.googleClientId, clientSecret: env.googleClientSecret, prompt: "select_account" as const } } : {}),
+      ...(env.hasGithub ? { github: { clientId: env.githubClientId, clientSecret: env.githubClientSecret } } : {}),
+      // Read when used, so the signed secret is renewed while the server runs.
+      ...(env.hasApple ? { apple: { clientId: env.appleClientId, get clientSecret() { return currentAppleSecret(); } } } : {}),
+    },
     databaseHooks: {
       user: {
         create: {
-          // A new account from Google meets the same rules as one from the email form, which checks its own in the hook below.
+          // A new account from Google, GitHub or Apple meets the same rules as one from the email form, which checks its own in the hook below.
           before: async (user, ctx) => {
             if (!ctx?.path?.startsWith("/callback")) return;
-            if (!mayJoinWithGoogle(user.email)) throw new APIError("FORBIDDEN", { code: "INVITE_REQUIRED", message: "ToffeePix is invite only right now." });
+            if (!mayJoinWithProvider(user.email)) throw new APIError("FORBIDDEN", { code: "INVITE_REQUIRED", message: "ToffeePix is invite only right now." });
             await countJoin(db, ctx.headers);
           },
         },

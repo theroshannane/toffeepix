@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { keepDraft } from "@/client/draft";
 import { Dialog, useSay } from "@/components/ui";
 import { PLANS } from "@/lib/plans";
+import type { SocialLogin } from "@/lib/social";
 import { AuthFields } from "./auth-form";
 
 type Mode = "in" | "up";
@@ -14,7 +15,7 @@ type Mode = "in" | "up";
 export const openJoin = (mode: Mode = "up"): void => { window.dispatchEvent(new CustomEvent("uci:join", { cancelable: true, detail: { mode } })); };
 
 /** Sign up or sign in over the page, so the prompt and settings a visitor set up stay where they are. */
-export function JoinDialog({ needsInvite, hasGoogle }: { needsInvite: boolean; hasGoogle: boolean }) {
+export function JoinDialog({ needsInvite, socials }: { needsInvite: boolean; socials: SocialLogin[] }) {
   const [mode, setMode] = useState<Mode | null>(null);
   const [here, setHere] = useState("/");
   const router = useRouter();
@@ -36,8 +37,8 @@ export function JoinDialog({ needsInvite, hasGoogle }: { needsInvite: boolean; h
   return (
     <Dialog open={mode !== null} onClose={() => setMode(null)} title={isNew ? "Sign up free to make it" : "Welcome back"}>
       <p className="-mt-2 mb-6 text-muted">{isNew ? `You start with ${PLANS.free.credits} free credits, no card. What you set up stays on this page.` : "Sign in and carry on where you are."}</p>
-      <AuthFields key={mode ?? "closed"} mode={mode ?? "up"} needsInvite={needsInvite} onDone={done} google={hasGoogle ? { next: here, onLeave: keepDraft } : undefined} />
-      <p className="mt-6 text-sm text-muted">{isNew ? "Already have an account? " : "New here? "}<button type="button" onClick={() => setMode(isNew ? "in" : "up")} className="font-medium text-blue-deep underline underline-offset-4">{isNew ? "Sign in" : "Sign up free"}</button></p>
+      <AuthFields key={mode ?? "closed"} mode={mode ?? "up"} needsInvite={needsInvite} onDone={done} social={{ providers: socials, next: here, onLeave: keepDraft }} />
+      <p className="mt-6 text-sm text-muted">{isNew ? "Already have an account? " : "New here? "}<button type="button" onClick={() => setMode(isNew ? "in" : "up")} className="font-medium text-accent-deep underline underline-offset-4">{isNew ? "Sign in" : "Sign up free"}</button></p>
     </Dialog>
   );
 }

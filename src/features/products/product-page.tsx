@@ -81,7 +81,7 @@ function Loaded({ product }: { product: ProductDetail }) {
               <legend className="mb-2 text-sm font-medium">Photograph it</legend>
               <div className="grid grid-cols-2 gap-2">
                 {SCENES.map((s) => (
-                  <label key={s.id} className="flex cursor-pointer flex-col rounded-2xl border border-line px-3.5 py-2.5 transition-colors hover:border-field has-checked:border-blue has-checked:bg-blue-wash has-focus-visible:outline-2 has-focus-visible:outline-blue">
+                  <label key={s.id} className="flex cursor-pointer flex-col rounded-2xl border border-line px-3.5 py-2.5 transition-colors hover:border-field has-checked:border-accent has-checked:bg-accent-wash has-focus-visible:outline-2 has-focus-visible:outline-accent">
                     <input type="checkbox" className="sr-only" checked={scenes.includes(s.id)} onChange={() => toggle(s.id)} /><span className="text-sm font-medium">{s.name}</span><span className="text-[12px] text-muted">{s.note}</span>
                   </label>
                 ))}

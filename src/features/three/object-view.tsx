@@ -63,8 +63,8 @@ export default function ObjectView({ asset, onCover }: { asset: Asset; onCover?:
         <div className="glass absolute inset-x-0 bottom-2 mx-auto flex w-fit items-center gap-1 rounded-full border p-1">
           <button type="button" onClick={() => turn(-STEP)} aria-label="Turn left" className="btn btn-quiet btn-icon"><RotateCcw size={18} /></button>
           <button type="button" onClick={() => turn(STEP)} aria-label="Turn right" className="btn btn-quiet btn-icon"><RotateCw size={18} /></button>
-          <button type="button" onClick={() => setBright((b) => !b)} aria-pressed={bright} aria-label="Brighter" className="btn btn-quiet btn-icon aria-pressed:bg-blue-wash aria-pressed:text-blue-deep"><SunMedium size={18} /></button>
-          <button type="button" onClick={() => setLines((l) => !l)} aria-pressed={lines} aria-label="Show the lines" className="btn btn-quiet btn-icon aria-pressed:bg-blue-wash aria-pressed:text-blue-deep"><Grid3x3 size={18} /></button>
+          <button type="button" onClick={() => setBright((b) => !b)} aria-pressed={bright} aria-label="Brighter" className="btn btn-quiet btn-icon aria-pressed:bg-accent-wash aria-pressed:text-accent-deep"><SunMedium size={18} /></button>
+          <button type="button" onClick={() => setLines((l) => !l)} aria-pressed={lines} aria-label="Show the lines" className="btn btn-quiet btn-icon aria-pressed:bg-accent-wash aria-pressed:text-accent-deep"><Grid3x3 size={18} /></button>
         </div>
       )}
     </div>

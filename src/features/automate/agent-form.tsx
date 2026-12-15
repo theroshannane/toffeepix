@@ -34,7 +34,7 @@ export function AgentForm({ agent, onClose }: { agent: Agent; onClose: () => voi
         </div>
         <div className="grid content-start gap-5">
           <fieldset><legend className="mb-2 text-sm font-medium">What it may do</legend>
-            <div className="grid gap-px overflow-hidden rounded-2xl border bg-line">{AGENT_TOOL_IDS.map((id) => <label key={id} className="flex cursor-pointer items-center gap-3 bg-white px-4 py-2.5 transition-colors hover:bg-paper has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-blue"><input type="checkbox" className="size-5 accent-blue" checked={form.tools.includes(id)} onChange={() => toggle(id)} /><span className="min-w-0 flex-1 text-sm"><span className="font-medium">{AGENT_TOOLS[id].name}</span> <span className="text-muted">{AGENT_TOOLS[id].about}</span></span></label>)}</div>
+            <div className="grid gap-px overflow-hidden rounded-2xl border bg-line">{AGENT_TOOL_IDS.map((id) => <label key={id} className="flex cursor-pointer items-center gap-3 bg-surface px-4 py-2.5 transition-colors hover:bg-paper has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"><input type="checkbox" className="size-5 accent-accent" checked={form.tools.includes(id)} onChange={() => toggle(id)} /><span className="min-w-0 flex-1 text-sm"><span className="font-medium">{AGENT_TOOLS[id].name}</span> <span className="text-muted">{AGENT_TOOLS[id].about}</span></span></label>)}</div>
           </fieldset>
           {spends && <>
             <div><Choice label="Ask before spending" value={form.asks} onChange={(asks) => set({ asks })} options={ASKS} /><p className="mt-1.5 text-[13px] text-muted">{ASK_NOTE[form.asks]}</p></div>

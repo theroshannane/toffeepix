@@ -35,7 +35,7 @@ export function ReferencePicker({ ids, max, onChange, hint }: Props) {
           <span key={id} className="relative size-14 overflow-hidden rounded-xl bg-paper">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={fileUrl(id, 320)} alt={`Reference ${i + 1}`} className="size-full object-cover" />
-            <button type="button" onClick={() => onChange(ids.filter((x) => x !== id))} aria-label={`Remove reference ${i + 1}`} className="absolute top-0.5 right-0.5 grid size-6 place-items-center rounded-full bg-ink/75 text-white hover:bg-ink"><X size={14} /></button>
+            <button type="button" onClick={() => onChange(ids.filter((x) => x !== id))} aria-label={`Remove reference ${i + 1}`} className="absolute top-0.5 right-0.5 grid size-6 place-items-center rounded-full bg-ink/75 text-canvas hover:bg-ink"><X size={14} /></button>
           </span>
         ))}
         {ids.length < max && <button type="button" onClick={() => setOpen(true)} className="btn btn-plain btn-small"><ImagePlus size={17} />{ids.length === 0 ? "Add a picture" : "Add another"}</button>}
@@ -48,7 +48,7 @@ export function ReferencePicker({ ids, max, onChange, hint }: Props) {
         {library && library.length > 0 && (
           <><h3 className="mt-6 mb-2 text-sm">From your library</h3>
             <div className="grid grid-cols-4 gap-2">{library.slice(0, 24).map((a) => (
-              <button key={a.id} type="button" onClick={() => toggle(a.id)} aria-pressed={ids.includes(a.id)} aria-label={a.title} className="aspect-square overflow-hidden rounded-xl bg-paper aria-pressed:ring-3 aria-pressed:ring-blue">
+              <button key={a.id} type="button" onClick={() => toggle(a.id)} aria-pressed={ids.includes(a.id)} aria-label={a.title} className="aspect-square overflow-hidden rounded-xl bg-paper aria-pressed:ring-3 aria-pressed:ring-accent">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fileUrl(a.id, 320)} alt="" loading="lazy" className="size-full object-cover" />
               </button>

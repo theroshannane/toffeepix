@@ -13,5 +13,5 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     const path = (await headers()).get("x-path") ?? "/home";
     if (!OPEN_PAGES.test(path)) redirect(doorFor(path));
   }
-  return <Providers><Shell isAdmin={who?.isAdmin ?? false} isGuest={!who} needsInvite={env.inviteCode !== ""} hasGoogle={env.hasGoogle}>{children}</Shell></Providers>;
+  return <Providers><Shell isAdmin={who?.isAdmin ?? false} isGuest={!who} needsInvite={env.inviteCode !== ""} socials={env.socialLogins}>{children}</Shell></Providers>;
 }

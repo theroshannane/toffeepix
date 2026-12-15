@@ -71,7 +71,7 @@ function Editor({ flow }: { flow: Workflow }) {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <h1 className="min-w-0 flex-1 basis-60 text-[26px] sm:text-[32px]"><input aria-label="Name of this workflow" value={value.name} maxLength={80} onChange={(e) => change((v) => ({ ...v, name: e.target.value || " " }), "name")} className="-mx-2 w-full rounded-xl px-2 py-1 hover:bg-paper focus:bg-white" /></h1>
+        <h1 className="min-w-0 flex-1 basis-60 text-[26px] sm:text-[32px]"><input aria-label="Name of this workflow" value={value.name} maxLength={80} onChange={(e) => change((v) => ({ ...v, name: e.target.value || " " }), "name")} className="-mx-2 w-full rounded-xl px-2 py-1 hover:bg-paper focus:bg-surface" /></h1>
         <span className="hidden text-[13px] text-muted sm:inline" aria-live="polite">{isSaved ? "Saved" : "Saving"}</span>
         <button type="button" onClick={undo} disabled={!canUndo} aria-label="Undo" className="btn btn-quiet btn-icon"><Undo2 size={19} /></button>
         {asking ? <span className="flex items-center gap-1 text-sm">Delete?<button type="button" onClick={() => remove.mutate()} disabled={remove.isPending} className="btn btn-danger btn-small">Delete</button><button type="button" onClick={() => setAsking(false)} className="btn btn-quiet btn-small">Keep</button></span> : <button type="button" onClick={() => setAsking(true)} aria-label="Delete this workflow" className="btn btn-danger btn-icon"><Trash2 size={18} /></button>}

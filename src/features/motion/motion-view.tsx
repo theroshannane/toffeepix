@@ -39,7 +39,7 @@ export function MotionView({ start }: { start: string | null }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
       <form className="card flex flex-col gap-5 p-5 lg:sticky lg:top-[76px]" onSubmit={(e) => { e.preventDefault(); if (cost?.enough && agreed) make.mutate(); }}>
-        <div><h1 className="text-2xl">Copy a movement</h1><p className="mt-1 text-sm text-muted">{TOOL.about}</p></div>
+        <div><h1 className="caps text-2xl">Copy a movement</h1><p className="mt-1 text-sm text-muted">{TOOL.about}</p></div>
         <div><p className="mb-1.5 text-sm font-medium">Who moves</p><ReferencePicker ids={picture} max={1} onChange={(ids) => { reset(); setPicture(ids); }} hint="One person, whole body in view." /></div>
         <div>
           <p className="mb-1.5 text-sm font-medium">The movement</p>
@@ -48,7 +48,7 @@ export function MotionView({ start }: { start: string | null }) {
         </div>
         <Choice label="Quality" value={quality} onChange={(q) => { reset(); setQuality(q); }} options={[{ value: "economy", label: "Quick" }, { value: "standard", label: "Closer match" }]} />
         <Field label={TOOL.words!.label}>{(ids) => <input {...ids} className="input" maxLength={500} value={words} onChange={(e) => { reset(); setWords(e.target.value); }} placeholder={TOOL.words!.placeholder} />}</Field>
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-blue" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>I have the right to use both the person in the picture and the video.</span></label>
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-accent" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>I have the right to use both the person in the picture and the video.</span></label>
         {price.isError && cost === undefined && <Problem>{problem(price.error)}</Problem>}
         {cost && <Ticket credits={cost.credits} label={`${cost.durationSec} seconds, ${cost.model}`} note={cost.enough ? `Leaves you ${cost.balance - cost.credits} of ${cost.balance}` : `You have ${cost.balance}`} />}
         {make.isError && <Problem>{problem(make.error)}</Problem>}

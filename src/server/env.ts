@@ -1,3 +1,5 @@
+import { SOCIAL_LOGINS, type SocialLogin } from "@/lib/social";
+
 /** Settings are read when used, so tests can change them. */
 export const env = {
   get appUrl() { return (process.env.APP_URL ?? "http://localhost:3040").replace(/\/$/, ""); },
@@ -22,6 +24,19 @@ export const env = {
   get googleClientId() { return process.env.GOOGLE_CLIENT_ID ?? ""; },
   get googleClientSecret() { return process.env.GOOGLE_CLIENT_SECRET ?? ""; },
   get hasGoogle() { return this.googleClientId !== "" && this.googleClientSecret !== ""; },
+  /** GitHub sign-in, from an OAuth app in GitHub's developer settings. Both halves are needed. */
+  get githubClientId() { return process.env.GITHUB_CLIENT_ID ?? ""; },
+  get githubClientSecret() { return process.env.GITHUB_CLIENT_SECRET ?? ""; },
+  get hasGithub() { return this.githubClientId !== "" && this.githubClientSecret !== ""; },
+  /** Sign in with Apple, from a Services ID and a key in Apple Developer. All four are needed. */
+  get appleClientId() { return process.env.APPLE_CLIENT_ID ?? ""; },
+  get appleTeamId() { return process.env.APPLE_TEAM_ID ?? ""; },
+  get appleKeyId() { return process.env.APPLE_KEY_ID ?? ""; },
+  /** The .p8 key: the whole file, or just the base64 between its first and last lines. */
+  get applePrivateKey() { return process.env.APPLE_PRIVATE_KEY ?? ""; },
+  get hasApple() { return [this.appleClientId, this.appleTeamId, this.appleKeyId, this.applePrivateKey].every((value) => value !== ""); },
+  /** The sign-in buttons to show besides email. */
+  get socialLogins(): SocialLogin[] { return SOCIAL_LOGINS.filter((name) => ({ google: this.hasGoogle, github: this.hasGithub, apple: this.hasApple })[name]); },
   /** Needed to join with one of ADMIN_EMAILS, so a guest cannot claim the owner's address. */
   get ownerCode() { return process.env.OWNER_CODE ?? ""; },
   get adminEmails() { return (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean); },

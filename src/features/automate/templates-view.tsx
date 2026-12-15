@@ -32,7 +32,7 @@ function Face({ t, big }: { t: TemplateCard; big?: boolean }) {
     const tools = ((t.content.tools as AgentTool[] | undefined) ?? []).filter((x) => x in AGENT_TOOLS);
     return (
       <span className="flex max-w-full flex-wrap justify-center gap-1.5 px-2">
-        {tools.length === 0 ? <span className="text-sm text-muted">Thinks and writes only</span> : tools.slice(0, big ? 12 : 5).map((x) => <span key={x} className="rounded-full border border-line bg-white px-2.5 py-1 text-[12px] text-soft">{AGENT_TOOLS[x].name}</span>)}
+        {tools.length === 0 ? <span className="text-sm text-muted">Thinks and writes only</span> : tools.slice(0, big ? 12 : 5).map((x) => <span key={x} className="rounded-full border border-line bg-surface px-2.5 py-1 text-[12px] text-soft">{AGENT_TOOLS[x].name}</span>)}
         {!big && tools.length > 5 && <span className="px-1 py-1 text-[12px] text-muted">+{tools.length - 5}</span>}
       </span>
     );
@@ -40,7 +40,7 @@ function Face({ t, big }: { t: TemplateCard; big?: boolean }) {
   const colors = (t.content.colors as string[] | undefined) ?? [];
   return (
     <span className="flex w-full flex-col items-center gap-3 px-6">
-      {colors.length > 0 && <span className="flex h-10 w-full max-w-[220px] overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/8%)]">{colors.map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</span>}
+      {colors.length > 0 && <span className="flex h-10 w-full max-w-[220px] overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/8%)]">{colors.map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</span>}
       <span className={`text-center text-sm text-soft italic ${big ? "" : "line-clamp-2"}`}>{String(t.content.words ?? "")}</span>
     </span>
   );
@@ -131,7 +131,7 @@ function Detail({ id, onClose }: { id: string | null; onClose: () => void }) {
             <form onSubmit={(e: FormEvent) => { e.preventDefault(); rate.mutate(); }} className="grid gap-3 border-t border-line pt-5">
               <fieldset className="min-w-0"><legend className="mb-1 text-sm font-medium">Your rating</legend>
                 <div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => (
-                  <label key={n} className="cursor-pointer rounded-lg p-1 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue"><input type="radio" name="stars" value={n} className="sr-only" checked={stars === n} onChange={() => setStars(n)} aria-label={`${n} ${n === 1 ? "star" : "stars"}`} /><Star size={24} className={n <= stars ? "fill-[#f59e0b] text-[#f59e0b]" : "text-field"} aria-hidden="true" /></label>
+                  <label key={n} className="cursor-pointer rounded-lg p-1 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"><input type="radio" name="stars" value={n} className="sr-only" checked={stars === n} onChange={() => setStars(n)} aria-label={`${n} ${n === 1 ? "star" : "stars"}`} /><Star size={24} className={n <= stars ? "fill-[#f59e0b] text-[#f59e0b]" : "text-field"} aria-hidden="true" /></label>
                 ))}</div>
               </fieldset>
               <Field label="A few words (optional)">{(ids) => <input {...ids} className="input" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} />}</Field>

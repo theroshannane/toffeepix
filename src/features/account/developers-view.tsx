@@ -30,7 +30,7 @@ function CopyBox({ label, value, mono = true }: { label: string; value: string; 
 }
 
 function Code({ children }: { children: string }) {
-  return <pre tabIndex={0} className="overflow-x-auto rounded-2xl bg-ink outline-offset-2 focus-visible:outline-2 focus-visible:outline-blue px-4 py-3 font-mono text-[12.5px] leading-relaxed text-[#e5e7eb]"><code>{children}</code></pre>;
+  return <pre tabIndex={0} className="overflow-x-auto rounded-2xl border border-line bg-[#050506] outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent px-4 py-3 font-mono text-[12.5px] leading-relaxed text-[#e5e7eb]"><code>{children}</code></pre>;
 }
 
 function Section({ id, title, lead, action, children }: { id: string; title: string; lead?: ReactNode; action?: ReactNode; children: ReactNode }) {
@@ -72,7 +72,7 @@ function Keys() {
   return (
     <Section id="keys" title="Keys" lead="A key acts as you, in this workspace. Test keys make free labelled samples, so you can build without spending." action={<button type="button" className="btn btn-primary" onClick={begin}><Plus size={18} />Make a key</button>}>
       {keys.isError ? <Problem>{problem(keys.error)}</Problem> : live.length === 0 ? <p className="rounded-3xl bg-paper px-5 py-4 text-muted">No keys yet.</p> : (
-        <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+        <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
           {live.map((k: DevKey) => (
             <li key={k.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4">
               <KeyRound size={18} className="text-muted" aria-hidden="true" />
@@ -86,7 +86,7 @@ function Keys() {
       <Dialog open={open} onClose={() => setOpen(false)} title={made ? "Your new key" : "Make a key"}>
         {made ? (
           <div className="grid gap-4">
-            <p className="rounded-2xl bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]">Copy it now. It is shown once and never again. Keep it secret, like a password.</p>
+            <p className="rounded-2xl bg-warn-wash px-4 py-3 text-sm text-warn">Copy it now. It is shown once and never again. Keep it secret, like a password.</p>
             <CopyBox label="Key" value={made} />
             <button type="button" className="btn btn-plain" onClick={() => setOpen(false)}>Done</button>
           </div>
@@ -94,7 +94,7 @@ function Keys() {
           <form onSubmit={(e) => { e.preventDefault(); make.mutate(); }} className="grid gap-4">
             <Field label="What it is for">{(ids) => <input {...ids} className="input" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Shop sync" />}</Field>
             <label className="flex items-start gap-3 rounded-2xl border border-line p-4"><input type="checkbox" className="mt-1 h-5 w-5 accent-violet" checked={test} onChange={(e) => setTest(e.target.checked)} /><span><span className="block font-medium">Test key</span><span className="text-sm text-muted">Makes free samples. Turn this off for real work that spends credits.</span></span></label>
-            <label className="flex items-start gap-3 rounded-2xl border border-line p-4"><input type="checkbox" className="mt-1 h-5 w-5 accent-blue" checked={readOnly} onChange={(e) => setReadOnly(e.target.checked)} /><span><span className="block font-medium">Look only</span><span className="text-sm text-muted">Can read projects and files, but cannot make or change anything.</span></span></label>
+            <label className="flex items-start gap-3 rounded-2xl border border-line p-4"><input type="checkbox" className="mt-1 h-5 w-5 accent-accent" checked={readOnly} onChange={(e) => setReadOnly(e.target.checked)} /><span><span className="block font-medium">Look only</span><span className="text-sm text-muted">Can read projects and files, but cannot make or change anything.</span></span></label>
             <button type="submit" className="btn btn-primary" disabled={!name.trim() || make.isPending}>{make.isPending && <Spinner label="Making it" />}Make the key</button>
           </form>
         )}
@@ -107,7 +107,7 @@ function Assistant({ origin }: { origin: string }) {
   const url = `${origin}/api/v1/mcp`;
   return (
     <Section id="assistant" title="Use it from an AI assistant" lead="Claude, ChatGPT, Cursor and other assistants that speak MCP can price, make and check work here, run your workflows and give tasks to your agents.">
-      <div className="grid gap-4 rounded-[28px] border border-line bg-white p-5">
+      <div className="grid gap-4 rounded-[28px] border border-line bg-surface p-5">
         <CopyBox label="Assistant address" value={url} />
         <p className="text-sm text-muted">Add it as a remote server with your key in the Authorization header. For Claude Code:</p>
         <Code>{`claude mcp add --transport http uci-studio ${url} \\\n  --header "Authorization: Bearer uci_test_..."`}</Code>
@@ -138,7 +138,7 @@ function Hooks() {
       {(hooks.data ?? []).length === 0 ? <p className="rounded-3xl bg-paper px-5 py-4 text-muted">{runs ? "No addresses yet." : "Only the owner or an admin can add addresses."}</p> : (
         <ul className="grid gap-3">
           {(hooks.data ?? []).map((h) => (
-            <li key={h.id} className={`rounded-3xl border bg-white p-4 ${h.active ? "border-line" : "border-dashed border-field opacity-70"}`}>
+            <li key={h.id} className={`rounded-3xl border bg-surface p-4 ${h.active ? "border-line" : "border-dashed border-field opacity-70"}`}>
               <div className="flex flex-wrap items-center gap-2"><span className="min-w-0 flex-1 truncate font-mono text-[13px]">{h.url}</span>
                 {runs && <><button type="button" className="btn btn-quiet btn-small" onClick={() => test.mutate(h.id)} disabled={!h.active}><Send size={15} />Test</button><button type="button" className="btn btn-quiet btn-small" onClick={() => flip.mutate(h)}>{h.active ? "Pause" : "Resume"}</button><button type="button" className="btn btn-icon btn-quiet" aria-label="Remove this address" onClick={() => remove.mutate(h.id)}><Trash2 size={16} /></button></>}</div>
               <div className="mt-2 flex flex-wrap gap-1.5">{h.events.map((e) => <span key={e} className="rounded-full bg-paper px-2.5 py-0.5 font-mono text-[12px] text-soft">{e}</span>)}</div>
@@ -159,7 +159,7 @@ function Hooks() {
             <Field label="Address" hint="Must start with https://">{(ids) => <input {...ids} className="input font-mono text-[14px]" type="url" required maxLength={500} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://n8n.example.com/webhook/uci" />}</Field>
             <fieldset className="min-w-0"><legend className="mb-2 text-sm font-medium">Tell it when</legend>
               <div className="grid gap-2">{EVENT_NAMES.map((e) => (
-                <label key={e} className="flex items-start gap-3 rounded-2xl px-1 py-1"><input type="checkbox" className="mt-1 h-[18px] w-[18px] accent-blue" checked={events.has(e)} onChange={() => pick(e)} /><span><span className="font-mono text-[13px]">{e}</span><span className="block text-sm text-muted">{EVENTS[e]}</span></span></label>
+                <label key={e} className="flex items-start gap-3 rounded-2xl px-1 py-1"><input type="checkbox" className="mt-1 h-[18px] w-[18px] accent-accent" checked={events.has(e)} onChange={() => pick(e)} /><span><span className="font-mono text-[13px]">{e}</span><span className="block text-sm text-muted">{EVENTS[e]}</span></span></label>
               ))}</div>
             </fieldset>
             <button type="submit" className="btn btn-primary" disabled={!url.trim() || events.size === 0 || add.isPending}>{add.isPending && <Spinner label="Adding" />}Add it</button>
@@ -189,12 +189,12 @@ function Usage() {
   return (
     <Section id="usage" title="Requests" lead="The last two weeks of requests made with this workspace's keys.">
       {total === 0 ? <p className="rounded-3xl bg-paper px-5 py-4 text-muted">None yet.</p> : (
-        <div className="grid gap-5 rounded-[28px] border border-line bg-white p-5">
+        <div className="grid gap-5 rounded-[28px] border border-line bg-surface p-5">
           <p className="nums text-sm"><strong className="text-2xl font-semibold">{total}</strong> <span className="text-muted">requests, {failed} refused or failed</span></p>
           <div className="flex h-28 items-end gap-1.5" role="img" aria-label={`Requests a day for ${days.length} days, most ${most}`}>
             {days.map((d) => (
               <div key={d.day} className="group relative flex h-full flex-1 flex-col justify-end" title={`${d.day}: ${d.ok + d.bad} requests, ${d.bad} refused or failed`}>
-                <div className={`rounded-t-[4px] ${d.ok + d.bad > 0 ? "bg-blue group-hover:bg-blue-deep" : "bg-line"}`} style={{ height: d.ok + d.bad > 0 ? `${((d.ok + d.bad) / most) * 100}%` : 2 }} />
+                <div className={`rounded-t-[4px] ${d.ok + d.bad > 0 ? "bg-accent group-hover:bg-accent-deep" : "bg-line"}`} style={{ height: d.ok + d.bad > 0 ? `${((d.ok + d.bad) / most) * 100}%` : 2 }} />
               </div>
             ))}
           </div>

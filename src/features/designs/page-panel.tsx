@@ -37,7 +37,7 @@ function Layouts({ page, style, jobs, onPick }: { page: Page; style: Style; jobs
     <fieldset>
       <legend className="mb-2 text-sm font-medium">Layout</legend>
       <div className={`grid gap-2.5 ${w / h > 1.2 ? "grid-cols-2" : "grid-cols-4"}`}>{options.map(({ id, look }) => (
-        <button key={id} type="button" onClick={() => onPick(id)} aria-pressed={page.layout === id} aria-label={LAYOUTS[id].name} title={LAYOUTS[id].name} className="overflow-hidden rounded-lg ring-1 ring-black/10 transition-shadow hover:shadow-lift aria-pressed:ring-3 aria-pressed:ring-blue"><PageCanvas page={look} style={style} jobs={jobs} label="" /></button>
+        <button key={id} type="button" onClick={() => onPick(id)} aria-pressed={page.layout === id} aria-label={LAYOUTS[id].name} title={LAYOUTS[id].name} className="overflow-hidden rounded-lg ring-1 ring-black/10 transition-shadow hover:shadow-lift aria-pressed:ring-3 aria-pressed:ring-accent"><PageCanvas page={look} style={style} jobs={jobs} label="" /></button>
       ))}</div>
     </fieldset>
   );
@@ -65,7 +65,7 @@ function Wordings({ design, page, style, save, onPage, onAdd }: Omit<Props, "onE
       <Field label="Say it another way" hint="Leave empty for three different openings.">{(ids) => <input {...ids} className="input" maxLength={500} value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Shorter, and mention free delivery" />}</Field>
       <button type="button" onClick={() => write.mutate()} disabled={write.isPending || !copyOf(page).headline} className="btn btn-plain btn-small mt-2">{write.isPending ? <Spinner label="Writing" /> : <Sparkles size={16} className="text-violet" />}Suggest three</button>
       {write.isError && <div className="mt-2"><Problem>{problem(write.error)}</Problem></div>}
-      {write.data && <><ul className="mt-3 flex flex-col gap-1.5">{write.data.map((copy, i) => <li key={i}><button type="button" onClick={() => onPage(() => version(copy))} className="w-full rounded-2xl border border-line px-3.5 py-2.5 text-left transition-colors hover:border-blue hover:bg-blue-wash"><span className="block text-sm font-medium">{copy.headline || copy.body}</span>{copy.headline && copy.body && <span className="block text-[13px] text-muted">{copy.body}</span>}</button></li>)}</ul><button type="button" onClick={add} className="btn btn-quiet btn-small mt-1 -ml-2">Add all three as new pages</button></>}
+      {write.data && <><ul className="mt-3 flex flex-col gap-1.5">{write.data.map((copy, i) => <li key={i}><button type="button" onClick={() => onPage(() => version(copy))} className="w-full rounded-2xl border border-line px-3.5 py-2.5 text-left transition-colors hover:border-accent hover:bg-accent-wash"><span className="block text-sm font-medium">{copy.headline || copy.body}</span>{copy.headline && copy.body && <span className="block text-[13px] text-muted">{copy.body}</span>}</button></li>)}</ul><button type="button" onClick={add} className="btn btn-quiet btn-small mt-1 -ml-2">Add all three as new pages</button></>}
     </div>
   );
 }

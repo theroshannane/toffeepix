@@ -63,7 +63,7 @@ export function ThingList({ edits, picked, onPick }: { edits: WorldEdits; picked
   if (things.length === 0) return null;
   return (
     <details className="border-t border-line pt-4"><summary className="w-fit text-sm font-medium text-muted hover:text-ink">Everything here ({things.length})</summary>
-      <ul className="mt-2 flex max-h-64 flex-col overflow-y-auto">{things.map((t) => <li key={t.id}><button type="button" onClick={() => onPick(t.id)} aria-current={t.id === picked} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-paper aria-[current=true]:bg-blue-wash aria-[current=true]:text-blue-deep"><span className="size-3 shrink-0 rounded-full" style={{ background: t.color }} aria-hidden="true" /><span className="truncate">{t.name}</span></button></li>)}</ul>
+      <ul className="mt-2 flex max-h-64 flex-col overflow-y-auto">{things.map((t) => <li key={t.id}><button type="button" onClick={() => onPick(t.id)} aria-current={t.id === picked} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-paper aria-[current=true]:bg-accent-wash aria-[current=true]:text-accent-deep"><span className="size-3 shrink-0 rounded-full" style={{ background: t.color }} aria-hidden="true" /><span className="truncate">{t.name}</span></button></li>)}</ul>
     </details>
   );
 }

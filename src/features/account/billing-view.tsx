@@ -27,7 +27,7 @@ export function BillingView() {
   if (billing.isError) return <Problem onRetry={() => void billing.refetch()}>{problem(billing.error)}</Problem>;
   if (!billing.data || !me) return <SheetSkeleton />;
   const { data } = billing;
-  const buyButton = (sku: string, label: string, plain?: boolean) => <button type="button" disabled={!data.isConnected || buy.isPending} onClick={() => buy.mutate(sku)} className={`btn w-full ${plain ? "btn-plain" : "btn-primary"}`}>{buy.isPending && buy.variables === sku ? <Spinner label="Opening" /> : null}{label}</button>;
+  const buyButton = (sku: string, label: string, look?: boolean | "light") => <button type="button" disabled={!data.isConnected || buy.isPending} onClick={() => buy.mutate(sku)} className={`btn w-full ${look === "light" ? "btn-light" : look ? "btn-plain" : "btn-primary"}`}>{buy.isPending && buy.variables === sku ? <Spinner label="Opening" /> : null}{label}</button>;
 
   return (
     <>
@@ -52,8 +52,8 @@ export function BillingView() {
       <section aria-labelledby="plans" className="mb-12">
         <h2 id="plans" className="text-2xl">Plans</h2>
         <p className="mt-1 mb-5 text-muted">One payment, 30 days. It does not renew by itself.</p>
-        {!data.isConnected && <p className="mb-5 rounded-2xl border border-[#fde3a7] bg-[#fffaeb] px-4 py-3 text-sm text-[#7a4a05]">Payments are not switched on yet.</p>}
-        <PlanCards current={me.workspace.plan} action={(id) => id === "free" ? <p className="text-sm text-muted">Included when you join</p> : buyButton(`plan-${id}`, me.workspace.plan === id ? "Buy again" : "Choose", id !== "pro")} />
+        {!data.isConnected && <p className="mb-5 rounded-2xl border border-warn-line bg-warn-wash px-4 py-3 text-sm text-warn">Payments are not switched on yet.</p>}
+        <PlanCards current={me.workspace.plan} action={(id) => id === "free" ? <p className="flex min-h-[44px] items-center justify-center rounded-xl bg-black/25 text-sm text-soft">Included when you join</p> : buyButton(`plan-${id}`, me.workspace.plan === id ? "Buy again" : "Choose", "light")} />
       </section>
 
       <section aria-labelledby="packs" className="mb-12">

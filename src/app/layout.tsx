@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { env } from "@/server/env";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-poppins", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
@@ -18,10 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(env.allowIndexing ? {} : { robots: { index: false, follow: false } }),
   };
 }
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Pages carry a fresh security nonce, so they are made per request.
   await connection();
-  return <html lang="en" className={`${inter.variable} ${poppins.variable}`}><body>{children}</body></html>;
+  return <html lang="en" className={poppins.variable}><body>{children}</body></html>;
 }

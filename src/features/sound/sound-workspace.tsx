@@ -21,7 +21,7 @@ function Track({ frame, number, onOpen }: { frame: Frame; number: string; onOpen
         <span className="nums text-[13px] font-semibold">{number}</span>
         <h3 className="min-w-0 flex-1 truncate text-[15px]">{asset.title}</h3>
         {asset.approved && <Check size={16} strokeWidth={3} className="shrink-0 text-green" aria-label="Approved" />}
-        <span className="shrink-0 rounded-full bg-[#f1f4f8] px-2.5 py-0.5 text-[12px] font-medium text-soft">{asset.use ? SOUND_LABEL[asset.use] : "Uploaded"}</span>
+        <span className="shrink-0 rounded-full bg-hover px-2.5 py-0.5 text-[12px] font-medium text-soft">{asset.use ? SOUND_LABEL[asset.use] : "Uploaded"}</span>
         <button type="button" onClick={onOpen} className="btn btn-quiet btn-small -mr-2">Open<span className="sr-only"> {number}</span></button>
       </div>
       <Waveform id={asset.id} title={asset.title} peaks={asset.peaks} durationMs={asset.durationMs} />

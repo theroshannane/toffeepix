@@ -40,7 +40,7 @@ export function RunDialog({ flow, onClose }: { flow: Pick<Workflow, "id" | "name
         <Inputs steps={flow.steps} value={inputs} onChange={setInputs} />
         {projects && projects.length > 0 && <Field label="Keep the files in">{(f) => <select {...f} className="input" value={projectId} onChange={(e) => setProjectId(e.target.value)}><option value="">No project</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}</Field>}
         <Limit value={budget} onChange={setLimit} price={price} />
-        {isShort && <p className="rounded-xl bg-[#fffaeb] px-3 py-2.5 text-sm text-[#7a4a05]">You may run out part way. <Link href="/billing" className="font-medium underline underline-offset-4">Add credits</Link></p>}
+        {isShort && <p className="rounded-xl bg-warn-wash px-3 py-2.5 text-sm text-warn">You may run out part way. <Link href="/billing" className="font-medium underline underline-offset-4">Add credits</Link></p>}
         {start.isError && <Problem>{problem(start.error)}</Problem>}
         <button type="submit" disabled={!price || start.isPending || start.isSuccess || !areFilled(flow.steps, inputs)} className="btn btn-primary">{start.isPending || start.isSuccess ? <Spinner label="Starting" /> : <Play size={17} />}Start</button>
       </form>

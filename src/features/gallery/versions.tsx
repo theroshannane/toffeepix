@@ -14,7 +14,7 @@ export function Versions({ asset, onOpen }: { asset: Asset; onOpen: (asset: Asse
       <ul className="flex gap-2 overflow-x-auto pb-1">
         {data.map((a, i) => (
           <li key={a.id} className="shrink-0">
-            <button type="button" onClick={() => onOpen(a)} aria-current={a.id === asset.id} aria-label={i === 0 ? "The first one" : `Version ${i + 1}`} className="block size-16 overflow-hidden rounded-xl bg-paper ring-blue ring-inset aria-[current=true]:ring-3">
+            <button type="button" onClick={() => onOpen(a)} aria-current={a.id === asset.id} aria-label={i === 0 ? "The first one" : `Version ${i + 1}`} className="block size-16 overflow-hidden rounded-xl bg-paper ring-accent ring-inset aria-[current=true]:ring-3">
               {a.kind === "image" || a.hasPoster
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={fileUrl(a.id, 320)} alt="" className={`size-full object-cover ${a.id === asset.id ? "scale-90 rounded-lg" : ""}`} />

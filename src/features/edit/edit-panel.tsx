@@ -25,7 +25,7 @@ export function ToolList({ kind, assetId, onPick, onLeave }: ListProps) {
       <ul className="flex flex-col">
         {TOOLS.filter((t) => t.source === kind).map((tool) => {
           const Icon = TOOL_ICON[tool.id]!;
-          const inside = <><span className="grid size-10 shrink-0 place-items-center rounded-full bg-blue-wash text-blue-deep"><Icon size={19} /></span><span className="min-w-0"><span className="block font-medium">{tool.name}</span><span className="block text-[13px] leading-snug text-muted">{tool.about}</span></span></>;
+          const inside = <><span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-wash text-accent-deep"><Icon size={19} /></span><span className="min-w-0"><span className="block font-medium">{tool.name}</span><span className="block text-[13px] leading-snug text-muted">{tool.about}</span></span></>;
           const look = "flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-paper";
           return <li key={tool.id}>{tool.id === "motion" ? <Link href={`/motion?ref=${assetId}`} className={look}>{inside}</Link> : <button type="button" onClick={() => onPick(tool)} className={look}>{inside}</button>}</li>;
         })}
@@ -87,7 +87,7 @@ export function ToolForm({ asset, tool, mask, hasMask, onBack, onDone }: FormPro
       {tool.shapes && <AspectPicker value={aspect} options={[...tool.shapes]} onChange={(a) => { attempt.current = null; setAspect(a); }} />}
       {tool.seconds && <Choice label="How much longer" value={String(seconds)} onChange={(v) => { attempt.current = null; setSeconds(Number(v)); }} options={tool.seconds.map((s) => ({ value: String(s), label: `${s} s` }))} />}
       {tool.needs === "audio" && <button type="button" onClick={() => setChoosing(true)} className="btn btn-plain justify-start"><AudioLines size={18} /><span className="truncate">{voice ? voice.title : "Choose a voice"}</span></button>}
-      {tool.agree && <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-blue" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{tool.agree}</span></label>}
+      {tool.agree && <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-accent" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{tool.agree}</span></label>}
       <p className="text-[13px] text-muted">{tool.limit}</p>
       {price.isError ? <Problem>{problem(price.error)}</Problem> : <Ticket credits={cost?.credits ?? null} label={cost?.model ?? "Working out the price"} note={!cost ? "One moment" : cost.enough ? `Leaves you ${cost.balance - cost.credits} of ${cost.balance}` : `You have ${cost.balance}`} />}
       {make.isError && <Problem>{problem(make.error)}</Problem>}

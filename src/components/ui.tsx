@@ -30,9 +30,9 @@ export function Choice<T extends string>({ label, value, onChange, options, hide
   return (
     <fieldset className="min-w-0">
       <legend className={hideLabel ? "sr-only" : "mb-1.5 text-sm font-medium"}>{label}</legend>
-      <div className="flex rounded-[14px] bg-[#eef2f7] p-1">
+      <div className="flex rounded-[12px] bg-raised p-1 ring-1 ring-line">
         {options.map((o) => (
-          <label key={o.value} title={o.title} className="relative flex min-h-[38px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[11px] px-2 text-center text-sm font-medium text-[#475467] transition-colors hover:text-ink has-checked:bg-white has-checked:text-ink has-checked:shadow-rest has-focus-visible:outline-2 has-focus-visible:outline-blue">
+          <label key={o.value} title={o.title} className="relative flex min-h-[38px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[9px] px-2 text-center text-sm font-medium text-muted transition-colors hover:text-ink has-checked:bg-hover has-checked:text-ink has-checked:shadow-[inset_0_1px_0_rgb(255_255_255/7%),0_1px_2px_rgb(0_0_0/40%)] has-focus-visible:outline-2 has-focus-visible:outline-accent">
             <input type="radio" name={name} value={o.value} checked={o.value === value} onChange={() => onChange(o.value)} className="sr-only" />
             {o.label}
           </label>
@@ -57,7 +57,7 @@ export function Dialog({ open, onClose, title, hideTitle, wide, children }: Dial
   }, [open]);
   if (!open) return null;
   return (
-    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} className={`max-h-[92dvh] w-[calc(100vw-24px)] overflow-auto rounded-[26px] bg-white p-0 text-ink shadow-lift ${wide ? "max-w-[1120px]" : "max-w-[520px]"}`}>
+    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} className={`max-h-[92dvh] w-[calc(100vw-24px)] overflow-auto rounded-[20px] border border-line bg-surface p-0 text-ink shadow-lift ${wide ? "max-w-[1120px]" : "max-w-[520px]"}`}>
       <div className={hideTitle ? "" : "p-6 sm:p-7"}>
         <h2 id={titleId} className={hideTitle ? "sr-only" : "mb-4 pr-10 text-xl"}>{title}</h2>
         {children}
@@ -85,7 +85,7 @@ export function Notes({ children }: { children: ReactNode }) {
     <NotesContext value={say}>
       {children}
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-4 md:bottom-8">
-        {notes.map((n) => <p key={n.id} className={`rise max-w-md rounded-full px-5 py-3 text-sm font-medium text-white shadow-lift ${n.tone === "bad" ? "bg-red-deep" : "bg-ink"}`}>{n.text}</p>)}
+        {notes.map((n) => <p key={n.id} className={`rise max-w-md rounded-full px-5 py-3 text-sm font-medium text-canvas shadow-lift ${n.tone === "bad" ? "bg-red-deep" : "bg-ink"}`}>{n.text}</p>)}
       </div>
     </NotesContext>
   );
@@ -103,13 +103,16 @@ export function Problem({ children, onRetry }: { children: ReactNode; onRetry?: 
   );
 }
 
+/** Three example frames fanned out, for a place that has nothing in it yet. */
+const FAN = [["/frames/01.webp", "-rotate-[9deg] translate-y-2"], ["/frames/03.webp", "z-10 -mx-5 scale-110"], ["/frames/04.webp", "rotate-[9deg] translate-y-2"]] as const;
+
 export function Empty({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="light-table rounded-[26px] px-6 py-14 text-center">
-      <div aria-hidden="true" className="mx-auto mb-6 flex w-fit items-end gap-2">
-        {[[44, 44], [36, 60], [72, 44]].map(([w, h], i) => <span key={i} style={{ width: w, height: h }} className="rounded-lg border border-dashed border-[#b9c3d3] bg-white" />)}
+    <div className="light-table rounded-[20px] px-6 py-14 text-center">
+      <div aria-hidden="true" className="mx-auto mb-7 flex w-fit items-center">
+        {FAN.map(([src, at]) => <img key={src} src={src} alt="" loading="lazy" className={`h-24 w-[72px] rounded-xl object-cover ring-2 ring-canvas shadow-lift ${at}`} />)}
       </div>
-      <h2 className="text-lg">{title}</h2>
+      <h2 className="caps text-[22px] sm:text-[26px]">{title}</h2>
       <p className="mx-auto mt-2 max-w-sm text-soft">{children}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -125,7 +128,7 @@ export function Ticket({ credits, label, note, tone = "blue" }: { credits: numbe
   const shown = isGuest && credits !== null ? (credits <= PLANS.free.credits ? `Free with the ${PLANS.free.credits} credits you get on sign-up` : `You get ${PLANS.free.credits} free credits on sign-up`) : note;
   return (
     <div className="ticket">
-        <div className={`flex w-28 shrink-0 flex-col items-center justify-center py-3 ${tone === "violet" ? "bg-violet-wash text-violet-deep" : "bg-blue-wash text-blue-deep"}`}>
+        <div className={`flex w-28 shrink-0 flex-col items-center justify-center py-3 ${tone === "violet" ? "bg-violet-wash text-violet-deep" : "bg-accent-wash text-accent-deep"}`}>
           <span className="display nums text-[28px] leading-none font-semibold">{credits ?? "..."}</span>
           <span className="mt-1 text-[12px] font-medium">{credits === 1 ? "credit" : "credits"}</span>
         </div>

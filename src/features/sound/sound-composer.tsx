@@ -75,18 +75,18 @@ export function SoundComposer({ start }: { start: string }) {
 
         {s.use === "music" && Object.entries(MUSIC_TAGS).map(([name, tags]) => (
           <fieldset key={name} className="min-w-0"><legend className="mb-1.5 text-sm font-medium">{name}</legend>
-            <div className="flex flex-wrap gap-1.5">{tags.map((tag) => <label key={tag} className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] transition-colors hover:border-field has-checked:border-blue has-checked:bg-blue-wash has-checked:text-blue-deep has-focus-visible:outline-2 has-focus-visible:outline-blue"><input type="checkbox" className="sr-only" checked={s.tags.includes(tag)} onChange={() => toggle(tag)} />{tag}</label>)}</div>
+            <div className="flex flex-wrap gap-1.5">{tags.map((tag) => <label key={tag} className="cursor-pointer rounded-full border border-line px-3 py-1.5 text-[13px] transition-colors hover:border-field has-checked:border-accent has-checked:bg-accent-wash has-checked:text-accent-deep has-focus-visible:outline-2 has-focus-visible:outline-accent"><input type="checkbox" className="sr-only" checked={s.tags.includes(tag)} onChange={() => toggle(tag)} />{tag}</label>)}</div>
           </fieldset>
         ))}
 
         {s.use !== "sound" && <Choice<Quality> label="Quality" value={s.quality} onChange={(quality) => set({ quality })} options={[{ value: "standard", label: "Standard" }, { value: "premium", label: "Best" }]} />}
         {lengths.length > 0 && <Choice label="Length" value={String(s.durationSec)} onChange={(d) => set({ durationSec: Number(d) })} options={lengths.map((d) => ({ value: String(d), label: d < 60 ? `${d} s` : `${d / 60} min` }))} />}
         {s.use === "music" && s.quality === "premium" && <p className="-mt-2 text-[13px] text-muted">A full song that can have singing. The model picks the length.</p>}
-        {s.use === "sound" && <label className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-blue" checked={s.loop} onChange={(e) => set({ loop: e.target.checked })} />Make it loop</label>}
+        {s.use === "sound" && <label className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-accent" checked={s.loop} onChange={(e) => set({ loop: e.target.checked })} />Make it loop</label>}
         {projects && projects.length > 0 && <Field label="Project">{(ids) => <select {...ids} className="input" value={projectId} onChange={(e) => { attempt.current = null; setProjectId(e.target.value); }}><option value="">No project</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}</Field>}
       </div>
 
-      <div className="flex shrink-0 flex-col gap-3 border-t border-line bg-white p-5 pt-4">
+      <div className="flex shrink-0 flex-col gap-3 border-t border-line bg-surface p-5 pt-4">
         <Ticket credits={price ? price.credits : null} label={price?.model ?? "Working out the price"} note={!price ? "One moment" : price.enough ? `Leaves you ${price.balance - price.credits} of ${price.balance}` : `You have ${price.balance}`} />
         {make.isError && <Problem>{problem(make.error)}</Problem>}
         {estimate.isError && <Problem onRetry={() => void estimate.refetch()}>{problem(estimate.error)}</Problem>}

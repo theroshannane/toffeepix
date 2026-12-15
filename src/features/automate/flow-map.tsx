@@ -46,7 +46,7 @@ function Lines({ steps, spots, size, width, height }: { steps: readonly Step[]; 
 
 const STATE = {
   done: { icon: <CircleCheck size={16} className="text-green" />, word: "Done" }, running: { icon: <Spinner label="Working" />, word: "Working" }, asking: { icon: <CircleHelp size={16} className="text-violet" />, word: "Asking you" },
-  failed: { icon: <CircleX size={16} className="text-red-deep" />, word: "Went wrong" }, skipped: { icon: <CircleDashed size={16} className="text-[#98a2b3]" />, word: "Not needed" },
+  failed: { icon: <CircleX size={16} className="text-red-deep" />, word: "Went wrong" }, skipped: { icon: <CircleDashed size={16} className="text-muted" />, word: "Not needed" },
 } as const;
 
 interface Props { steps: readonly Step[]; picked?: string | null; onPick?: (id: string) => void; problems?: Record<string, string>; states?: Record<string, StepState>; prices?: Record<string, { credits: number }> }
@@ -87,7 +87,7 @@ export function FlowMap({ steps, picked, onPick, problems = {}, states, prices }
           return (
             <li key={step.id} data-step={step.id} className="absolute" style={{ left: x, top: y, width: FULL.w, height: FULL.h }}>
               <button type="button" onClick={() => onPick?.(step.id)} disabled={!onPick} aria-pressed={onPick ? picked === step.id : undefined} title={bad}
-                className={`relative flex size-full flex-col items-start justify-center gap-1.5 overflow-hidden rounded-[18px] border bg-white px-3.5 text-left shadow-rest transition-[box-shadow,border-color,opacity] enabled:hover:shadow-lift aria-pressed:border-blue aria-pressed:ring-3 aria-pressed:ring-blue/20 ${state?.status === "skipped" || (states && !state) ? "opacity-55" : ""} ${bad ? "border-[#fda29b]" : ""}`}>
+                className={`relative flex size-full flex-col items-start justify-center gap-1.5 overflow-hidden rounded-[18px] border bg-surface px-3.5 text-left shadow-rest transition-[box-shadow,border-color,opacity] enabled:hover:shadow-lift aria-pressed:border-accent aria-pressed:ring-3 aria-pressed:ring-accent/20 ${state?.status === "skipped" || (states && !state) ? "opacity-55" : ""} ${bad ? "border-red-deep/40" : ""}`}>
                 <span className="flex w-full items-center gap-2">
                   <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${toneOf(step.kind).chip}`}><Icon size={16} /></span>
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold">{step.name}</span>

@@ -46,12 +46,12 @@ function Row({ job, balance, making, isNext, onMake }: { job: Job; balance: numb
   let action: ReactNode = null;
   if (job.working) action = <span className="flex items-center gap-2 text-sm text-soft"><Spinner label="Working" />Working</span>;
   else if (job.order && job.missing) action = <span className="text-[13px] text-muted">No model connected</span>;
-  else if (job.order && job.order.total > balance) action = <Link href="/billing" className="text-sm font-medium text-blue-deep underline underline-offset-4">Needs {inCredits(job.order.total)}</Link>;
+  else if (job.order && job.order.total > balance) action = <Link href="/billing" className="text-sm font-medium text-accent-deep underline underline-offset-4">Needs {inCredits(job.order.total)}</Link>;
   else if (job.order) { const order = job.order; action = <button type="button" disabled={making} onClick={() => onMake(order)} className={`btn btn-small ${isNext ? "btn-primary" : "btn-plain"}`}>{job.verb}, {inCredits(order.total)}</button>; }
   return (
     <li className="border-t border-line py-4 first:border-0 first:pt-0">
       <div className="flex items-center gap-2.5">
-        <span className={`grid size-6 shrink-0 place-items-center rounded-full ${isDone ? "bg-green text-white" : "border-2 border-field"}`}>{isDone && <Check size={14} strokeWidth={3} aria-label="Done" />}</span>
+        <span className={`grid size-6 shrink-0 place-items-center rounded-full ${isDone ? "bg-green text-canvas" : "border-2 border-field"}`}>{isDone && <Check size={14} strokeWidth={3} aria-label="Done" />}</span>
         <h3 className="flex-1 text-[15px]">{job.label}</h3>
         <span className="nums text-[13px] text-muted">{job.done} of {job.of}</span>
       </div>

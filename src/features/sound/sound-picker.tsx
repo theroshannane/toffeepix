@@ -31,7 +31,7 @@ export function SoundPicker({ title, onPick, onClose, busy, children }: Props) {
             <Waveform id={a.id} title={a.title} peaks={a.peaks} durationMs={a.durationMs} />
           </li>
         ))}</ul>
-      ) : <p className="text-muted">No sounds yet. <Link href="/sound" className="font-medium text-blue-deep underline underline-offset-4">Make one</Link>, or upload one below.</p>}
+      ) : <p className="text-muted">No sounds yet. <Link href="/sound" className="font-medium text-accent-deep underline underline-offset-4">Make one</Link>, or upload one below.</p>}
       <input ref={input} type="file" accept="audio/mpeg,audio/wav,.mp3,.wav" className="sr-only" tabIndex={-1} aria-label="Upload a sound" onChange={(e) => { const file = e.target.files?.[0]; if (file) upload.mutate(file); e.target.value = ""; }} />
       <button type="button" onClick={() => input.current?.click()} disabled={upload.isPending} className="btn btn-plain mt-4 w-full">{upload.isPending ? <Spinner label="Uploading" /> : <Upload size={18} />}Upload an MP3 or WAV</button>
       <p className="mt-1.5 text-[13px] text-muted">Only upload sounds you have the right to use.</p>

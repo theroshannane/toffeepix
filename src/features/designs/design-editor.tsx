@@ -34,11 +34,11 @@ function Waiting({ design, pages, save }: { design: DesignDetail; pages: Page[];
   const ids = pages.map((p) => p.id);
   const { price, make } = usePictures(design.id, ids, save);
   const running = design.jobs.filter(isActive).length;
-  if (running > 0) return <p className="mb-4 flex items-center gap-3 rounded-2xl bg-blue-wash px-5 py-3.5 text-sm font-medium text-blue-deep"><Spinner label="Working" />Making {running} {running === 1 ? "picture" : "pictures"}. They drop into place as they finish.</p>;
+  if (running > 0) return <p className="mb-4 flex items-center gap-3 rounded-2xl bg-accent-wash px-5 py-3.5 text-sm font-medium text-accent-deep"><Spinner label="Working" />Making {running} {running === 1 ? "picture" : "pictures"}. They drop into place as they finish.</p>;
   if (ids.length === 0) return null;
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-blue-wash px-5 py-3.5">
-      <p className="min-w-0 flex-1 text-sm"><span className="font-medium text-blue-deep">{ids.length === 1 ? "One page has" : `${ids.length} pages have`} no picture yet.</span> Get the words right first if you like.</p>
+    <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-accent-wash px-5 py-3.5">
+      <p className="min-w-0 flex-1 text-sm"><span className="font-medium text-accent-deep">{ids.length === 1 ? "One page has" : `${ids.length} pages have`} no picture yet.</span> Get the words right first if you like.</p>
       {price && !price.enough ? <Link href="/billing" className="btn btn-primary btn-small">Add credits</Link> : <button type="button" onClick={() => make.mutate()} disabled={!price || make.isPending} className="btn btn-primary btn-small">{make.isPending && <Spinner label="Starting" />}Make {ids.length === 1 ? "it" : `all ${ids.length}`}{price ? `, ${inCredits(price.total)}` : ""}</button>}
     </div>
   );
@@ -48,7 +48,7 @@ function Title({ design }: { design: DesignDetail }) {
   const client = useQueryClient();
   const say = useSay();
   const save = useMutation({ mutationFn: (title: string) => api(`/designs/${design.id}`, { method: "PUT", json: { title } }), onSuccess: () => { for (const key of ["designs", "design"]) void client.invalidateQueries({ queryKey: [key] }); }, onError: (e) => say(problem(e), "bad") });
-  return <h1 className="min-w-0 flex-1 text-[26px] sm:text-[32px]"><input aria-label="Name of this design" defaultValue={design.title} maxLength={80} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== design.title) save.mutate(t); }} className="-mx-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-white" /></h1>;
+  return <h1 className="min-w-0 flex-1 text-[26px] sm:text-[32px]"><input aria-label="Name of this design" defaultValue={design.title} maxLength={80} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== design.title) save.mutate(t); }} className="-mx-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-surface" /></h1>;
 }
 
 function Editor({ design }: { design: DesignDetail }) {
@@ -109,7 +109,7 @@ function Editor({ design }: { design: DesignDetail }) {
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="lg:sticky lg:top-[76px]">
           <div className="light-table rounded-[26px] p-4 sm:p-6">
-            <div className="mx-auto mb-4 flex w-fit items-center gap-1 rounded-full border bg-white p-1 shadow-rest">
+            <div className="mx-auto mb-4 flex w-fit items-center gap-1 rounded-full border bg-surface p-1 shadow-rest">
               <button type="button" onClick={() => { addLayer({ kind: "text", id: newId(), text: "Your words", font: "display", size: Math.round(64 * unit), weight: 600, color: "ink", align: "left", valign: "top", leading: 1.15, ...middle(560 * unit, 90 * unit) }); write(); }} className="btn btn-quiet btn-small"><Type size={16} />Words</button>
               <button type="button" onClick={() => addLayer({ kind: "picture", id: newId(), assetId: null, fit: "cover", radius: Math.round(24 * unit), focusX: 0.5, focusY: 0.5, ...middle(480 * unit, 480 * unit) })} className="btn btn-quiet btn-small"><ImagePlus size={16} />Picture</button>
               <button type="button" onClick={() => addLayer({ kind: "shape", id: newId(), shape: "box", color: "accent", radius: 0, ...middle(400 * unit, 260 * unit) })} aria-label="Add a box" className="btn btn-quiet btn-icon"><Square size={16} /></button>
@@ -121,12 +121,12 @@ function Editor({ design }: { design: DesignDetail }) {
             <div className="mt-4 flex items-center justify-center gap-1 text-sm"><button type="button" onClick={() => movePage(-1)} disabled={index === 0} aria-label="Move this page earlier" className="btn btn-quiet btn-icon"><ArrowLeft size={17} /></button><span className="nums px-1 text-muted">{index + 1} of {set.pages.length}</span><button type="button" onClick={() => movePage(1)} disabled={index === set.pages.length - 1} aria-label="Move this page later" className="btn btn-quiet btn-icon"><ArrowRight size={17} /></button><button type="button" onClick={() => addPages([{ ...page, id: newId(), name: `${page.name}, copy`.slice(0, 80), layers: page.layers.map((l) => ({ ...l, id: newId() })) }])} className="btn btn-quiet btn-small"><Copy size={16} />Copy page</button><button type="button" onClick={removePage} disabled={set.pages.length === 1} className="btn btn-danger btn-small"><Trash2 size={16} />Remove</button></div>
           </div>
           <ol className="mt-4 flex gap-3 overflow-x-auto p-1.5" aria-label="Pages">
-            {set.pages.map((p, i) => { const [pw, ph] = FORMATS[p.format].size; return <li key={p.id} className="shrink-0" style={{ width: Math.round(Math.min(150, 96 * Math.max(0.75, pw / ph))) }}><button type="button" onClick={() => { setPageId(p.id); setPicked(null); }} aria-current={p.id === page.id} className="block w-full overflow-hidden rounded-xl ring-1 ring-black/10 transition-shadow hover:shadow-lift aria-[current=true]:ring-3 aria-[current=true]:ring-blue"><PageCanvas page={p} style={set.style} jobs={design.jobs} label={`Page ${i + 1}: ${p.name}`} /></button><p className="mt-1.5 truncate text-[12px] text-muted"><span className="nums font-medium text-ink">{i + 1}</span> {p.name}</p></li>; })}
+            {set.pages.map((p, i) => { const [pw, ph] = FORMATS[p.format].size; return <li key={p.id} className="shrink-0" style={{ width: Math.round(Math.min(150, 96 * Math.max(0.75, pw / ph))) }}><button type="button" onClick={() => { setPageId(p.id); setPicked(null); }} aria-current={p.id === page.id} className="block w-full overflow-hidden rounded-xl ring-1 ring-black/10 transition-shadow hover:shadow-lift aria-[current=true]:ring-3 aria-[current=true]:ring-accent"><PageCanvas page={p} style={set.style} jobs={design.jobs} label={`Page ${i + 1}: ${p.name}`} /></button><p className="mt-1.5 truncate text-[12px] text-muted"><span className="nums font-medium text-ink">{i + 1}</span> {p.name}</p></li>; })}
             <li className="shrink-0"><button type="button" onClick={() => addPages([newPage(page.format, set.style, "split", { ...NO_COPY, headline: "Your headline" }, `Page ${set.pages.length + 1}`)], set.pages.length - 1)} aria-label="Add a page" className="grid h-full min-h-24 w-20 place-items-center rounded-xl border border-dashed border-field text-muted hover:bg-paper"><Plus size={20} /></button></li>
           </ol>
         </div>
         <aside className="card flex flex-col gap-5 p-5" aria-label="Tools">
-          {layer ? <><div className="flex items-baseline justify-between gap-3"><h2 className="text-lg">{layer.kind === "text" ? "Words" : layer.kind === "picture" ? "Picture" : "Shape"}</h2><button type="button" onClick={() => setPicked(null)} className="text-sm font-medium text-blue-deep underline-offset-4 hover:underline">Done</button></div>
+          {layer ? <><div className="flex items-baseline justify-between gap-3"><h2 className="text-lg">{layer.kind === "text" ? "Words" : layer.kind === "picture" ? "Picture" : "Shape"}</h2><button type="button" onClick={() => setPicked(null)} className="text-sm font-medium text-accent-deep underline-offset-4 hover:underline">Done</button></div>
             <LayerPanel key={layer.id} layer={layer} style={set.style} shownId={layer.kind === "picture" ? pictureId(page, layer, set.style, design.jobs) : null} onChange={(next, group) => editLayer(layer.id, next, group)} onMove={moveLayer} onCopy={() => addLayer({ ...layer, id: newId(), role: undefined, x: layer.x + 30, y: layer.y + 30 })} onRemove={() => removeLayer(layer.id)} writing={writing} /></>
             : <><Choice<"page" | "style"> label="Tools" hideLabel value={tab} onChange={setTab} options={[{ value: "page", label: "This page" }, { value: "style", label: "Colours and type" }]} />
               {tab === "page" ? <PagePanel design={design} page={page} style={set.style} save={save} onPage={editPage} onEvery={(edit) => change((s) => ({ ...s, pages: s.pages.map(edit) }))} onAdd={addPages} /> : <StylePanel style={set.style} onChange={editStyle} />}</>}

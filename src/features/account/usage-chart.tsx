@@ -22,15 +22,15 @@ export function UsageChart({ daily }: { daily: Usage["daily"] }) {
   return (
     <figure>
       <div className="relative h-44" onMouseLeave={() => setAt(null)}>
-        <div aria-hidden="true" className="nums absolute inset-x-0 top-0 border-t border-dashed border-line text-[12px] text-muted"><span className="absolute -top-2.5 left-0 bg-white pr-1.5">{max}</span></div>
+        <div aria-hidden="true" className="nums absolute inset-x-0 top-0 border-t border-dashed border-line text-[12px] text-muted"><span className="absolute -top-2.5 left-0 bg-surface pr-1.5">{max}</span></div>
         <div className="absolute inset-0 flex items-end border-b border-field pl-7">
           {days.map((d, i) => (
             <button key={d.day} type="button" onMouseEnter={() => setAt(i)} onFocus={() => setAt(i)} onBlur={() => setAt(null)} aria-label={`${label(d.day)}: ${d.credits} credits, ${d.made} made`} className="flex h-full min-w-0 flex-1 items-end px-px">
-              <span className={`w-full rounded-t-[4px] transition-colors ${at === null || at === i ? "bg-blue" : "bg-[#a9c3f8]"}`} style={{ height: d.credits === 0 ? 0 : `max(3px, ${(d.credits / max) * 100}%)` }} />
+              <span className={`w-full rounded-t-[4px] transition-colors ${at === null || at === i ? "bg-accent" : "bg-accent/60"}`} style={{ height: d.credits === 0 ? 0 : `max(3px, ${(d.credits / max) * 100}%)` }} />
             </button>
           ))}
         </div>
-        {seen && at !== null && <div role="status" className="nums pointer-events-none absolute -top-3 z-10 -translate-x-1/2 -translate-y-full rounded-xl bg-ink px-3 py-2 text-[13px] whitespace-nowrap text-white shadow-lift" style={{ left: `clamp(72px, ${((at + 0.5) / DAYS) * 100}%, calc(100% - 72px))` }}><strong>{seen.credits} credits</strong><br />{label(seen.day)}, {seen.made} made{seen.failed > 0 ? `, ${seen.failed} failed` : ""}</div>}
+        {seen && at !== null && <div role="status" className="nums pointer-events-none absolute -top-3 z-10 -translate-x-1/2 -translate-y-full rounded-xl bg-ink px-3 py-2 text-[13px] whitespace-nowrap text-canvas shadow-lift" style={{ left: `clamp(72px, ${((at + 0.5) / DAYS) * 100}%, calc(100% - 72px))` }}><strong>{seen.credits} credits</strong><br />{label(seen.day)}, {seen.made} made{seen.failed > 0 ? `, ${seen.failed} failed` : ""}</div>}
       </div>
       <div aria-hidden="true" className="nums mt-2 flex justify-between pl-7 text-[12px] text-muted"><span>{label(days[0]!.day)}</span><span>{label(days[DAYS / 2]!.day)}</span><span>Today</span></div>
       <details className="mt-3 text-sm"><summary className="w-fit text-muted hover:text-ink">Show as a table</summary>

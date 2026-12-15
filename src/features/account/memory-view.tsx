@@ -36,7 +36,7 @@ export function MemoryView() {
         <h2 id="kit" className="mb-4 text-2xl">Kept in your kit</h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {KEPT.map((k) => (
-            <li key={k.key}><Link href={k.href} className="group flex h-full flex-col rounded-3xl border border-line bg-white p-4 transition-colors hover:border-field hover:bg-paper">
+            <li key={k.key}><Link href={k.href} className="group flex h-full flex-col rounded-3xl border border-line bg-surface p-4 transition-colors hover:border-field hover:bg-paper">
               <span className="flex items-baseline justify-between"><span className="nums text-3xl font-semibold">{m.counts[k.key]}</span><ArrowUpRight size={17} className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
               <span className="mt-1 font-medium">{k.label}</span><span className="text-[13px] text-muted">{k.about}</span>
             </Link></li>
@@ -46,7 +46,7 @@ export function MemoryView() {
       {m.projects.length > 0 && (
         <section aria-labelledby="briefs" className="mb-12">
           <h2 id="briefs" className="mb-4 text-2xl">Project notes</h2>
-          <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white">
+          <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
             {m.projects.map((p) => <li key={p.id}><Link href={`/projects/${p.id}`} className="block px-5 py-4 hover:bg-paper"><span className="font-medium">{p.name}</span>{p.client && <span className="text-muted"> for {p.client}</span>}<span className="mt-0.5 line-clamp-2 block text-sm text-muted">{p.brief}</span></Link></li>)}
           </ul>
         </section>
@@ -70,7 +70,7 @@ function Starting({ prefs }: { prefs: Memory["prefs"] }) {
     <section aria-labelledby="starting" className="mb-12">
       <h2 id="starting" className="mb-1 text-2xl">How new pictures start</h2>
       <p className="mb-5 text-muted">Only for you. You can still change each one as you make it.</p>
-      <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} className="grid gap-5 rounded-[28px] border border-line bg-white p-5">
+      <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} className="grid gap-5 rounded-[28px] border border-line bg-surface p-5">
         <Choice<Quality> label="Quality" value={quality} onChange={setQuality} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_NAME[q] }))} />
         <Choice<string> label="Shape" value={aspect} onChange={setAspect} options={ASPECTS.map((a) => ({ value: a, label: SHAPE_NAME[a] ?? a }))} />
         <label className="grid gap-1.5 text-sm font-medium">Look
@@ -99,7 +99,7 @@ function Agents({ agents }: { agents: Memory["agents"] }) {
       {agents.length === 0 ? <p className="rounded-3xl bg-paper px-5 py-4 text-muted">Nothing yet.</p> : (
         <ul className="grid gap-3">
           {agents.map((a) => (
-            <li key={a.id} className="rounded-3xl border border-line bg-white p-5">
+            <li key={a.id} className="rounded-3xl border border-line bg-surface p-5">
               <div className="mb-2 flex items-center gap-2"><Bot size={18} className="text-muted" aria-hidden="true" /><span className="flex-1 font-medium">{a.name}</span>
                 <button type="button" className="btn btn-quiet btn-small" disabled={forget.isPending} onClick={() => forget.mutate(a.id)}><Eraser size={15} />Forget</button></div>
               <p className="text-sm whitespace-pre-line text-soft">{a.memory}</p>

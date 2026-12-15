@@ -13,11 +13,11 @@ function CastCard({ person }: { person: Character }) {
   return (
     <li>
       <Link href={`/characters/${person.id}`} className="group block">
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-[#eef2f7] transition-shadow duration-300 group-hover:shadow-lift">
+        <span className="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-raised transition-shadow duration-300 group-hover:shadow-lift">
           {person.references[0]
             // eslint-disable-next-line @next/next/no-img-element
             ? <img src={fileUrl(person.references[0], 640)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.03]" />
-            : <span className="grid size-full place-items-center text-[#98a2b3]"><UserRound size={56} strokeWidth={1.2} /></span>}
+            : <span className="grid size-full place-items-center text-muted"><UserRound size={56} strokeWidth={1.2} /></span>}
         </span>
         <span className="display mt-3 block text-lg font-medium">{person.name}</span>
         <span className="block truncate text-sm text-muted">{person.appearance || "No description yet"}</span>

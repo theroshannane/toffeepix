@@ -40,7 +40,7 @@ export function ProductsView() {
             <li key={p.id}><Link href={`/products/${p.id}`} className="group block">
               <span className="light-table block aspect-square overflow-hidden rounded-[22px] transition-shadow duration-300 group-hover:shadow-lift">{p.references[0]
                 // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={fileUrl(p.references[0], 640)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.03]" /> : <span className="grid size-full place-items-center text-[#98a2b3]"><Package size={52} strokeWidth={1.2} /></span>}</span>
+                ? <img src={fileUrl(p.references[0], 640)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.03]" /> : <span className="grid size-full place-items-center text-muted"><Package size={52} strokeWidth={1.2} /></span>}</span>
               <span className="display mt-3 block text-lg font-medium">{p.name}</span><span className="block truncate text-sm text-muted">{p.facts || "No facts yet"}</span>
             </Link></li>
           ))}</ul>}

@@ -88,9 +88,9 @@ export function Board({ page, style, jobs, picked, onPick, onChange, onRemove, o
           return (
             <div key={l.id} role="button" tabIndex={0} aria-pressed={isPicked} aria-label={l.kind === "text" ? `Words: ${l.text.slice(0, 60)}` : NAMES[l.kind]}
               onPointerDown={(e) => drag(e, l, null)} onFocus={(e) => { if (e.target === e.currentTarget && e.currentTarget.matches(":focus-visible") && !isPicked) onPick(l.id); }} onKeyDown={(e) => onKey(e, l)} onDoubleClick={() => { if (l.kind === "text") { onPick(l.id); onWrite(); } }}
-              className={`absolute cursor-move outline-blue ${isPicked ? "z-10 touch-none outline-2" : "hover:outline-2 hover:outline-blue/50"} ${isShade && !isPicked ? "pointer-events-none" : ""}`}
+              className={`absolute cursor-move outline-accent ${isPicked ? "z-10 touch-none outline-2" : "hover:outline-2 hover:outline-accent/50"} ${isShade && !isPicked ? "pointer-events-none" : ""}`}
               style={{ left: l.x * scale, top: l.y * scale, width: l.w * scale, height: l.h * scale, transform: l.turn ? `rotate(${l.turn}deg)` : undefined }}>
-              {isPicked && CORNERS.map((c) => <span key={c} onPointerDown={(e) => drag(e, l, c)} className={`absolute size-4 touch-none rounded-full border-2 border-blue bg-white ${PLACE[c]}`} aria-hidden="true" />)}
+              {isPicked && CORNERS.map((c) => <span key={c} onPointerDown={(e) => drag(e, l, c)} className={`absolute size-4 touch-none rounded-full border-2 border-accent bg-surface ${PLACE[c]}`} aria-hidden="true" />)}
             </div>
           );
         })}

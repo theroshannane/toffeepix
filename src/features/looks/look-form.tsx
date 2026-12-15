@@ -37,7 +37,7 @@ export function LookForm({ look, start, onClose }: { look: Look | null; start: D
             {colors.map((color, i) => (
               <span key={i} className="relative size-11 overflow-hidden rounded-xl border border-line" style={{ background: color }}>
                 <input type="color" value={color} aria-label={`Colour ${i + 1}`} onChange={(e) => set({ colors: colors.map((c, j) => (j === i ? e.target.value : c)) })} className="absolute inset-0 size-full cursor-pointer opacity-0" />
-                <button type="button" onClick={() => set({ colors: colors.filter((_, j) => j !== i) })} aria-label={`Remove colour ${i + 1}`} className="absolute top-0 right-0 grid size-5 place-items-center rounded-bl-lg bg-ink/75 text-white"><X size={12} /></button>
+                <button type="button" onClick={() => set({ colors: colors.filter((_, j) => j !== i) })} aria-label={`Remove colour ${i + 1}`} className="absolute top-0 right-0 grid size-5 place-items-center rounded-bl-lg bg-ink/75 text-canvas"><X size={12} /></button>
               </span>
             ))}
             {colors.length < MAX_COLORS && <button type="button" onClick={() => set({ colors: [...colors, "#2563eb"] })} aria-label="Add a colour" className="grid size-11 place-items-center rounded-xl border border-dashed border-field text-muted hover:bg-paper"><Plus size={18} /></button>}

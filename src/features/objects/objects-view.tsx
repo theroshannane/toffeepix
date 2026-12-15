@@ -43,7 +43,7 @@ export function ObjectsView({ start }: { start: { prompt: string; ref: string | 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
       <form className="card flex flex-col gap-5 p-5 lg:sticky lg:top-[76px]" onSubmit={(e) => { e.preventDefault(); if (ready && price?.enough) make.mutate(); }}>
-        <div><h1 className="text-2xl">3D object</h1><p className="mt-1 text-sm text-muted">From a picture or a few words. Turn it, download it, or stand it in a world.</p></div>
+        <div><h1 className="caps text-2xl">3D object</h1><p className="mt-1 text-sm text-muted">From a picture or a few words. Turn it, download it, or stand it in a world.</p></div>
         <ReferencePicker ids={pictures} max={1} onChange={(ids) => { reset(); setPictures(ids); }} hint="One thing on a plain background works best." />
         <Field label={pictures.length > 0 ? "Anything to add? (optional)" : "What is it?"}>{(ids) => <textarea {...ids} className="input" rows={3} maxLength={1000} value={prompt} onChange={(e) => { reset(); setPrompt(e.target.value); }} placeholder="A carved wooden chair with a woven seat" />}</Field>
         <Choice<Quality> label="Quality" value={quality} onChange={(q) => { reset(); setQuality(q); }} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] }))} />

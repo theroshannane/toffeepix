@@ -28,7 +28,7 @@ export function FilmSettings({ film, edit }: { film: Film; edit: (change: FilmEd
   const remove = useMutation({ mutationFn: () => api(`/films/${film.id}`, { method: "DELETE" }), onSuccess: () => { void client.invalidateQueries({ queryKey: ["films"] }); router.push("/film"); }, onError: (e) => say(problem(e), "bad") });
   const set = (change: Partial<typeof words>) => setWords({ ...words, ...change });
   const music = (change: Partial<typeof content.music>) => edit({ music: { ...content.music, ...change } });
-  const tick = (label: string, checked: boolean, onChange: (on: boolean) => void) => <label className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-blue" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
+  const tick = (label: string, checked: boolean, onChange: (on: boolean) => void) => <label className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-accent" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>;
 
   return (
     <details className="card p-5">

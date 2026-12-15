@@ -39,7 +39,7 @@ function Pictures({ ids, name }: { ids: string[]; name: string }) {
   const [main, ...rest] = ids;
   return (
     <div className="light-table rounded-[26px] p-3">
-      <div className="aspect-[4/5] overflow-hidden rounded-[18px] bg-white">
+      <div className="aspect-[4/5] overflow-hidden rounded-[18px] bg-surface">
         {main
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={fileUrl(main, 1200)} alt={name ? `${name}, main picture` : "Main picture"} className="size-full object-cover" />
@@ -95,7 +95,7 @@ export function CharacterEditor({ person }: { person: CharacterDetail | null }) 
           <Field label="Name">{(ids) => <input {...ids} className="input" required maxLength={60} value={name} onChange={(e) => set({ name: e.target.value })} />}</Field>
           <fieldset><legend className="mb-1.5 text-sm font-medium">Who is this?</legend>
             <div className="grid gap-2 sm:grid-cols-3">{WHO.map((w) => (
-              <label key={w.value} className="flex cursor-pointer flex-col rounded-2xl border border-line px-4 py-3 transition-colors hover:border-field has-checked:border-blue has-checked:bg-blue-wash has-focus-visible:outline-2 has-focus-visible:outline-blue">
+              <label key={w.value} className="flex cursor-pointer flex-col rounded-2xl border border-line px-4 py-3 transition-colors hover:border-field has-checked:border-accent has-checked:bg-accent-wash has-focus-visible:outline-2 has-focus-visible:outline-accent">
                 <input type="radio" name="identity" value={w.value} checked={identity === w.value} onChange={() => { set({ identity: w.value }); setPromised(false); }} className="sr-only" />
                 <span className="font-medium">{w.label}</span><span className="text-[13px] text-soft">{w.note}</span>
               </label>
@@ -103,7 +103,7 @@ export function CharacterEditor({ person }: { person: CharacterDetail | null }) 
           </fieldset>
           {identity !== "invented" && (hasConsent
             ? <p className="rounded-2xl bg-green-wash px-4 py-3 text-sm text-green-deep">You confirmed this on {new Date(person!.consentAt!).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>
-            : <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-blue" checked={promised} onChange={(e) => setPromised(e.target.checked)} /><span>{PROMISE[identity]}</span></label>)}
+            : <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-paper px-4 py-3 text-sm"><input type="checkbox" className="mt-0.5 size-[18px] shrink-0 accent-accent" checked={promised} onChange={(e) => setPromised(e.target.checked)} /><span>{PROMISE[identity]}</span></label>)}
           {words("appearance", "How they look", "Woman in her sixties, short silver hair, warm brown skin, laughter lines, round glasses", 4)}
           {words("clothing", "What they usually wear", "A mustard linen shirt", 2)}
           {words("manner", "How they carry themselves", "Unhurried, quick to smile", 2)}

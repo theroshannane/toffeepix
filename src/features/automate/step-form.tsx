@@ -26,7 +26,7 @@ function Words({ field, step, before, onSet }: { field: Extract<FieldDef, { type
       <Field label={field.label} hint={field.hint}>{(ids) => field.type === "words"
         ? <textarea {...ids} ref={box} className="input text-[15px]" rows={field.rows ?? 3} maxLength={6000} value={value} placeholder={field.placeholder} onChange={(e) => onSet(e.target.value, field.key)} />
         : <input {...ids} ref={box} className="input text-[15px]" maxLength={500} value={value} placeholder={field.placeholder} onChange={(e) => onSet(e.target.value, field.key)} />}</Field>
-      {sources.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5"><span className="text-[13px] text-muted">Put in</span>{sources.map((s) => <button key={s.id} type="button" onClick={() => insert(s.id)} className="rounded-full border border-field bg-white px-2.5 py-1 text-[13px] font-medium transition-colors hover:border-blue hover:text-blue-deep">{s.name}</button>)}</div>}
+      {sources.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5"><span className="text-[13px] text-muted">Put in</span>{sources.map((s) => <button key={s.id} type="button" onClick={() => insert(s.id)} className="rounded-full border border-field bg-surface px-2.5 py-1 text-[13px] font-medium transition-colors hover:border-accent hover:text-accent-deep">{s.name}</button>)}</div>}
     </div>
   );
 }
@@ -39,7 +39,7 @@ function From({ field, step, before, onSet }: { field: Extract<FieldDef, { type:
     <fieldset className="min-w-0">
       <legend className="mb-1.5 text-sm font-medium">{field.label}</legend>
       {sources.length === 0 ? <p className="text-[13px] text-muted">No step before this one makes {field.kinds.length === 1 ? `a ${field.kinds[0] === "image" ? "picture" : field.kinds[0] === "audio" ? "sound" : "video"}` : "a file"} yet.</p>
-        : <div className="flex flex-wrap gap-2">{sources.map((s) => { const Icon = STEP_ICON[s.kind]; return <label key={s.id} className="flex cursor-pointer items-center gap-2 rounded-xl border border-field px-3 py-2 text-sm font-medium transition-colors hover:border-[#98a2b3] has-checked:border-blue has-checked:bg-blue-wash has-checked:text-blue-deep has-focus-visible:outline-2 has-focus-visible:outline-blue"><input type="checkbox" className="sr-only" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} /><Icon size={16} />{s.name}</label>; })}</div>}
+        : <div className="flex flex-wrap gap-2">{sources.map((s) => { const Icon = STEP_ICON[s.kind]; return <label key={s.id} className="flex cursor-pointer items-center gap-2 rounded-xl border border-field px-3 py-2 text-sm font-medium transition-colors hover:border-white/25 has-checked:border-accent has-checked:bg-accent-wash has-checked:text-accent-deep has-focus-visible:outline-2 has-focus-visible:outline-accent"><input type="checkbox" className="sr-only" checked={chosen.includes(s.id)} onChange={() => toggle(s.id)} /><Icon size={16} />{s.name}</label>; })}</div>}
     </fieldset>
   );
 }
@@ -64,7 +64,7 @@ function OneField({ field, step, before, onSet }: { field: FieldDef; step: Step;
       ? <Choice label={field.label} value={String(value ?? field.fallback)} onChange={onSet} options={field.options} />
       : <Field label={field.label}>{(ids) => <select {...ids} className="input text-[15px]" value={String(value ?? field.fallback)} onChange={(e) => onSet(e.target.value)}>{field.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>}</Field>;
     case "number": return <Field label={field.label}>{(ids) => <input {...ids} type="number" className="input nums text-[15px]" min={field.min} max={field.max} value={Number(value ?? field.fallback)} onChange={(e) => onSet(Math.min(field.max, Math.max(field.min, Number(e.target.value))), field.key)} />}</Field>;
-    case "flag": return <label className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-blue" checked={value === true} onChange={(e) => onSet(e.target.checked)} />{field.label}</label>;
+    case "flag": return <label className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-accent" checked={value === true} onChange={(e) => onSet(e.target.checked)} />{field.label}</label>;
     default: return <Saved field={field} value={String(value ?? "")} onSet={onSet} />;
   }
 }
@@ -81,14 +81,14 @@ export function StepForm({ step, steps, problem, price, onChange, onMove, onRemo
     <div className="flex flex-col gap-5">
       <div className="flex items-start gap-3">
         <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${toneOf(step.kind).chip}`}><Icon size={21} /></span>
-        <div className="min-w-0 flex-1"><input aria-label="Name of this step" value={step.name} maxLength={60} onChange={(e) => onChange({ name: e.target.value }, `${step.id}:name`)} className="display -mx-2 -mt-1 w-full rounded-lg px-2 py-1 text-lg font-semibold hover:bg-paper focus:bg-white" /><p className="text-[13px] text-muted">{type.name}. {type.about}.</p></div>
+        <div className="min-w-0 flex-1"><input aria-label="Name of this step" value={step.name} maxLength={60} onChange={(e) => onChange({ name: e.target.value }, `${step.id}:name`)} className="display -mx-2 -mt-1 w-full rounded-lg px-2 py-1 text-lg font-semibold hover:bg-paper focus:bg-surface" /><p className="text-[13px] text-muted">{type.name}. {type.about}.</p></div>
       </div>
       {problem && <p className="flex items-start gap-2 rounded-xl bg-red-wash px-3 py-2.5 text-sm text-red-deep"><CircleAlert size={17} className="mt-0.5 shrink-0" />{problem}</p>}
       {type.fields.map((field) => <OneField key={field.key} field={field} step={step} before={before} onSet={set(field.key)} />)}
       {step.kind === "send" && <p className="text-[13px] text-muted">The other app gets the words and links to the files that work for a day. Put {"\"Ask me first\""} before this if you want a say.</p>}
-      {step.kind === "agent" && <p className="text-[13px] text-muted"><Link href="/agents" className="font-medium text-blue-deep underline underline-offset-4">See what each agent does</Link></p>}
+      {step.kind === "agent" && <p className="text-[13px] text-muted"><Link href="/agents" className="font-medium text-accent-deep underline underline-offset-4">See what each agent does</Link></p>}
       {gates.length > 0 && <Field label="When to run it">{(ids) => <select {...ids} className="input text-[15px]" value={step.when ? `${step.when.step}:${step.when.is}` : ""} onChange={(e) => { const [s, is] = e.target.value.split(":"); onChange({ when: s ? { step: s, is: is as "yes" | "no" } : undefined }); }}><option value="">Always</option>{gates.flatMap((g) => (["yes", "no"] as const).map((is) => <option key={`${g.id}${is}`} value={`${g.id}:${is}`}>{`Only if "${g.name}" says ${is}`}</option>))}</select>}</Field>}
-      {!["text-in", "file-in", "approve", "if"].includes(step.kind) && <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-0.5 size-5 accent-blue" checked={step.optional === true} onChange={(e) => onChange({ optional: e.target.checked })} /><span><span className="font-medium">Carry on if this goes wrong</span></span></label>}
+      {!["text-in", "file-in", "approve", "if"].includes(step.kind) && <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-0.5 size-5 accent-accent" checked={step.optional === true} onChange={(e) => onChange({ optional: e.target.checked })} /><span><span className="font-medium">Carry on if this goes wrong</span></span></label>}
       {price && price.credits > 0 && <p className="nums rounded-xl bg-paper px-3 py-2.5 text-[13px] text-soft">About {price.credits} {price.credits === 1 ? "credit" : "credits"}{price.note && `, with ${price.note}`}</p>}
       <div className="flex flex-wrap items-center gap-1 border-t pt-4"><button type="button" onClick={() => onMove(-1)} disabled={index === 0} className="btn btn-quiet btn-small"><ArrowLeft size={16} />Earlier</button><button type="button" onClick={() => onMove(1)} disabled={index === steps.length - 1} className="btn btn-quiet btn-small">Later<ArrowRight size={16} /></button><button type="button" onClick={onRemove} className="btn btn-danger btn-small ml-auto"><Trash2 size={16} />Remove</button></div>
     </div>

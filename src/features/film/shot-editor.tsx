@@ -72,7 +72,7 @@ function Tries({ view, onChange }: { view: ShotView; onChange: (next: Partial<Sh
           <ul className="flex flex-wrap gap-2">{g.tries.map((job, i) => {
             const isUsed = job.asset!.id === g.used?.id;
             return (
-              <li key={job.id}><button type="button" aria-pressed={isUsed} aria-label={`Use ${g.key === "frame" ? "still" : "take"} ${g.tries.length - i}`} onClick={() => onChange({ [g.key]: job.asset!.id })} className={`block h-14 w-20 overflow-hidden rounded-lg bg-[#0b1220] ${isUsed ? "ring-3 ring-blue" : "ring-1 ring-line hover:ring-[#98a2b3]"}`}>
+              <li key={job.id}><button type="button" aria-pressed={isUsed} aria-label={`Use ${g.key === "frame" ? "still" : "take"} ${g.tries.length - i}`} onClick={() => onChange({ [g.key]: job.asset!.id })} className={`block h-14 w-20 overflow-hidden rounded-lg bg-[#0b1220] ${isUsed ? "ring-3 ring-accent" : "ring-1 ring-line hover:ring-white/25"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {(job.asset!.kind === "image" || job.asset!.hasPoster) && <img src={fileUrl(job.asset!.id, 320)} alt="" className="size-full object-cover" />}
               </button></li>

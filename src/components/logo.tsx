@@ -15,6 +15,15 @@ export function Logo({ height = 22 }: { height?: number }) {
   );
 }
 
+/** The mark on a toffee square, the way the app shows itself in the top bar. */
+export function LogoBadge({ size = 34 }: { size?: number }) {
+  return (
+    <span className="grid shrink-0 place-items-center rounded-[10px] bg-accent text-accent-ink shadow-[inset_0_-2px_0_rgb(120_70_0/50%),inset_0_1px_0_rgb(255_255_255/40%)]" style={{ width: size, height: size }} aria-hidden="true">
+      <Logo height={Math.round(size * 0.36)} />
+    </span>
+  );
+}
+
 export function Wordmark() {
-  return <span className="inline-flex items-center gap-2.5 text-ink"><Logo /><span className="display text-[19px] font-bold tracking-tight">ToffeePix</span></span>;
+  return <span className="inline-flex items-center gap-2.5 text-ink"><LogoBadge /><span className="display text-[19px] font-bold tracking-tight">ToffeePix</span></span>;
 }

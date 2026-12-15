@@ -14,5 +14,5 @@ export default async function SignUpPage({ searchParams }: { searchParams: Promi
   const token = tokenInPath(next);
   // Someone with a team invite does not need the preview code too.
   const teamInvite = token && (await openInvite(await getDb(), token)) ? token : undefined;
-  return <AuthForm mode="up" needsInvite={env.inviteCode !== ""} next={next} teamInvite={teamInvite} hasGoogle={env.hasGoogle} />;
+  return <AuthForm mode="up" needsInvite={env.inviteCode !== ""} next={next} teamInvite={teamInvite} socials={env.socialLogins} />;
 }

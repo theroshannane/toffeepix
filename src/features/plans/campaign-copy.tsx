@@ -10,7 +10,7 @@ export function CampaignCopy({ campaign }: { campaign: Campaign }) {
   return (
     <section aria-labelledby="copy" className="mb-12">
       <h2 id="copy" className="mb-4 text-2xl">The words</h2>
-      <p className="display max-w-3xl text-xl leading-snug font-medium text-[#344054]">{campaign.positioning}</p>
+      <p className="display max-w-3xl text-xl leading-snug font-medium text-soft">{campaign.positioning}</p>
       <dl className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{campaign.audiences.map((a) => <div key={a.name} className="border-l-2 border-violet pl-4"><dt className="font-semibold">{a.name}</dt><dd className="text-muted">{a.insight}</dd></div>)}</dl>
       <div className="mt-7 grid gap-4 lg:grid-cols-3">
         {campaign.concepts.map((c) => (
@@ -19,7 +19,7 @@ export function CampaignCopy({ campaign }: { campaign: Campaign }) {
             <p className="mt-3 text-muted">{c.hook}</p>
             <h3 className="mt-1 text-xl">{c.headline}</h3>
             <p className="mt-2">{c.body}</p>
-            <div className="mt-auto flex items-center justify-between gap-3 pt-5"><span className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-white">{c.cta}</span><button type="button" className="btn btn-quiet btn-small" onClick={() => copy(`${c.hook}\n\n${c.headline}\n\n${c.body}\n\n${c.cta}`)}><Copy size={16} />Copy<span className="sr-only"> {c.name}</span></button></div>
+            <div className="mt-auto flex items-center justify-between gap-3 pt-5"><span className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-canvas">{c.cta}</span><button type="button" className="btn btn-quiet btn-small" onClick={() => copy(`${c.hook}\n\n${c.headline}\n\n${c.body}\n\n${c.cta}`)}><Copy size={16} />Copy<span className="sr-only"> {c.name}</span></button></div>
           </article>
         ))}
       </div>

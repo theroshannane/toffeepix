@@ -12,7 +12,7 @@ import { BLANK_LOOK, LookForm } from "./look-form";
 function Swatch({ look }: { look: Look }) {
   const picture = look.references[0];
   return (
-    <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] bg-[#eef2f7]">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] bg-raised">
       {picture
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={fileUrl(picture, 640)} alt="" loading="lazy" className="size-full object-cover" />

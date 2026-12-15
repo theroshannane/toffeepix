@@ -25,7 +25,7 @@ interface MediaProps { asset: Asset; className?: string; onCover?: () => void }
 
 export function Media({ asset, className, onCover }: MediaProps) {
   if (asset.kind === "model") return <ObjectView key={asset.id} asset={asset} onCover={onCover} />;
-  if (asset.kind === "audio") return <div className="w-full max-w-xl self-center rounded-3xl bg-white p-6 shadow-lift sm:p-8"><Waveform tall id={asset.id} title={asset.title} peaks={asset.peaks} durationMs={asset.durationMs} /></div>;
+  if (asset.kind === "audio") return <div className="w-full max-w-xl self-center rounded-3xl bg-surface p-6 shadow-lift sm:p-8"><Waveform tall id={asset.id} title={asset.title} peaks={asset.peaks} durationMs={asset.durationMs} /></div>;
   if (asset.kind === "video") return <video key={asset.id} src={fileUrl(asset.id)} poster={asset.hasPoster ? fileUrl(asset.id, 1200) : undefined} controls loop playsInline preload="metadata" className={className} aria-label={asset.title} />;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={fileUrl(asset.id, 1200)} alt={asset.title} className={className} />;
@@ -75,7 +75,7 @@ function Opened({ asset, onOpen, onClose }: { asset: Asset; onOpen: (asset: Asse
             <a href={`${fileUrl(asset.id)}?download=1`} className="btn btn-primary flex-1"><Download size={18} />Download</a>
           </div>
           {(asset.kind === "image" || asset.kind === "video") && <button type="button" onClick={() => setTool("list")} className="btn btn-plain"><SlidersHorizontal size={18} />Edit</button>}
-          {job?.prompt && <div><h3 className="text-sm">{job.sound?.use === "voice" ? "Words" : "Prompt"}</h3><p className="mt-1 max-h-40 overflow-auto text-[14px] text-[#475467]">{job.prompt}</p></div>}
+          {job?.prompt && <div><h3 className="text-sm">{job.sound?.use === "voice" ? "Words" : "Prompt"}</h3><p className="mt-1 max-h-40 overflow-auto text-[14px] text-soft">{job.prompt}</p></div>}
           <dl className="nums grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px]">
             {job && <><dt className="text-muted">Made with</dt><dd>{job.model}</dd><dt className="text-muted">Cost</dt><dd>{inCredits(job.creditsCharged)}</dd></>}
             {asset.voice && <><dt className="text-muted">Voice</dt><dd>{asset.voice}</dd></>}
@@ -105,7 +105,7 @@ function Opened({ asset, onOpen, onClose }: { asset: Asset; onOpen: (asset: Asse
       </div>
       {adding && (
         <SoundPicker title="Add sound" busy={addSound.isPending} onPick={(audio) => addSound.mutate(audio)} onClose={() => setAdding(false)}>
-          <label className="mb-4 flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-blue" checked={keepSound} onChange={(e) => setKeepSound(e.target.checked)} />Keep the video&apos;s own sound too</label>
+          <label className="mb-4 flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" className="size-[18px] accent-accent" checked={keepSound} onChange={(e) => setKeepSound(e.target.checked)} />Keep the video&apos;s own sound too</label>
         </SoundPicker>
       )}
     </Dialog>

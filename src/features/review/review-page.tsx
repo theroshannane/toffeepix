@@ -37,10 +37,10 @@ export function ReviewPage({ token }: { token: string }) {
       <header className="mx-auto max-w-3xl pt-10 pb-8 sm:pt-16">
         <p className="mb-3 text-sm font-medium tracking-wide text-muted uppercase">{review.client ? `For ${review.client}` : "For review"}</p>
         <h1 className="text-[34px] leading-tight sm:text-[48px]">{review.project}</h1>
-        {review.note && <p className="mt-5 border-l-2 border-blue pl-4 text-lg whitespace-pre-line text-soft">{review.note}</p>}
+        {review.note && <p className="mt-5 border-l-2 border-accent pl-4 text-lg whitespace-pre-line text-soft">{review.note}</p>}
         <div className="mt-8 flex flex-wrap items-end gap-4 rounded-3xl bg-paper p-4">
           <label className="grid min-w-[220px] flex-1 gap-1.5 text-sm font-medium">Your name, so the team knows who said what
-            <input className="input bg-white" maxLength={80} value={name} onChange={(e) => keepName(e.target.value)} placeholder="Priya from Acme" autoComplete="name" />
+            <input className="input bg-surface" maxLength={80} value={name} onChange={(e) => keepName(e.target.value)} placeholder="Priya from Acme" autoComplete="name" />
           </label>
           <p className="nums pb-3 text-sm text-muted">{yes.size} of {review.files.length} approved</p>
         </div>
@@ -54,7 +54,7 @@ export function ReviewPage({ token }: { token: string }) {
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-dvh bg-white px-4 sm:px-8"><div className="mx-auto flex h-16 max-w-3xl items-center"><Wordmark /></div><main>{children}</main></div>;
+  return <div className="min-h-dvh bg-surface px-4 sm:px-8"><div className="mx-auto flex h-16 max-w-3xl items-center"><Wordmark /></div><main>{children}</main></div>;
 }
 
 function Preview({ file }: { file: File }) {
@@ -90,7 +90,7 @@ function Item({ n, file, token, name, mayDownload, answers, onSaid }: { n: numbe
       <div className="flex items-baseline gap-3"><span className="nums text-sm text-muted">{String(n).padStart(2, "0")}</span><h2 className="min-w-0 flex-1 truncate text-xl">{file.title}</h2>{approved && <span className="flex items-center gap-1 rounded-full bg-green-wash px-3 py-1 text-[13px] font-medium text-green-deep"><Check size={15} aria-hidden="true" />Approved</span>}</div>
       <Preview file={file} />
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={busy} onClick={() => void say("yes")} className="btn min-h-[46px] bg-green text-white hover:bg-green-deep"><Check size={18} />Approve</button>
+        <button type="button" disabled={busy} onClick={() => void say("yes")} className="btn min-h-[46px] bg-green text-canvas hover:bg-green-deep"><Check size={18} />Approve</button>
         <button type="button" disabled={busy} onClick={() => setMode(mode === "change" ? null : "change")} aria-expanded={mode === "change"} className="btn btn-plain"><PenLine size={17} />Ask for a change</button>
         <button type="button" disabled={busy} onClick={() => setMode(mode === "comment" ? null : "comment")} aria-expanded={mode === "comment"} className="btn btn-quiet"><MessageSquare size={17} />Comment</button>
         {mayDownload && <a href={`${file.url}?download=1`} className="btn btn-quiet ml-auto"><Download size={17} />Download</a>}

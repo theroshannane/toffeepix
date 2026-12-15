@@ -13,7 +13,7 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
                 const cover = p.covers[i];
                 const place = i === 0 ? "col-span-2 row-span-2" : "";
                 // eslint-disable-next-line @next/next/no-img-element
-                return cover ? <img key={i} src={fileUrl(cover.id, i === 0 ? 640 : 320)} alt="" loading="lazy" className={`size-full min-h-0 rounded-xl object-cover ${place}`} /> : <span key={i} className={`rounded-xl border border-dashed border-[#cdd5e1] bg-white/60 ${place}`} />;
+                return cover ? <img key={i} src={fileUrl(cover.id, i === 0 ? 640 : 320)} alt="" loading="lazy" className={`size-full min-h-0 rounded-xl object-cover ${place}`} /> : <span key={i} className={`rounded-xl border border-dashed border-field bg-surface/60 ${place}`} />;
               })}
             </div>
             <p className="display mt-3 truncate font-medium">{p.name}</p>

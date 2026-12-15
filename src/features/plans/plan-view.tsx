@@ -46,7 +46,7 @@ function Loaded({ plan }: { plan: Plan }) {
     <>
       <PageHead title={content.title} action={!isDraft && <div className="flex gap-2">{plan.projectId && <Link href={`/projects/${plan.projectId}`} className="btn btn-plain">Open project</Link>}<a href={`/api/v1/plans/${plan.id}/export`} className="btn btn-primary"><Download size={18} />Download all</a></div>}>{content.summary}</PageHead>
 
-      {plan.sample && <p className="mb-6 rounded-2xl border border-[#fde3a7] bg-[#fffaeb] px-4 py-3 text-sm text-[#7a4a05]"><strong className="font-semibold">This is a sample plan.</strong> No AI writing model is connected yet, so the words are placeholders.</p>}
+      {plan.sample && <p className="mb-6 rounded-2xl border border-warn-line bg-warn-wash px-4 py-3 text-sm text-warn"><strong className="font-semibold">This is a sample plan.</strong> No AI writing model is connected yet, so the words are placeholders.</p>}
       {content.notes?.map((note) => <p key={note} className="mb-4 text-sm text-muted">Note: {note}</p>)}
 
       {!isDraft && <section aria-label="What is being made" className="mb-12">{plan.jobs.some(isActive) && <p className="mb-3 flex items-center gap-2 font-medium"><Spinner label="Working" />{plan.jobs.filter((j) => !isActive(j)).length} of {plan.jobs.length} ready</p>}<ContactSheet frames={framesFromJobs(plan.jobs)} /></section>}

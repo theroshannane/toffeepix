@@ -31,7 +31,7 @@ function Title({ detail }: { detail: WorldDetail }) {
   const client = useQueryClient();
   const say = useSay();
   const save = useMutation({ mutationFn: (title: string) => api(`/worlds/${detail.id}`, { method: "PUT", json: { title } }), onSuccess: () => { for (const key of ["worlds", "world"]) void client.invalidateQueries({ queryKey: [key] }); }, onError: (e) => say(problem(e), "bad") });
-  return <h1 className="min-w-0 flex-1 text-[26px] sm:text-[32px]"><input aria-label="Name of this world" defaultValue={detail.title} maxLength={80} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== detail.title) save.mutate(t); }} className="-mx-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-white" /></h1>;
+  return <h1 className="min-w-0 flex-1 text-[26px] sm:text-[32px]"><input aria-label="Name of this world" defaultValue={detail.title} maxLength={80} onBlur={(e) => { const t = e.target.value.trim(); if (t && t !== detail.title) save.mutate(t); }} className="-mx-2 w-full rounded-xl bg-transparent px-2 py-1 hover:bg-paper focus:bg-surface" /></h1>;
 }
 
 function Editor({ detail }: { detail: WorldDetail }) {
@@ -72,13 +72,13 @@ function Editor({ detail }: { detail: WorldDetail }) {
         {asking ? <span className="flex items-center gap-1 text-sm">Delete?<button type="button" onClick={() => remove.mutate()} disabled={remove.isPending} className="btn btn-danger btn-small">Delete</button><button type="button" onClick={() => setAsking(false)} className="btn btn-quiet btn-small">Keep</button></span> : <button type="button" onClick={() => setAsking(true)} aria-label="Delete this world" className="btn btn-danger btn-icon"><Trash2 size={18} /></button>}
       </div>
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_350px]">
-        <div className="relative h-[58dvh] min-h-[340px] overflow-hidden rounded-[26px] bg-[#dfe8f3] shadow-rest lg:sticky lg:top-[76px] lg:h-[calc(100dvh-180px)]">
+        <div className="relative h-[58dvh] min-h-[340px] overflow-hidden rounded-[26px] bg-raised shadow-rest lg:sticky lg:top-[76px] lg:h-[calc(100dvh-180px)]">
           <WorldStage ref={stage} world={world} picked={picked} mode={mode} walking={walking} onPick={pick} onMove={move} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3"><button type="button" onClick={() => { setWalking((w) => !w); setPicked(null); }} aria-pressed={walking} className="glass pointer-events-auto flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium aria-pressed:bg-ink aria-pressed:text-white"><Footprints size={17} />{walking ? "Arrow keys to walk, drag to look" : "Walk around"}</button></div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3"><button type="button" onClick={() => { setWalking((w) => !w); setPicked(null); }} aria-pressed={walking} className="glass pointer-events-auto flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium aria-pressed:bg-ink aria-pressed:text-canvas"><Footprints size={17} />{walking ? "Arrow keys to walk, drag to look" : "Walk around"}</button></div>
         </div>
         <aside className="card flex flex-col gap-5 p-5" aria-label="Tools">
           {thing ? (
-            <><div className="flex items-baseline justify-between gap-3"><h2 className="truncate text-lg">{thing.name}</h2><button type="button" onClick={() => setPicked(null)} className="text-sm font-medium text-blue-deep underline-offset-4 hover:underline">Done</button></div><ThingPanel edits={edits} thing={thing} mode={mode} onMode={setMode} onPick={setPicked} /></>
+            <><div className="flex items-baseline justify-between gap-3"><h2 className="truncate text-lg">{thing.name}</h2><button type="button" onClick={() => setPicked(null)} className="text-sm font-medium text-accent-deep underline-offset-4 hover:underline">Done</button></div><ThingPanel edits={edits} thing={thing} mode={mode} onMode={setMode} onPick={setPicked} /></>
           ) : (
             <><Choice<Panel> label="Tools" hideLabel value={panel} onChange={setPanel} options={[{ value: "add", label: "Add" }, { value: "place", label: "Place" }, { value: "views", label: "Views" }, { value: "make", label: "Make" }]} />
               {panel === "add" && <AddPanel edits={edits} stage={getStage} onPick={setPicked} />}

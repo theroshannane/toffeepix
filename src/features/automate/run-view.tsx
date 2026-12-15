@@ -22,7 +22,7 @@ function CopyButton({ text }: { text: string }) {
 /** Text an agent wrote, with the pages it made as links. */
 function Prose({ text }: { text: string }) {
   const parts = text.split(/(\/designs\/[0-9a-f-]{36})/);
-  return <div className="max-w-[70ch] text-[16px] leading-relaxed whitespace-pre-wrap">{parts.map((p, i) => (i % 2 === 1 ? <Link key={i} href={p} className="font-medium text-blue-deep underline underline-offset-4">open the design</Link> : p))}</div>;
+  return <div className="max-w-[70ch] text-[16px] leading-relaxed whitespace-pre-wrap">{parts.map((p, i) => (i % 2 === 1 ? <Link key={i} href={p} className="font-medium text-accent-deep underline underline-offset-4">open the design</Link> : p))}</div>;
 }
 
 export function RunPage({ id }: { id: string }) {
@@ -46,7 +46,7 @@ function RunView({ run }: { run: RunDetail }) {
     <>
       <div className="mb-6 flex flex-wrap items-start gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-72">
-          <p className="mb-1 text-sm text-muted">{run.workflowId ? <Link href={`/workflows/${run.workflowId}`} className="font-medium text-blue-deep underline-offset-4 hover:underline">Open the workflow</Link> : run.parentId ? <Link href={`/runs/${run.parentId}`} className="font-medium text-blue-deep underline-offset-4 hover:underline">Part of another run</Link> : "An agent at work"}</p>
+          <p className="mb-1 text-sm text-muted">{run.workflowId ? <Link href={`/workflows/${run.workflowId}`} className="font-medium text-accent-deep underline-offset-4 hover:underline">Open the workflow</Link> : run.parentId ? <Link href={`/runs/${run.parentId}`} className="font-medium text-accent-deep underline-offset-4 hover:underline">Part of another run</Link> : "An agent at work"}</p>
           <h1 className="line-clamp-2 text-[26px] sm:text-[32px]">{run.title}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted"><RunBadge status={run.status} /><span className="nums">{inCredits(run.spent)} of {run.budget} spent</span></p>
         </div>
@@ -84,12 +84,12 @@ function TurnRow({ turn, run, index }: { turn: Turn; run: RunDetail; index: numb
   return (
     <li className="relative pb-7 pl-11 last:pb-0">
       <span aria-hidden="true" className="absolute top-8 bottom-0 left-[15px] w-px bg-line" />
-      <span className={`nums absolute top-0 left-0 grid size-8 place-items-center rounded-full text-[13px] font-semibold ${turn.status === "running" ? "bg-blue-wash text-blue-deep" : turn.status === "failed" || turn.status === "refused" ? "bg-red-wash text-red-deep" : "bg-[#eef2f7] text-soft"}`}>{turn.status === "running" && jobs.length === 0 ? <Spinner label="Working" /> : index + 1}</span>
+      <span className={`nums absolute top-0 left-0 grid size-8 place-items-center rounded-full text-[13px] font-semibold ${turn.status === "running" ? "bg-accent-wash text-accent-deep" : turn.status === "failed" || turn.status === "refused" ? "bg-red-wash text-red-deep" : "bg-raised text-soft"}`}>{turn.status === "running" && jobs.length === 0 ? <Spinner label="Working" /> : index + 1}</span>
       <p className="pt-1">{turn.say}</p>
       {frames.length > 0 && <div className="mt-3"><ContactSheet bare frames={frames} /></div>}
       {turn.status === "refused" && <p className="mt-1 text-sm text-muted">You said no{turn.text && turn.text !== "No." ? `: ${turn.text}` : ""}.</p>}
       {turn.status === "failed" && <p className="mt-1 text-sm text-red-deep">{turn.text}</p>}
-      {turn.status === "done" && turn.text && turn.text !== "Made." && (isQuiet ? <details className="mt-1"><summary className="text-sm font-medium text-blue-deep">What it found</summary><p className="mt-2 max-h-64 max-w-[75ch] overflow-y-auto rounded-xl bg-paper p-3.5 text-sm whitespace-pre-wrap text-soft">{turn.text}</p></details> : <div className="mt-1 text-soft"><Prose text={turn.text} /></div>)}
+      {turn.status === "done" && turn.text && turn.text !== "Made." && (isQuiet ? <details className="mt-1"><summary className="text-sm font-medium text-accent-deep">What it found</summary><p className="mt-2 max-h-64 max-w-[75ch] overflow-y-auto rounded-xl bg-paper p-3.5 text-sm whitespace-pre-wrap text-soft">{turn.text}</p></details> : <div className="mt-1 text-soft"><Prose text={turn.text} /></div>)}
     </li>
   );
 }

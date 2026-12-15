@@ -27,7 +27,7 @@ export function WorldsView({ objectId }: { objectId: string | null }) {
   return (
     <>
       <div className="mb-14 grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div><h1 className="text-[34px] sm:text-[46px]">Build a place.<br />Then film it.</h1><p className="mt-3 max-w-md text-muted">Describe somewhere, or show a photo or floor plan. Walk around it, move things, change the hour. Every picture and film you take of it matches.</p></div>
+        <div><h1 className="caps text-[34px] sm:text-[46px]">Build a place.<br />Then film it.</h1><p className="mt-3 max-w-md text-muted">Describe somewhere, or show a photo or floor plan. Walk around it, move things, change the hour. Every picture and film you take of it matches.</p></div>
         <form className="card flex flex-col gap-4 p-5" onSubmit={(e) => { e.preventDefault(); if (ready) make.mutate({ words, ...(picture[0] ? { pictureId: picture[0] } : {}), ...(objectId ? { objectId } : {}) }); }}>
           <Field label="What is this place?">{(ids) => <textarea {...ids} className="input" rows={3} maxLength={1500} value={words} onChange={(e) => setWords(e.target.value)} placeholder={IDEAS[0]} />}</Field>
           <div className="flex flex-wrap gap-1.5">{IDEAS.slice(1).map((idea) => <button key={idea} type="button" onClick={() => setWords(idea)} className="rounded-full border border-line px-3 py-1.5 text-left text-[13px] hover:border-field hover:bg-paper">{idea}</button>)}</div>

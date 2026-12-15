@@ -16,6 +16,8 @@ export function settingsFrom(params: URLSearchParams): Settings {
     ...BLANK, kind, quality: QUALITIES.find((q) => q === params.get("quality")) ?? BLANK.quality, prompt: (params.get("prompt") ?? "").slice(0, 4000), references: (params.get("ref") ?? "").split(",").filter(Boolean).slice(0, kind === "video" ? 1 : 4),
     characterIds: (params.get("character") ?? "").split(",").filter(Boolean).slice(0, 2), lookId: params.get("look") ?? "",
     aspect: ASPECTS.find((a) => a === aspect) ?? (kind === "video" ? "16:9" : "1:1"), durationSec: Number(params.get("seconds")) || 5, projectId: params.get("project") ?? "",
+    // A model named in the address is kept only if it suits these settings; settle() checks.
+    modelId: params.get("model") ?? "",
   };
 }
 

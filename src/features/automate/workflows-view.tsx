@@ -45,7 +45,7 @@ export function WorkflowsView() {
         : isPending ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading">{[0, 1, 2].map((i) => <div key={i} className="developing h-56 rounded-[22px]" />)}</div>
         : data.length > 0 && <section aria-labelledby="mine" className="mb-12"><h2 id="mine" className="mb-4 text-2xl">Yours</h2><ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{data.map((flow) => <Mine key={flow.id} flow={flow} />)}</ul></section>}
       <section aria-labelledby="start" className="mb-12">
-        <div className="mb-4 flex items-baseline justify-between gap-4"><h2 id="start" className="text-2xl">Start from one of these</h2><Link href="/templates" className="text-sm font-medium text-blue-deep underline-offset-4 hover:underline">More templates</Link></div>
+        <div className="mb-4 flex items-baseline justify-between gap-4"><h2 id="start" className="text-2xl">Start from one of these</h2><Link href="/templates" className="text-sm font-medium text-accent-deep underline-offset-4 hover:underline">More templates</Link></div>
         <ul className="overflow-hidden rounded-[22px] border">{RECIPES.map((r) => (
           <li key={r.id} className="border-b last:border-b-0">
             <button type="button" disabled={busy} onClick={() => create.mutate(r)} className="grid w-full items-center gap-x-8 gap-y-3 px-5 py-4 text-left transition-colors hover:bg-paper md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
@@ -55,7 +55,7 @@ export function WorkflowsView() {
           </li>
         ))}</ul>
       </section>
-      {recent && recent.length > 0 && <section aria-labelledby="recent"><div className="mb-3 flex items-baseline justify-between gap-4"><h2 id="recent" className="text-2xl">Lately</h2><Link href="/runs" className="text-sm font-medium text-blue-deep underline-offset-4 hover:underline">See everything</Link></div><RunList runs={recent.slice(0, 5)} /></section>}
+      {recent && recent.length > 0 && <section aria-labelledby="recent"><div className="mb-3 flex items-baseline justify-between gap-4"><h2 id="recent" className="text-2xl">Lately</h2><Link href="/runs" className="text-sm font-medium text-accent-deep underline-offset-4 hover:underline">See everything</Link></div><RunList runs={recent.slice(0, 5)} /></section>}
     </>
   );
 }

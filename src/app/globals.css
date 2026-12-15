@@ -1,37 +1,61 @@
 @import "tailwindcss";
 
+/*
+ * ToffeePix runs dark: a near-black canvas so pictures and video carry the colour.
+ * One accent, toffee amber, marks the thing to press. Text sits in three greys by importance.
+ */
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
-  --color-ink: #111827;
-  --color-muted: #667085;
-  --color-soft: #475467;
-  --color-line: #e5e7eb;
-  --color-field: #d0d5dd;
-  --color-paper: #f8fafc;
-  --color-blue: #2563eb;
-  --color-blue-deep: #1d4ed8;
-  --color-blue-wash: #eff5ff;
-  --color-violet: #7c3aed;
-  --color-violet-deep: #6d28d9;
-  --color-violet-wash: #f5f1ff;
-  --color-green: #16a34a;
-  --color-green-deep: #15803d;
-  --color-green-wash: #ecfdf3;
-  --color-red-deep: #b42318;
-  --color-red-wash: #fef3f2;
-  --shadow-lift: 0 1px 2px rgb(16 24 40 / 5%), 0 12px 32px -12px rgb(16 24 40 / 16%);
-  --shadow-rest: 0 1px 2px rgb(16 24 40 / 4%), 0 4px 16px -8px rgb(16 24 40 / 10%);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+
+  /* Surfaces, from the page up. */
+  --color-canvas: #09090b;
+  --color-surface: #111114;
+  --color-raised: #18181c;
+  --color-paper: #18181c;
+  --color-hover: #222227;
+
+  /* Text, by importance. */
+  --color-ink: #f5f5f6;
+  --color-soft: #b4b4bc;
+  --color-muted: #8b8b95;
+
+  /* Lines. */
+  --color-line: rgb(255 255 255 / 8%);
+  --color-field: rgb(255 255 255 / 14%);
+
+  /* Toffee: the one thing to press. Deep is its readable text tone on dark. */
+  --color-accent: #ffb21f;
+  --color-accent-hover: #ffbf45;
+  --color-accent-deep: #ffc95c;
+  --color-accent-wash: rgb(255 178 31 / 12%);
+  --color-accent-ink: #1c1203;
+
+  /* Meaning, never decoration: violet for AI help, green for done, red for trouble, warm for notices. */
+  --color-violet: #a98bff;
+  --color-violet-deep: #c7b4ff;
+  --color-violet-wash: rgb(169 139 255 / 14%);
+  --color-green: #3ddc84;
+  --color-green-deep: #6eeaa6;
+  --color-green-wash: rgb(61 220 132 / 12%);
+  --color-red-deep: #ff8f86;
+  --color-red-wash: rgb(255 102 92 / 13%);
+  --color-warn: #ffd27a;
+  --color-warn-wash: rgb(255 190 60 / 10%);
+  --color-warn-line: rgb(255 190 60 / 30%);
+
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 18px 40px -16px rgb(0 0 0 / 75%);
+  --shadow-rest: 0 1px 0 rgb(255 255 255 / 3%) inset, 0 8px 24px -14px rgb(0 0 0 / 60%);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   * { border-color: var(--color-line); }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.022em; line-height: 1.12; text-wrap: balance; }
-  h1, h2 { font-weight: 600; }
-  h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: dark; scrollbar-color: #2b2b31 transparent; background: var(--color-canvas); }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+  h1, h2 { font-weight: 700; }
+  h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
   p { text-wrap: pretty; }
   button, [role="button"], summary, select, label[for] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
@@ -39,63 +63,87 @@
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); transition: transform 200ms var(--ease-settle); }
   details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
-  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
-  ::placeholder { color: #667085; opacity: 1; }
-  ::selection { background: #dbe7ff; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::placeholder { color: #6f6f79; opacity: 1; }
+  ::selection { background: rgb(255 178 31 / 32%); color: #fff; }
   dialog { margin: auto; }
-  dialog::backdrop { background: rgb(17 24 39 / 42%); backdrop-filter: blur(6px); }
+  dialog::backdrop { background: rgb(0 0 0 / 70%); backdrop-filter: blur(6px); }
 }
 
 @layer components {
   .nums { font-variant-numeric: tabular-nums; }
 
-  .card { background: #fff; border: 1px solid var(--color-line); border-radius: 22px; box-shadow: var(--shadow-rest); }
+  /* Big words in capitals, the way the studios announce themselves. */
+  .caps { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.04; }
+  .kicker { font-family: var(--font-display); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; }
 
-  .glass { background: rgb(255 255 255 / 78%); backdrop-filter: blur(18px) saturate(1.6); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 16px; box-shadow: var(--shadow-rest); }
 
-  /* The light table: a soft lamp under the pictures. */
-  .light-table { background: radial-gradient(110% 80% at 50% 0%, #fff 0%, #f8fafc 55%, #eff3f9 100%); box-shadow: inset 0 0 0 1px var(--color-line), inset 0 24px 60px -40px rgb(37 99 235 / 18%); }
+  .glass { background: rgb(9 9 11 / 80%); backdrop-filter: blur(18px) saturate(1.4); }
 
-  .input { width: 100%; min-height: 46px; border: 1px solid var(--color-field); border-radius: 14px; background: #fff; padding: 10px 14px; font-size: 16px; transition: border-color 150ms, box-shadow 150ms; }
-  .input:hover { border-color: #98a2b3; }
-  .input:focus { outline: none; border-color: var(--color-blue); box-shadow: 0 0 0 4px rgb(37 99 235 / 14%); }
+  /* The stage under the pictures: a little lift in the middle of the dark. */
+  .light-table { background: radial-gradient(120% 90% at 50% 0%, #17171b 0%, #101013 60%, #0c0c0e 100%); box-shadow: inset 0 0 0 1px var(--color-line); }
+
+  .input { width: 100%; min-height: 46px; border: 1px solid var(--color-field); border-radius: 12px; background: var(--color-raised); color: var(--color-ink); padding: 10px 14px; font-size: 16px; transition: border-color 150ms, box-shadow 150ms; }
+  .input:hover { border-color: rgb(255 255 255 / 24%); }
+  .input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 4px rgb(255 178 31 / 16%); }
   textarea.input { line-height: 1.5; resize: vertical; }
-  select.input { appearance: none; padding-right: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  select.input { appearance: none; padding-right: 38px; background: var(--color-raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%238b8b95' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 550; white-space: nowrap; transition: background-color 150ms, border-color 150ms, box-shadow 150ms, transform 150ms var(--ease-settle); }
-  .btn:active:not(:disabled) { transform: scale(0.975); }
-  .btn:disabled { opacity: 0.5; }
-  .btn-primary { background: var(--color-blue); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 20px -10px rgb(37 99 235 / 70%); }
-  .btn-primary:hover:not(:disabled) { background: var(--color-blue-deep); }
-  .btn-violet { background: var(--color-violet); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 20px -10px rgb(124 58 237 / 70%); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; font-weight: 600; white-space: nowrap; transition: background-color 150ms, border-color 150ms, box-shadow 150ms, color 150ms, transform 150ms var(--ease-settle); }
+  .btn:active:not(:disabled) { transform: translateY(1px) scale(0.985); }
+  .btn:disabled { opacity: 0.45; }
+  /* The one button to press: toffee with a pressed-in lower edge. */
+  .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: inset 0 -3px 0 rgb(120 70 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 40%), 0 8px 18px -8px rgb(255 178 31 / 45%); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+  .btn-violet { background: var(--color-violet); color: #140c2b; box-shadow: inset 0 -3px 0 rgb(60 30 140 / 45%), inset 0 1px 0 rgb(255 255 255 / 35%); }
   .btn-violet:hover:not(:disabled) { background: var(--color-violet-deep); }
-  .btn-plain { background: #fff; border: 1px solid var(--color-field); }
-  .btn-plain:hover:not(:disabled) { background: var(--color-paper); border-color: #98a2b3; }
-  .btn-quiet { padding: 0 14px; color: var(--color-ink); }
-  .btn-quiet:hover:not(:disabled) { background: #f1f4f8; }
+  /* White on black, for the second-most important thing. */
+  .btn-light { background: #fff; color: #0b0b0d; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 14%); }
+  .btn-light:hover:not(:disabled) { background: #ececef; }
+  .btn-plain { background: rgb(255 255 255 / 5%); color: var(--color-ink); border: 1px solid rgb(255 255 255 / 10%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%); }
+  .btn-plain:hover:not(:disabled) { background: rgb(255 255 255 / 9%); border-color: rgb(255 255 255 / 16%); }
+  .btn-quiet { padding: 0 14px; color: var(--color-soft); }
+  .btn-quiet:hover:not(:disabled) { background: rgb(255 255 255 / 6%); color: var(--color-ink); }
   .btn-danger { color: var(--color-red-deep); padding: 0 14px; }
   .btn-danger:hover:not(:disabled) { background: var(--color-red-wash); }
-  .btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
   .btn-icon { width: 44px; padding: 0; }
 
+  /* A setting shown as a small glass pill, as in the composer. */
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--color-ink); background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 10%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%); transition: background-color 150ms, border-color 150ms; }
+  .chip:hover { background: rgb(255 255 255 / 9%); }
+
+  /* A tile that lifts its edge when pointed at. */
+  .tile { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 16px; transition: background-color 180ms, border-color 180ms, transform 220ms var(--ease-settle); }
+  .tile:hover { background: #16161a; border-color: rgb(255 255 255 / 14%); }
+
+  /* The frame round a featured piece: a thick toffee edge, pressed in at the bottom like the button. */
+  .showcase { border: 6px solid var(--color-accent); border-radius: 22px; box-shadow: 0 6px 0 #a8670a, 0 30px 60px -30px rgb(255 178 31 / 35%); }
+
   /* The price ticket: what something costs, before it is made. */
-  .ticket { --tear: 112px; position: relative; display: flex; overflow: hidden; border: 1px solid var(--color-field); border-radius: 14px; background: #fff; box-shadow: var(--shadow-rest); }
-  .ticket::before, .ticket::after { content: ""; position: absolute; left: calc(var(--tear) - 9px); width: 18px; height: 18px; border: 1px solid var(--color-field); border-radius: 50%; background: #fff; }
+  .ticket { --tear: 112px; --hole: var(--color-surface); position: relative; display: flex; overflow: hidden; border: 1px solid var(--color-field); border-radius: 14px; background: var(--color-raised); }
+  .ticket::before, .ticket::after { content: ""; position: absolute; left: calc(var(--tear) - 9px); width: 18px; height: 18px; border: 1px solid var(--color-field); border-radius: 50%; background: var(--hole); }
   .ticket::before { top: -10px; }
   .ticket::after { bottom: -10px; }
 
   /* Frames keep their true shape and fill each row. */
-  .sheet { display: flex; flex-wrap: wrap; gap: 14px; --row: 220px; }
+  .sheet { display: flex; flex-wrap: wrap; gap: 10px; --row: 230px; }
   .sheet::after { content: ""; flex-grow: 9999; }
   .frame { position: relative; flex: var(--ratio) 1 calc(var(--ratio) * var(--row)); max-width: calc(var(--ratio) * var(--row) * 1.5); min-width: 0; }
-  @media (max-width: 640px) { .sheet { --row: 150px; gap: 10px; } }
+  @media (max-width: 640px) { .sheet { --row: 150px; gap: 8px; } }
+
+  /* Hide the bar under a row that scrolls sideways; the arrows and the swipe do the work. */
+  .rail { scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { scroll-snap-align: start; }
 
   /* The hours of a day, drawn as its sky. */
   .hours { background: linear-gradient(90deg, #0b1226 0%, #16204a 20%, #ffbf8a 28%, #9cc6f2 38%, #5b9be6 54%, #cfe0f2 68%, #ff9a5f 78%, #3a3466 84%, #0b1226 92%); }
-  .hours::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; background: var(--color-ink); box-shadow: var(--shadow-lift); }
-  .hours::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: var(--color-ink); box-shadow: var(--shadow-lift); }
+  .hours::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; background: var(--color-canvas); box-shadow: var(--shadow-lift); }
+  .hours::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; background: var(--color-canvas); box-shadow: var(--shadow-lift); }
 
-  .developing { background: linear-gradient(100deg, #eef2f7 20%, #f9fbfd 40%, #eef2f7 60%) 0 0 / 240% 100%; animation: develop 1.8s linear infinite; }
+  .developing { background: linear-gradient(100deg, #141417 20%, #202026 40%, #141417 60%) 0 0 / 240% 100%; animation: develop 1.8s linear infinite; }
 }
 
 @keyframes develop { to { background-position: -240% 0; } }
