@@ -65,6 +65,18 @@ describe("forgotten password", () => {
     expect((await post("/reset-password", { newPassword: "third-long-password", token })).status).toBe(400);
   });
 
+  test("using the emailed link proves the address, so Google or GitHub can join the account later", async () => {
+    await join("ana@example.test");
+    const verified = async () => (await db.select({ v: schema.users.emailVerified }).from(schema.users).where(eq(schema.users.email, "ana@example.test")))[0]?.v;
+    expect(await verified()).toBe(false);
+    await post("/request-password-reset", { email: "ana@example.test" });
+    await settle();
+    expect(await verified()).toBe(false);
+    const token = new URL(sent[0]!.link).searchParams.get("token");
+    expect((await post("/reset-password", { newPassword: "another-long-password", token })).status).toBe(200);
+    expect(await verified()).toBe(true);
+  });
+
   test("an address nobody uses gets the same answer and no email", async () => {
     await join("ana@example.test");
     const [real, unknown] = [await post("/request-password-reset", { email: "ana@example.test" }), await post("/request-password-reset", { email: "nobody@example.test" })];

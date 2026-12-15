@@ -84,7 +84,9 @@ const TOOLS: Tool[] = [
 ];
 
 /** The sign-up offer beside six tools, the way the home page leads into the studios. */
-export function PromoTiles({ isIn }: { isIn: boolean }) {
+/** `canBuy` is whether a signed-in person can buy credits yet; until then the tile sends them to make something. */
+export function PromoTiles({ isIn, canBuy = false }: { isIn: boolean; canBuy?: boolean }) {
+  const toBilling = isIn && canBuy;
   return (
     <section aria-label="Start here" className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
       <div className="relative isolate flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-[20px] px-6 py-10 text-center ring-1 ring-white/10">
@@ -92,7 +94,7 @@ export function PromoTiles({ isIn }: { isIn: boolean }) {
         <span className="rounded-full bg-black/35 px-3 py-1 text-[12px] font-semibold text-accent-deep ring-1 ring-accent/30">{isIn ? "Your account" : "On sign-up"}</span>
         <p className="caps mt-4 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)]">{isIn ? "Every failed job" : `${PLANS.free.credits} free credits`}<br /><span className="text-accent">{isIn ? "comes back free" : "No card needed"}</span></p>
         <p className="mt-3 max-w-xs text-[14px] text-soft">See the price of every piece before you make it. If a model fails, the credits come straight back.</p>
-        <Link href={isIn ? "/billing" : "/create"} className="btn btn-primary mt-6 min-h-[48px] px-6">{isIn ? "Add credits" : "Start making"}<ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link href={toBilling ? "/billing" : "/create"} className="btn btn-primary mt-6 min-h-[48px] px-6">{toBilling ? "Add credits" : "Start making"}<ArrowRight size={18} aria-hidden="true" /></Link>
       </div>
       <ul className="grid grid-cols-2 gap-3 xl:grid-cols-3">
         {TOOLS.map((t) => (

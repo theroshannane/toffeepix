@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, problem, type FlowPrice, type Workflow } from "@/client/api";
-import { useProjects } from "@/client/hooks";
+import { useMe, useProjects } from "@/client/hooks";
 import { Dialog, Field, Problem, Spinner } from "@/components/ui";
 import type { Step } from "@/lib/workflow";
 import { areFilled, Inputs, startInputs } from "./inputs";
@@ -25,6 +25,8 @@ export function RunDialog({ flow, onClose }: { flow: Pick<Workflow, "id" | "name
   const client = useQueryClient();
   const { data: price } = useFlowPrice(flow.steps, flow.id);
   const { data: projects } = useProjects();
+  const { data: me } = useMe();
+  const canBuy = me?.connected.payments ?? false;
   const [inputs, setInputs] = useState(() => startInputs(flow.steps));
   const [limit, setLimit] = useState<number | null>(null);
   const [projectId, setProjectId] = useState("");
@@ -40,7 +42,7 @@ export function RunDialog({ flow, onClose }: { flow: Pick<Workflow, "id" | "name
         <Inputs steps={flow.steps} value={inputs} onChange={setInputs} />
         {projects && projects.length > 0 && <Field label="Keep the files in">{(f) => <select {...f} className="input" value={projectId} onChange={(e) => setProjectId(e.target.value)}><option value="">No project</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}</Field>}
         <Limit value={budget} onChange={setLimit} price={price} />
-        {isShort && <p className="rounded-xl bg-warn-wash px-3 py-2.5 text-sm text-warn">You may run out part way. <Link href="/billing" className="font-medium underline underline-offset-4">Add credits</Link></p>}
+        {isShort && <p className="rounded-xl bg-warn-wash px-3 py-2.5 text-sm text-warn">You may run out part way. {canBuy ? <Link href="/billing" className="font-medium underline underline-offset-4">Add credits</Link> : "Lower the limit or the quality to be safe."}</p>}
         {start.isError && <Problem>{problem(start.error)}</Problem>}
         <button type="submit" disabled={!price || start.isPending || start.isSuccess || !areFilled(flow.steps, inputs)} className="btn btn-primary">{start.isPending || start.isSuccess ? <Spinner label="Starting" /> : <Play size={17} />}Start</button>
       </form>

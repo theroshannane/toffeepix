@@ -68,6 +68,26 @@ describe("plans from the text model", () => {
     expect(used).toEqual(["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
   });
 
+  test("the planning model is asked to think less so a plan comes back quickly, and only it is told", async () => {
+    answerWith(plan);
+    await draftPlan("Two shots of my candle", "standard");
+    expect(sent[0]).toMatchObject({ model: "gemini-4-hydrogen", generation_config: { thinking_level: "low" } });
+    answerWith("short prompt");
+    await improvePrompt("a candle", "image").catch(() => undefined);
+    expect(sent[0]!.generation_config).toBeUndefined();
+  });
+
+  test("the thinking level is a setting, and an unknown one leaves Google's default", async () => {
+    vi.stubEnv("GEMINI_PLANNING_THINKING", "HIGH");
+    answerWith(plan);
+    await draftPlan("Two shots of my candle", "standard");
+    expect(sent[0]!.generation_config).toEqual({ thinking_level: "high" });
+    vi.stubEnv("GEMINI_PLANNING_THINKING", "default");
+    answerWith(plan);
+    await draftPlan("Two shots of my candle", "standard");
+    expect(sent[0]!.generation_config).toBeUndefined();
+  });
+
   test("a key Google refuses is not tried again", async () => {
     answerWith(plan, 403);
     await expect(draftPlan("Two shots of my candle", "standard")).rejects.toMatchObject({ code: "UPSTREAM" });

@@ -2,7 +2,6 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AudioLines, Mic, Music } from "lucide-react";
-import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { api, problem, type Job, type SoundEstimate } from "@/client/api";
 import { refreshWork, useMe, useProjects } from "@/client/hooks";
@@ -12,6 +11,7 @@ import type { AudioUse, Quality } from "@/lib/models";
 import { DEFAULT_VOICE, MAX_TEXT, readDialogue } from "@/lib/sound";
 import { LENGTHS, MUSIC_TAGS, soundFrom, soundText, switchTo, type SoundSettings } from "./settings";
 import { VoiceSelect } from "./voice-select";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 const ASK: Record<AudioUse, { label: string; hint: string; make: string }> = {
   voice: { label: "What should it say?", hint: "Welcome home. The kettle is on, and the rain can wait outside.", make: "Make the voice" },
@@ -91,7 +91,7 @@ export function SoundComposer({ start }: { start: string }) {
         {make.isError && <Problem>{problem(make.error)}</Problem>}
         {estimate.isError && <Problem onRetry={() => void estimate.refetch()}>{problem(estimate.error)}</Problem>}
         {price && !price.model ? <Problem>No model for this is connected yet.</Problem>
-          : price && !price.enough ? <Link href="/billing" className="btn btn-primary">Add credits</Link>
+          : price && !price.enough ? <NotEnoughCredits need={price.credits} have={price.balance} />
           : <button type="submit" disabled={!ready || !price || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}{ASK[s.use].make}{price ? <span className="sr-only">, {inCredits(price.credits)}</span> : null}</button>}
         <p className="text-center text-[13px] text-muted">{price?.rights || "If it fails, every credit comes back."}</p>
       </div>

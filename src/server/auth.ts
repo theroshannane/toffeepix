@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { eq } from "drizzle-orm";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailResetLink, ownedFiles, removeFiles } from "./account";
 import { currentAppleSecret } from "./apple-secret";
@@ -72,6 +73,8 @@ export function createAuth(db: Db) {
       enabled: true, minPasswordLength: 10, resetPasswordTokenExpiresIn: 3600, revokeSessionsOnPasswordReset: true,
       // Not waited for, so the answer takes as long for an unknown address as for a real one.
       sendResetPassword: async ({ user, token }) => { void emailResetLink(db, user.email, token); },
+      // The link went to this address and was used, so the address is theirs. Google, GitHub or Apple can then join this account.
+      onPasswordReset: async ({ user }) => { await db.update(schema.users).set({ emailVerified: true, updatedAt: new Date() }).where(eq(schema.users.id, user.id)); },
     },
     user: {
       deleteUser: {

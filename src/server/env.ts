@@ -1,6 +1,9 @@
 import { isMeasurementId } from "@/lib/analytics";
 import { SOCIAL_LOGINS, type SocialLogin } from "@/lib/social";
 
+/** Thinking levels Google takes for a model call. */
+const THINKING_LEVELS = new Set(["minimal", "low", "medium", "high", "xhigh"]);
+
 /** Settings are read when used, so tests can change them. */
 export const env = {
   get appUrl() { return (process.env.APP_URL ?? "http://localhost:3040").replace(/\/$/, ""); },
@@ -15,6 +18,8 @@ export const env = {
   get falKey() { return process.env.FAL_KEY ?? ""; },
   get geminiKey() { return process.env.GEMINI_API_KEY ?? ""; },
   get planningModel() { return process.env.GEMINI_PLANNING_MODEL ?? "gemini-4-hydrogen"; },
+  /** How hard the planning model thinks. Google's default is its deepest, which made a plan take over a minute. "default" leaves it to Google. */
+  get planningThinking() { const level = (process.env.GEMINI_PLANNING_THINKING ?? "low").trim().toLowerCase(); return THINKING_LEVELS.has(level) ? level : ""; },
   get embeddingModel() { return process.env.GEMINI_EMBEDDING_MODEL ?? "gemini-embedding-001"; },
   get writingModel() { return process.env.GEMINI_WRITING_MODEL ?? "gemini-3.5-flash-lite"; },
   /** Sample output, so the product can be tried before a provider key is added. */

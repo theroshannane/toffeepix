@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Archive, Plus } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, problem, type Asset, type Project } from "@/client/api";
 import { isActive, useAssets, useJobs, useProject } from "@/client/hooks";
 import { Empty, Problem, useSay } from "@/components/ui";
@@ -31,6 +31,8 @@ function Head({ project, assets }: { project: Project; assets: Asset[] }) {
   const client = useQueryClient();
   const say = useSay();
   const [name, setName] = useState(project.name);
+  // The browser tab names the project, so several open projects can be told apart.
+  useEffect(() => { const before = document.title; document.title = `${project.name} · ToffeePix`; return () => { document.title = before; }; }, [project.name]);
   const [brief, setBrief] = useState(project.brief);
   const [who, setWho] = useState(project.client);
   const save = useMutation({

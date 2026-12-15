@@ -13,6 +13,7 @@ import type { Aspect } from "@/lib/models";
 import { TOOLS, type Tool } from "@/lib/tools";
 import { TOOL_ICON } from "./icons";
 import type { MaskHandle } from "./mask-painter";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 interface ListProps { kind: "image" | "video"; assetId: string; onPick: (tool: Tool) => void; onLeave: () => void }
 
@@ -91,7 +92,7 @@ export function ToolForm({ asset, tool, mask, hasMask, onBack, onDone }: FormPro
       <p className="text-[13px] text-muted">{tool.limit}</p>
       {price.isError ? <Problem>{problem(price.error)}</Problem> : <Ticket credits={cost?.credits ?? null} label={cost?.model ?? "Working out the price"} note={!cost ? "One moment" : cost.enough ? `Leaves you ${cost.balance - cost.credits} of ${cost.balance}` : `You have ${cost.balance}`} />}
       {make.isError && <Problem>{problem(make.error)}</Problem>}
-      {cost && !cost.enough ? <Link href="/billing" className="btn btn-primary">Add credits</Link>
+      {cost && !cost.enough ? <NotEnoughCredits need={cost.credits} have={cost.balance} />
         : <button type="submit" disabled={missing || !cost || price.isError || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make it</button>}
       {choosing && <SoundPicker title="Choose a voice" onPick={(audio) => { attempt.current = null; setVoice(audio); setChoosing(false); }} onClose={() => setChoosing(false)} />}
     </form>

@@ -1,7 +1,6 @@
 "use client";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, problem, type Estimate, type Job } from "@/client/api";
 import { refreshWork, useJobs, useMe } from "@/client/hooks";
@@ -11,6 +10,7 @@ import { ReferencePicker } from "@/features/create/reference-picker";
 import { ContactSheet, SheetSkeleton } from "@/features/gallery/contact-sheet";
 import { framesFromJobs } from "@/features/gallery/frames";
 import { QUALITIES, type Quality } from "@/lib/models";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 /** Makes a 3D object from words or a picture. */
 export function ObjectsView({ start }: { start: { prompt: string; ref: string | null } }) {
@@ -49,7 +49,7 @@ export function ObjectsView({ start }: { start: { prompt: string; ref: string | 
         <Choice<Quality> label="Quality" value={quality} onChange={(q) => { reset(); setQuality(q); }} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] }))} />
         <Ticket credits={price?.model ? price.total : null} label={price?.model ?? (price ? price.reason : "Working out the price")} note={!price ? "One moment" : price.enough ? `Leaves you ${price.balance - price.total} of ${price.balance}` : `You have ${price.balance}`} />
         {make.isError && <Problem>{problem(make.error)}</Problem>}
-        {price?.model && !price.enough ? <Link href="/billing" className="btn btn-primary">Add credits</Link> : <button type="submit" disabled={!ready || !price?.enough || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make it</button>}
+        {price?.model && !price.enough ? <NotEnoughCredits need={price.total} have={price.balance} /> : <button type="submit" disabled={!ready || !price?.enough || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make it</button>}
         <p className="text-center text-[13px] text-muted">Saved as a GLB file. Takes a minute or two.</p>
       </form>
       <section aria-label="Your 3D objects">{jobs.isError ? <Problem onRetry={() => void jobs.refetch()}>{problem(jobs.error)}</Problem> : jobs.isPending ? <SheetSkeleton /> : frames.length === 0 ? <Empty title="Nothing to turn around yet">Make a chair, a shoe, a creature.</Empty> : <ContactSheet frames={frames} bare={false} />}</section>

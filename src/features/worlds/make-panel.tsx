@@ -2,13 +2,13 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Camera, Clapperboard, History } from "lucide-react";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { api, fileUrl, problem, type Asset, type EditPrice, type WorldDetail } from "@/client/api";
 import { refreshWork, useMe } from "@/client/hooks";
 import { Choice, Dialog, Field, Problem, Spinner, Ticket, useSay } from "@/components/ui";
 import type { WorldEdits } from "./use-world";
 import type { WorldHandle } from "./world-stage";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 interface Props { id: string; title: string; edits: WorldEdits; versions: WorldDetail["versions"]; stage: () => WorldHandle | null; onDone: () => void }
 
@@ -36,7 +36,7 @@ function MakeReal({ id, asset, onClose, onDone }: { id: string; asset: Asset; on
         <Field label="Anything to add?">{(ids) => <input {...ids} className="input" maxLength={500} value={extra} onChange={(e) => { attempt.current = null; setExtra(e.target.value); }} placeholder="Wet stone, warm lamps in the windows" />}</Field>
         {price.isError ? <Problem>{problem(price.error)}</Problem> : <Ticket credits={cost?.credits ?? null} label={cost?.model ?? "Working out the price"} note={!cost ? "One moment" : cost.enough ? `Leaves you ${cost.balance - cost.credits} of ${cost.balance}` : `You have ${cost.balance}`} />}
         {make.isError && <Problem>{problem(make.error)}</Problem>}
-        <div className="flex gap-2">{cost && !cost.enough ? <Link href="/billing" className="btn btn-primary flex-1">Add credits</Link> : <button type="submit" disabled={!cost || make.isPending} className="btn btn-primary flex-1">{make.isPending && <Spinner label="Starting" />}Make it real</button>}<button type="button" onClick={onClose} className="btn btn-plain">Keep it plain</button></div>
+        <div className="flex gap-2">{cost && !cost.enough ? <NotEnoughCredits need={cost.credits} have={cost.balance} hint={false} className="btn btn-primary flex-1" /> : <button type="submit" disabled={!cost || make.isPending} className="btn btn-primary flex-1">{make.isPending && <Spinner label="Starting" />}Make it real</button>}<button type="button" onClick={onClose} className="btn btn-plain">Keep it plain</button></div>
       </form>
     </Dialog>
   );

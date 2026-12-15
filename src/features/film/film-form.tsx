@@ -63,7 +63,7 @@ export function FilmForm({ character, idea: given = "" }: { character: string; i
         <div className="mt-5"><CharacterPicker ids={characterIds} max={4} onChange={setCharacterIds} invite /></div>
       </div>
       <div className="flex flex-col gap-3 px-3 pt-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-soft">Planning is free. You see the price of every shot first.</p>
+        <p role="status" className="text-sm text-soft">{busy ? "Writing the shot list. This can take up to a minute." : "Planning is free. You see the price of every shot first."}</p>
         <button type="submit" disabled={busy || idea.trim().length < 10} className="btn btn-violet">{busy ? <><Spinner label="Planning" />Writing the shot list</> : <>Plan the film<ArrowRight size={18} /></>}</button>
       </div>
       {draft.isError && <div className="px-3 pb-3"><Problem>{problem(draft.error)}</Problem></div>}

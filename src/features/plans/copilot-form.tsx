@@ -34,6 +34,7 @@ export function CopilotForm({ compact }: { compact?: boolean }) {
       </div>
       <div className="flex flex-col gap-3 px-3 pt-3 pb-2 empty:hidden">
         {draft.isError && <Problem>{problem(draft.error)}</Problem>}
+        {draft.isPending && <p role="status" className="text-sm text-muted">Writing your plan and pricing each piece. This can take up to a minute.</p>}
         {!compact && <BrandSelect value={brandId} onChange={setBrandId} />}
         {request === "" && <div className="flex flex-wrap gap-2">{STARTERS.map((text) => <button key={text} type="button" onClick={() => setRequest(text)} className="rounded-full border border-violet/30 bg-surface/70 px-3.5 py-2 text-left text-[13px] transition-colors hover:border-violet hover:bg-surface">{text}</button>)}</div>}
       </div>

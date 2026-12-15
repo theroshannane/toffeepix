@@ -16,11 +16,14 @@ function forGemini(node: unknown): unknown {
 
 export const isTextModelConnected = () => env.geminiKey !== "" && !isTestMode();
 
+/** How hard a model thinks before it answers. Only the planning model is told; the others keep their own default. */
+const thinkingFor = (model: string) => (model === env.planningModel && env.planningThinking ? { generation_config: { thinking_level: env.planningThinking } } : {});
+
 /** Asks the first model that is free. Google turns people away when a model is busy, so the writing model is the backup. */
 async function ask(models: readonly string[], request: Record<string, unknown>) {
   for (const [i, model] of models.entries()) {
     try {
-      return await interact({ model, ...request }, 90_000);
+      return await interact({ model, ...request, ...thinkingFor(model) }, 90_000);
     } catch (error) {
       const isLast = i === models.length - 1;
       if (isLast || !(error instanceof ProviderError && error.retryable)) throw error;

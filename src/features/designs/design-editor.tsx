@@ -2,7 +2,6 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Circle, Copy, Download, ImagePlus, Plus, Square, Trash2, Type, Undo2 } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, problem, type DesignDetail } from "@/client/api";
@@ -19,6 +18,7 @@ import { PageCanvas } from "./page-canvas";
 import { PagePanel, usePictures } from "./page-panel";
 import { pictureId } from "./pictures";
 import { StylePanel } from "./style-panel";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 const newId = () => crypto.randomUUID().slice(0, 8);
 
@@ -39,7 +39,7 @@ function Waiting({ design, pages, save }: { design: DesignDetail; pages: Page[];
   return (
     <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-accent-wash px-5 py-3.5">
       <p className="min-w-0 flex-1 text-sm"><span className="font-medium text-accent-deep">{ids.length === 1 ? "One page has" : `${ids.length} pages have`} no picture yet.</span> Get the words right first if you like.</p>
-      {price && !price.enough ? <Link href="/billing" className="btn btn-primary btn-small">Add credits</Link> : <button type="button" onClick={() => make.mutate()} disabled={!price || make.isPending} className="btn btn-primary btn-small">{make.isPending && <Spinner label="Starting" />}Make {ids.length === 1 ? "it" : `all ${ids.length}`}{price ? `, ${inCredits(price.total)}` : ""}</button>}
+      {price && !price.enough ? <NotEnoughCredits need={price.total} have={price.balance} hint={false} className="btn btn-primary btn-small" /> : <button type="button" onClick={() => make.mutate()} disabled={!price || make.isPending} className="btn btn-primary btn-small">{make.isPending && <Spinner label="Starting" />}Make {ids.length === 1 ? "it" : `all ${ids.length}`}{price ? `, ${inCredits(price.total)}` : ""}</button>}
     </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Clapperboard, Cpu, Image as ImageIcon, Sparkle, Undo2, WandSparkles } from "lucide-react";
-import Link from "next/link";
 import { use, useRef, useState, type FormEvent } from "react";
 import { api, problem, type Estimate, type Job } from "@/client/api";
 import { refreshWork, useCharacters, useLooks, useMe, useModels, useProjects } from "@/client/hooks";
@@ -14,6 +13,7 @@ import { AspectPicker } from "./aspect-picker";
 import { QUALITY_HINT, QUALITY_LABEL } from "./labels";
 import { ReferencePicker } from "./reference-picker";
 import { modelsFor, optionsFor, settingsFrom, settle, type Kind, type Settings } from "./settings";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 const MAX_PROMPT = 4000;
 
@@ -54,7 +54,7 @@ export function Composer({ start }: { start: string }) {
   const chosen = models.find((m) => m.id === s.modelId);
   const shownModel = chosen?.name ?? price?.model ?? "Best for the price";
   const why = chosen?.blurb ?? (price?.model ? price.reason : "We pick the model that fits your settings, and show the price first.");
-  const balanceNote = !price ? "Working out the price" : isGuest ? (price.total <= PLANS.free.credits ? `Free with the ${PLANS.free.credits} credits you get on sign-up` : `You get ${PLANS.free.credits} free credits on sign-up`) : price.enough ? `Leaves you ${price.balance - price.total} of ${price.balance} credits` : `You have ${price.balance} credits`;
+  const balanceNote = !price ? "Working out the price" : isGuest ? (price.total <= PLANS.free.credits ? `Free with the ${PLANS.free.credits} credits you get on sign-up` : `You get ${PLANS.free.credits} free credits on sign-up`) : price.enough ? `Leaves you ${price.balance - price.total} of ${price.balance} credits` : `You have ${price.balance} credits, so lower the quality or make fewer`;
 
   return (
     <form onSubmit={submit} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:sticky lg:top-[68px] lg:h-[calc(100dvh-80px)]" aria-label="Create">
@@ -113,7 +113,7 @@ export function Composer({ start }: { start: string }) {
         {make.isError && <Problem>{problem(make.error)}</Problem>}
         {estimate.isError && <Problem onRetry={() => void estimate.refetch()}>{problem(estimate.error)}</Problem>}
         {status && models.length === 0 ? <Problem>No {s.kind} model is connected yet.</Problem>
-          : price && !price.enough && price.model ? <Link href="/billing" className="btn btn-primary min-h-[54px] w-full text-base">Add credits</Link>
+          : price && !price.enough && price.model ? <NotEnoughCredits need={price.total} have={price.balance} hint={false} className="btn btn-primary min-h-[54px] w-full text-base" />
           : <button type="submit" disabled={!ready || !price?.enough || make.isPending} className="btn btn-primary min-h-[54px] w-full text-base">
               {make.isPending && <Spinner label="Starting" />}<span className="capitalize">Make {noun}</span>
               <span className="nums ml-1 inline-flex items-center gap-1 rounded-md bg-black/12 px-2 py-0.5 text-[15px]" aria-label={price ? `${price.total} credits` : "Price loading"}><Sparkle size={14} className="fill-current" aria-hidden="true" />{price ? price.total : "..."}</span>

@@ -62,6 +62,8 @@ function Opened({ asset, onOpen, onClose }: { asset: Asset; onOpen: (asset: Asse
     onSuccess: () => { refresh(); say("Adding the sound. The first video stays."); onClose(); }, onError: bad,
   });
 
+  // Something made from this file lands in the same project.
+  const inProject = asset.projectId ? `&project=${asset.projectId}` : "";
   return (
     <Dialog open onClose={onClose} title={asset.title} hideTitle wide>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -88,8 +90,8 @@ function Opened({ asset, onOpen, onClose }: { asset: Asset; onOpen: (asset: Asse
             {asset.kind === "model" && <Link href={`/worlds?object=${asset.id}`} onClick={onClose} className="btn btn-quiet btn-small"><Box size={17} />Put it in a world</Link>}
             {asset.kind === "audio" && <a href={`${fileUrl(asset.id)}?as=wav`} className="btn btn-quiet btn-small"><Download size={17} />Download as WAV</a>}
             {asset.kind === "video" && <button type="button" onClick={() => setAdding(true)} className="btn btn-quiet btn-small"><Music size={17} />Add sound</button>}
-            {asset.kind === "image" && <Link href={`/create?kind=image&ref=${asset.id}`} onClick={onClose} className="btn btn-quiet btn-small"><ImagePlus size={17} />Use in a new image</Link>}
-            {asset.kind === "image" && <Link href={`/create?kind=video&ref=${asset.id}`} onClick={onClose} className="btn btn-quiet btn-small"><Clapperboard size={17} />Turn into a video</Link>}
+            {asset.kind === "image" && <Link href={`/create?kind=image&ref=${asset.id}${inProject}`} onClick={onClose} className="btn btn-quiet btn-small"><ImagePlus size={17} />Use in a new image</Link>}
+            {asset.kind === "image" && <Link href={`/create?kind=video&ref=${asset.id}${inProject}`} onClick={onClose} className="btn btn-quiet btn-small"><Clapperboard size={17} />Turn into a video</Link>}
             {asset.kind === "image" && <Link href={`/objects?ref=${asset.id}`} onClick={onClose} className="btn btn-quiet btn-small"><Box size={17} />Turn into a 3D object</Link>}
             {asset.kind === "image" && <Link href={`/looks?ref=${asset.id}`} onClick={onClose} className="btn btn-quiet btn-small"><Palette size={17} />Save its look</Link>}
           </div>

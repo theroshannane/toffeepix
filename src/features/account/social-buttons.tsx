@@ -8,7 +8,7 @@ import { SOCIAL_NAMES, type SocialLogin } from "@/lib/social";
 /** What a refused Google, GitHub or Apple sign-in comes back with, said plainly. */
 export function socialProblem(code: string | undefined): string {
   if (!code) return "";
-  if (code === "account_not_linked") return "That email already has an account here. Sign in with your password.";
+  if (code === "account_not_linked") return "That email already has an account here. Sign in with your password. If you forgot it, reset it once and this button works after that.";
   if (code === "INVITE_REQUIRED") return "ToffeePix is invite only right now. Ask for an invite code.";
   if (code === "TOO_MANY_JOINS") return "Too many new accounts from here today. Try again tomorrow.";
   if (code === "access_denied" || code === "user_cancelled_authorize") return "Sign-in was cancelled.";

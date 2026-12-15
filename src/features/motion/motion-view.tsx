@@ -2,7 +2,6 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Film } from "lucide-react";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { api, fileUrl, problem, type Asset, type EditPrice, type Job } from "@/client/api";
 import { refreshWork, useJobs, useMe } from "@/client/hooks";
@@ -12,6 +11,7 @@ import { ClipPicker } from "@/features/gallery/clip-picker";
 import { ContactSheet, SheetSkeleton } from "@/features/gallery/contact-sheet";
 import { framesFromJobs } from "@/features/gallery/frames";
 import { findTool } from "@/lib/tools";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 const TOOL = findTool("motion")!;
 
@@ -52,7 +52,7 @@ export function MotionView({ start }: { start: string | null }) {
         {price.isError && cost === undefined && <Problem>{problem(price.error)}</Problem>}
         {cost && <Ticket credits={cost.credits} label={`${cost.durationSec} seconds, ${cost.model}`} note={cost.enough ? `Leaves you ${cost.balance - cost.credits} of ${cost.balance}` : `You have ${cost.balance}`} />}
         {make.isError && <Problem>{problem(make.error)}</Problem>}
-        {cost && !cost.enough ? <Link href="/billing" className="btn btn-primary">Add credits</Link> : <button type="submit" disabled={!cost || !agreed || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make the video</button>}
+        {cost && !cost.enough ? <NotEnoughCredits need={cost.credits} have={cost.balance} /> : <button type="submit" disabled={!cost || !agreed || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make the video</button>}
         <p className="text-center text-[13px] text-muted">{TOOL.limit}</p>
       </form>
       <section aria-label="Movements you have copied">{jobs.isPending ? <SheetSkeleton /> : frames.length === 0 ? <Empty title="Nothing moving yet">Film yourself walking, waving or dancing. Then give that movement to anyone you have drawn.</Empty> : <ContactSheet frames={frames} />}</section>

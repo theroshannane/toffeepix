@@ -43,7 +43,7 @@ export function HomeView({ firstName }: { firstName: string }) {
         </div>
       </section>
       <FeatureRail />
-      <PromoTiles isIn />
+      <PromoTiles isIn canBuy={me?.connected.payments ?? false} />
       <section aria-labelledby="recent">
         <SectionHead id="recent" title="Latest" more={frames.length > 0 ? { href: "/library", label: "Open library" } : undefined} />
         {jobs.isPending ? <SheetSkeleton /> : frames.length === 0 ? <Empty title="Nothing here yet" action={<Link href="/create" className="btn btn-primary">Make your first image</Link>}>You have {me?.balance ?? "some"} credits to start with.</Empty> : <ContactSheet frames={frames} />}

@@ -14,6 +14,7 @@ import { ContactSheet, SheetSkeleton } from "@/features/gallery/contact-sheet";
 import { framesFromJobs } from "@/features/gallery/frames";
 import { QUALITIES, type Quality } from "@/lib/models";
 import { SCENES } from "@/lib/products";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 interface Price { total: number; balance: number; enough: boolean; count: number }
 
@@ -91,7 +92,7 @@ function Loaded({ product }: { product: ProductDetail }) {
             <details><summary className="w-fit py-1 text-sm font-medium text-muted hover:text-ink">More options</summary><div className="mt-3 flex flex-col gap-4"><Field label="Same for every picture">{(ids) => <input {...ids} className="input" maxLength={500} value={extra} onChange={(e) => change(setExtra)(e.target.value)} placeholder="Muted greens, soft morning light" />}</Field><Choice<Quality> label="Quality" value={quality} onChange={change(setQuality)} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] }))} /></div></details>
             {product.references.length === 0 ? <p className="rounded-2xl bg-paper px-4 py-3 text-sm text-soft">Add a photo of the product first.</p> : <Ticket credits={canPrice ? (cost?.total ?? null) : 0} label={`${cost?.count ?? scenes.length} ${(cost?.count ?? scenes.length) === 1 ? "picture" : "pictures"}`} note={!cost ? "One moment" : cost.enough ? `Leaves you ${cost.balance - cost.total} of ${cost.balance}` : `You have ${cost.balance}`} />}
             {(price.isError || make.isError) && <Problem>{problem(make.error ?? price.error)}</Problem>}
-            {cost && !cost.enough && canPrice ? <Link href="/billing" className="btn btn-primary">Add credits</Link> : <button type="submit" disabled={!canPrice || !cost?.enough || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make the pictures</button>}
+            {cost && !cost.enough && canPrice ? <NotEnoughCredits need={cost.total} have={cost.balance} /> : <button type="submit" disabled={!canPrice || !cost?.enough || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make the pictures</button>}
             <p className="text-center text-[13px] text-muted">Check every picture against the real thing before you publish it.</p>
           </form>
         </div>

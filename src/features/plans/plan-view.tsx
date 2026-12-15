@@ -12,6 +12,7 @@ import { framesFromJobs } from "@/features/gallery/frames";
 import { PageHead } from "@/features/shell/shell";
 import { CampaignCopy } from "./campaign-copy";
 import { PieceCard } from "./piece-card";
+import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
 export function PlanView({ id }: { id: string }) {
   const query = usePlan(id);
@@ -75,7 +76,7 @@ function Loaded({ plan }: { plan: Plan }) {
             {approve.isError && <Problem>{problem(approve.error)}</Problem>}
             {pieces === 0 ? <p className="text-sm text-muted">Choose at least one piece.</p>
               : !quote.canRun ? <Problem>Some pieces need a model that is not connected yet.</Problem>
-              : !enough ? <><Link href="/billing" className="btn btn-primary">Add credits</Link><p className="text-center text-[13px] text-muted">Or leave out a piece, or lower its quality.</p></>
+              : !enough ? <><NotEnoughCredits need={quote.total} have={plan.balance} hint={false} /><p className="text-center text-[13px] text-muted">Or leave out a piece, or lower its quality.</p></>
               : <button type="button" onClick={() => approve.mutate()} disabled={busy} className="btn btn-violet min-h-[50px] text-base">{approve.isPending ? <Spinner label="Starting" /> : null}Approve and make</button>}
             <p className="text-center text-[13px] text-muted">Nothing is spent until you approve.</p>
           </aside>
