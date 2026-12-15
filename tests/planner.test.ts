@@ -1,5 +1,5 @@
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fillDays } from "@/features/account/usage-chart";
 import { optionsFor, settingsFrom, settle } from "@/features/create/settings";
 import { MODELS } from "@/lib/models";
@@ -24,6 +24,15 @@ const answerWith = (value: unknown, status = 200) => {
 
 let db: Db;
 beforeEach(async () => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); db = await freshDb(); vi.stubEnv("GEMINI_API_KEY", "test-key"); });
+afterEach(() => { vi.useRealTimers(); });
+/** Runs `work` with the pauses between tries skipped, so a busy Google does not slow the tests down. */
+async function skippingPauses<T>(work: () => Promise<T>): Promise<T> {
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
+  const done = work();
+  done.catch(() => undefined);
+  await vi.runAllTimersAsync();
+  return done;
+}
 
 describe("plans from the text model", () => {
   test("become pieces we can make, within our limits", async () => {
@@ -54,7 +63,23 @@ describe("plans from the text model", () => {
 
   test.each([["not json at all", 200], [{ title: "half a plan" }, 200], [{ ...plan, steps: [] }, 200], [plan, 500], [plan, 429]])("a bad answer is an error, not a broken plan (%#)", async (value, status) => {
     answerWith(value, status);
-    await expect(draftPlan("Two shots of my candle", "standard")).rejects.toMatchObject({ code: "UPSTREAM" });
+    await expect(skippingPauses(() => draftPlan("Two shots of my candle", "standard"))).rejects.toMatchObject({ code: "UPSTREAM" });
+  });
+
+  test("when every model is busy, it waits a moment and asks again", async () => {
+    const used: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init: RequestInit) => {
+      used.push((JSON.parse(String(init.body)) as { model: string }).model);
+      return used.length <= 2 ? new Response("{}", { status: 503 }) : new Response(JSON.stringify({ steps: [{ type: "model_output", content: [{ type: "text", text: JSON.stringify(plan) }] }] }));
+    }));
+    expect((await skippingPauses(() => draftPlan("Two shots of my candle", "standard"))).content.title).toBe("Candles");
+    expect(used).toEqual(["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-4-hydrogen"]);
+  });
+
+  test("a busy spell that does not pass ends after three tries of each model", async () => {
+    answerWith(plan, 503);
+    await expect(skippingPauses(() => draftPlan("Two shots of my candle", "standard"))).rejects.toMatchObject({ code: "UPSTREAM", message: "The text model is busy. Try again in a minute." });
+    expect(sent).toHaveLength(6);
   });
 
   test("when the planning model is busy, the writing model steps in", async () => {

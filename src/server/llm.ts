@@ -20,7 +20,7 @@ export const isTextModelConnected = () => env.geminiKey !== "" && !isTestMode();
 const thinkingFor = (model: string) => (model === env.planningModel && env.planningThinking ? { generation_config: { thinking_level: env.planningThinking } } : {});
 
 /** Asks the first model that is free. Google turns people away when a model is busy, so the writing model is the backup. */
-async function ask(models: readonly string[], request: Record<string, unknown>) {
+async function askOnce(models: readonly string[], request: Record<string, unknown>) {
   for (const [i, model] of models.entries()) {
     try {
       return await interact({ model, ...request, ...thinkingFor(model) }, 90_000);
@@ -28,6 +28,24 @@ async function ask(models: readonly string[], request: Record<string, unknown>) 
       const isLast = i === models.length - 1;
       if (isLast || !(error instanceof ProviderError && error.retryable)) throw error;
       console.warn("text model busy, using the backup", model, error.code);
+    }
+  }
+  throw new Error("no text model");
+}
+
+/** Pauses before asking again when every model said it was busy. Google's busy spells are usually short. */
+export const BUSY_PAUSES_MS = [2_000, 5_000] as const;
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Asks again after a short pause when Google says every model is busy. A timeout is not retried, so nobody waits minutes. */
+async function ask(models: readonly string[], request: Record<string, unknown>) {
+  for (const [round, wait] of [...BUSY_PAUSES_MS, null].entries()) {
+    try {
+      return await askOnce(models, request);
+    } catch (error) {
+      if (wait === null || !(error instanceof ProviderError && error.code === "BUSY")) throw error;
+      console.warn("text models busy, asking again", round + 1);
+      await pause(wait);
     }
   }
   throw new Error("no text model");
