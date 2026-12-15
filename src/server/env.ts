@@ -1,3 +1,4 @@
+import { isMeasurementId } from "@/lib/analytics";
 import { SOCIAL_LOGINS, type SocialLogin } from "@/lib/social";
 
 /** Settings are read when used, so tests can change them. */
@@ -46,6 +47,8 @@ export const env = {
   /** Where password reset emails are sent from: an n8n webhook. */
   get mailWebhookUrl() { return process.env.MAIL_WEBHOOK_URL ?? ""; },
   get mailToken() { return process.env.MAIL_TOKEN ?? ""; },
+  /** Google Analytics 4. Loaded only for visitors who say yes. Anything that is not a G- ID turns it off. */
+  get gaMeasurementId() { const id = (process.env.GA_MEASUREMENT_ID ?? "").trim(); return isMeasurementId(id) ? id : ""; },
   /** Shown on the terms and privacy pages. */
   get contactEmail() { return process.env.CONTACT_EMAIL ?? ""; },
   get legalName() { return process.env.LEGAL_NAME ?? ""; },

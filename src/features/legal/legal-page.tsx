@@ -1,16 +1,18 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Wordmark } from "@/components/logo";
 import { env } from "@/server/env";
 
 export interface Section { title: string; text: string[]; list?: string[] }
 
-const CHANGED = "11 December 2026";
+const CHANGED = "15 December 2026";
 
 /** Who to write to. Until an address is set, guests reach the owner through whoever invited them. */
 export const contact = (): string => env.contactEmail || "the person who invited you";
 export const company = (): string => env.legalName || "ToffeePix";
 
-export function LegalPage({ title, lead, sections }: { title: string; lead: string; sections: Section[] }) {
+/** `extras` are shown under the section with the same title. */
+export function LegalPage({ title, lead, sections, extras = {} }: { title: string; lead: string; sections: Section[]; extras?: Record<string, ReactNode> }) {
   return (
     <>
       <header className="border-b border-line"><div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between px-5 sm:px-8"><Link href="/" aria-label="ToffeePix"><Wordmark /></Link><nav aria-label="Legal" className="flex gap-5 text-sm"><Link href="/terms" className="hover:underline">Terms</Link><Link href="/privacy" className="hover:underline">Privacy</Link></nav></div></header>
@@ -23,6 +25,7 @@ export function LegalPage({ title, lead, sections }: { title: string; lead: stri
               <h2 id={`t${i + 1}`} className="text-2xl">{s.title}</h2>
               {s.text.map((p) => <p key={p} className="mt-3">{p}</p>)}
               {s.list && <ul className="mt-3 list-disc space-y-1.5 pl-5">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>}
+              {extras[s.title]}
             </section>
           ))}
         </div>

@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { doorFor, OPEN_PAGES, STUDIO_PAGES } from "@/lib/open-pages";
 
 const RAZORPAY = "https://api.razorpay.com https://checkout.razorpay.com";
+/** Where Google Analytics sends visits, for visitors who allowed it. Its script is loaded by our own code. */
+const ANALYTICS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 
 /** Only scripts we put on the page may run. Razorpay's checkout is loaded by our own code. */
 export function proxy(request: NextRequest): NextResponse {
@@ -13,7 +15,7 @@ export function proxy(request: NextRequest): NextResponse {
   const isDev = process.env.NODE_ENV === "development";
   const policy = [
     "default-src 'self'", `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`, "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data:", "media-src 'self' blob:", "font-src 'self'", "connect-src 'self' blob: https://lumberjack.razorpay.com", `frame-src ${RAZORPAY}`,
+    `img-src 'self' blob: data: ${ANALYTICS}`, "media-src 'self' blob:", "font-src 'self'", `connect-src 'self' blob: https://lumberjack.razorpay.com ${ANALYTICS}`, `frame-src ${RAZORPAY}`,
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
   const headers = new Headers(request.headers);

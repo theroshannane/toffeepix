@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { AnalyticsConsent } from "@/features/analytics/consent";
 import { env } from "@/server/env";
 import "./globals.css";
 
@@ -22,5 +23,6 @@ export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" }
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Pages carry a fresh security nonce, so they are made per request.
   await connection();
-  return <html lang="en" className={poppins.variable}><body>{children}</body></html>;
+  const analyticsId = env.gaMeasurementId;
+  return <html lang="en" className={poppins.variable}><body>{children}{analyticsId && <AnalyticsConsent id={analyticsId} />}</body></html>;
 }
