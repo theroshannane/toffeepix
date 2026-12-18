@@ -232,7 +232,7 @@ work.post("/assets", uploadLimit, async (c) => {
   const kind = clip ? "video" : isAudio(bytes) ? "audio" : "image";
   let checked: Checked & { peaks?: number[] };
   try { checked = kind === "video" ? await checkClip(bytes) : kind === "audio" ? await checkAudio(bytes, { madeHere: false }) : await checkImage(bytes); } catch (error) {
-    if (error instanceof BadOutput) throw new AppError("INVALID", kind !== "image" ? error.message : "Upload a JPG, PNG or WebP image at least 200 pixels wide, an MP3 or WAV sound, or an MP4, MOV or WebM video");
+    if (error instanceof BadOutput) throw new AppError("INVALID", kind !== "image" ? error.message : "Upload a JPG, PNG or WebP image at least 200 pixels on its shortest side, an MP3 or WAV sound, or an MP4, MOV or WebM video");
     throw error;
   }
   const isHelper = helper === "1" && kind === "image";

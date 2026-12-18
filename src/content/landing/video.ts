@@ -272,7 +272,7 @@ export const VIDEO_PAGES: LandingPage[] = [
     cta: { href: "/library", label: "Open your library" },
     models: ["lip-sync"],
     steps: [
-      { title: "Start from a video with a face", text: "Use a clip from your library. If you only have a photo, turn it into a video first in Create video." },
+      { title: "Start from a video with a face", text: "Use a clip from your library, or press Upload in Library to add your own MP4, MOV or WebM. If you only have a photo, turn it into a video first in Create video." },
       { title: "Choose Edit, then Match lips to a voice", text: "Open the clip in your library, press Edit and pick Match lips to a voice." },
       { title: "Choose the voice", text: "Pick a voice-over from your library, upload an MP3 or WAV, or make one first in Voice-over." },
       { title: "Confirm and make it", text: "Tick that you have the right to use this face and voice, check the price, and press Make it." },
@@ -336,7 +336,7 @@ export const VIDEO_PAGES: LandingPage[] = [
     cta: { href: "/library", label: "Open your library" },
     models: ["video-upscale"],
     steps: [
-      { title: "Open the clip", text: "Find the clip in your library, such as one you made in Create video." },
+      { title: "Open the clip", text: "Find the clip in your library: one you made in Create video, or your own, added with Upload in Library." },
       { title: "Choose Edit, then Sharper", text: "Sharper brings the clip up to full HD. There is nothing else to set and no prompt to write." },
       { title: "Check the price", text: "The price follows the clip's length and shows before you start. Then press Make it." },
       { title: "Download the new version", text: "The sharper clip appears as a new version. Your first one stays as it was." },
@@ -408,7 +408,7 @@ export const VIDEO_PAGES: LandingPage[] = [
     cta: { href: "/library", label: "Open your library" },
     models: ["video-extend"],
     steps: [
-      { title: "Open the clip", text: "Find the clip in your library. It can be up to 60 seconds long." },
+      { title: "Open the clip", text: "Find the clip in your library, or add your own with Upload in Library. It can be up to 60 seconds long." },
       { title: "Choose Edit, then Make it longer", text: "This is the extend tool. It asks one question: what happens next?" },
       { title: "Say what happens next", text: "Write the next moment, for example: she turns and walks out of the frame." },
       { title: "Pick 5 or 10 seconds", text: "Choose how much longer, check the price, and press Make it." },
@@ -472,7 +472,7 @@ export const VIDEO_PAGES: LandingPage[] = [
     cta: { href: "/library", label: "Open your library" },
     models: ["video-edit", "video-reframe", "film-cut", "video-extend", "video-upscale", "lip-sync"],
     steps: [
-      { title: "Open a clip", text: "Find the clip in your library and open it." },
+      { title: "Open a clip", text: "Find the clip in your library and open it. To edit your own footage, press Upload in Library first." },
       { title: "Choose Edit", text: "You see the video tools, including Change something, Make it longer, Change the shape, Sharper and Match lips to a voice." },
       { title: "Say what to change", text: "Write the change in plain words. The movement stays, and the price shows before you start." },
       { title: "Keep the version you like", text: "Each edit makes a new version. Your first clip stays, and every version is kept together." },
@@ -516,6 +516,7 @@ export const VIDEO_PAGES: LandingPage[] = [
     faqs: [
       { q: "Is there a free AI video editor?", a: "In ToffeePix, joining clips in Short films and adding sound to a video are free. Every new account also gets {free} credits once, with no card, which covers a 5 second edit by words at {credits:video-edit:5} credits." },
       { q: "Can I edit a video with a prompt?", a: "Yes. Open the clip in ToffeePix, choose Edit, then Change something, and write the change, such as make it night, with rain. The movement stays the same, and clips can be up to 15 seconds." },
+      { q: "Can I edit my own video?", a: "Yes. In Library, press Upload and add an MP4, MOV or WebM of up to 80 MB. It is checked, then saved under Uploads, and every edit tool can open it, within each tool's length limit. Only upload footage you have the right to use." },
       { q: "Does the AI video editor work online?", a: "Yes. ToffeePix runs in your browser, so there is nothing to install. Your clips, edits and versions all stay in your library." },
       { q: "Can I turn a wide video into a vertical one?", a: "Yes. Change the shape in ToffeePix turns a wide clip into a tall 9:16 one, or the other way round, and fills in the new edges. It works on clips of up to 15 seconds." },
       { q: "Can I add captions?", a: "Yes, inside ToffeePix Short films. When the film is put together, the spoken lines can show as captions, and you can turn them off in the film's settings." },

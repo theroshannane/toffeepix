@@ -14,6 +14,12 @@ function modelsOf(kind: Kind, href: (id: string) => string): MenuModel[] {
     .map((m) => ({ href: href(m.id), label: m.name, ...(m.open ? { tag: "Open source" } : m.quality === "premium" ? { tag: "Top" } : {}) }));
 }
 
+/** Opens the Sound studio set to what one audio model makes, at its quality. */
+function soundLink(id: string): string {
+  const model = MODELS.find((m) => m.id === id);
+  return `/sound?use=${model?.use ?? "voice"}${model?.quality === "premium" ? "&quality=premium" : ""}`;
+}
+
 /** The top bar's dropdowns. Each tool says in one line what it is for. */
 export const MENU: MenuGroup[] = [
   {
@@ -54,11 +60,11 @@ export const MENU: MenuGroup[] = [
   {
     label: "Audio",
     items: [
-      { href: "/sound", label: "Voice-over", does: "Any script, read in a voice you choose.", icon: Mic },
-      { href: "/sound", label: "Music", does: "A jingle or a bed of music, any length.", icon: Music },
-      { href: "/sound", label: "Sound effects", does: "The sound of rain, a door, a crowd.", icon: AudioLines },
+      { href: "/sound?use=voice", label: "Voice-over", does: "Any script, read in a voice you choose.", icon: Mic },
+      { href: "/sound?use=music", label: "Music", does: "A jingle or a bed of music, up to 2 minutes.", icon: Music },
+      { href: "/sound?use=sound", label: "Sound effects", does: "The sound of rain, a door, a crowd.", icon: AudioLines },
     ],
-    models: modelsOf("audio", () => "/sound"),
+    models: modelsOf("audio", soundLink),
   },
   {
     label: "Design",

@@ -79,7 +79,7 @@ const TOOLS: Tool[] = [
   { href: link("/create", { kind: "video", model: "ltx-2.3" }), title: "LTX-2.3", does: "1080p video with sound", icon: Clapperboard, tag: "Open source" },
   { href: link("/create", { kind: "video", model: "kling-v3-pro" }), title: "Kling v3 Pro", does: "Cinematic video with sound", icon: Film, tag: "Top" },
   { href: "/film", title: "Short films", does: "Shot list, shots, voice and music", icon: Film },
-  { href: "/sound", title: "ACE-Step music", does: "Instrumental music, any length", icon: AudioLines, tag: "Open source" },
+  { href: "/sound?use=music", title: "ACE-Step music", does: "Instrumental music, up to 2 minutes", icon: AudioLines, tag: "Open source" },
   { href: "/workflows", title: "Workflows", does: "Make it once, run it again", icon: Blocks, tag: "New" },
 ];
 

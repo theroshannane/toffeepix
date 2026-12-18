@@ -53,6 +53,23 @@ export function underOneMegapixel(a: Aspect): [number, number] {
   const scale = Math.sqrt(0.999e6 / (w * h));
   return [Math.floor((w * scale) / 16) * 16, Math.floor((h * scale) / 16) * 16];
 }
+/** How far above a whole megapixel a picture may be and still be shrunk to just under it before a tool billed per started megapixel. */
+const SHRINK_SLACK = 0.25;
+
+/** The megapixels a per-megapixel picture tool is billed for, once a picture just over a whole number is shrunk to just under it. */
+export function billedMegapixels(mp: number): number {
+  const whole = Math.floor(mp);
+  return whole >= 1 && mp - whole <= SHRINK_SLACK ? whole : mp;
+}
+
+/** The size to send a picture at so it is billed as billedMegapixels says. Unchanged when no shrinking helps. */
+export function shrunkSize(width: number, height: number): [number, number] {
+  const mp = (width * height) / 1e6;
+  const target = billedMegapixels(mp);
+  if (target === mp) return [width, height];
+  const scale = Math.sqrt((target * 0.999e6) / (width * height));
+  return [Math.floor(width * scale), Math.floor(height * scale)];
+}
 const startedMegapixels = (a: Aspect) => Math.ceil((underOneMegapixel(a)[0] * underOneMegapixel(a)[1]) / 1e6);
 
 export const MODELS: Model[] = [
@@ -86,8 +103,8 @@ export const MODELS: Model[] = [
   { id: "object-hunyuan", name: "Hunyuan 3D Pro", provider: "fal", kind: "model", quality: "premium", blurb: "The most detail", aspects: ASPECTS, durations: [], maxReferences: 1, costUsd: () => 0.375 },
   { id: "voice-lite", name: "Gemini 3.8 Flash Lite voice", provider: "fal", kind: "audio", use: "voice", quality: "standard", blurb: "Clear and natural", aspects: ASPECTS, durations: [], maxReferences: 0, costUsd: (s) => (0.03 * (s.chars ?? 0)) / 1000 },
   { id: "voice-best", name: "Gemini 3.8 Flash voice", provider: "fal", kind: "audio", use: "voice", quality: "premium", blurb: "Takes direction best", aspects: ASPECTS, durations: [], maxReferences: 0, costUsd: (s) => (0.045 * (s.chars ?? 0)) / 1000 },
-  { id: "music-ace", name: "ACE-Step", provider: "fal", kind: "audio", use: "music", quality: "standard", blurb: "Open source, instrumental, any length", open: true, aspects: ASPECTS, durations: [15, 30, 60, 120], maxReferences: 0, costUsd: (s) => 0.0002 * s.durationSec },
-  { id: "music-stable", name: "Stable Audio 3", provider: "fal", kind: "audio", use: "music", quality: "standard", blurb: "Instrumental, any length", aspects: ASPECTS, durations: [15, 30, 60, 120], maxReferences: 0, costUsd: () => 0.0376 },
+  { id: "music-ace", name: "ACE-Step", provider: "fal", kind: "audio", use: "music", quality: "standard", blurb: "Open source, instrumental, up to 2 minutes", open: true, aspects: ASPECTS, durations: [15, 30, 60, 120], maxReferences: 0, costUsd: (s) => 0.0002 * s.durationSec },
+  { id: "music-stable", name: "Stable Audio 3", provider: "fal", kind: "audio", use: "music", quality: "standard", blurb: "Instrumental, up to 2 minutes", aspects: ASPECTS, durations: [15, 30, 60, 120], maxReferences: 0, costUsd: () => 0.0376 },
   { id: "music-lyria", name: "Lyria 3.5", provider: "fal", kind: "audio", use: "music", quality: "premium", blurb: "Full songs, can sing. The model picks the length", aspects: ASPECTS, durations: [], maxReferences: 0, costUsd: () => 0.1 },
   { id: "sound-eleven", name: "ElevenLabs Sound Effects", provider: "fal", kind: "audio", use: "sound", quality: "standard", blurb: "One sound, or a loop", aspects: ASPECTS, durations: [3, 5, 10, 20, 30], maxReferences: 0, costUsd: (s) => 0.002 * s.durationSec },
   { id: "film-cut", name: "Film cut", provider: "studio", kind: "video", quality: "standard", blurb: "Joins clips, sound and captions", aspects: ASPECTS, durations: [], maxReferences: 0, tool: true, promptless: true, free: true, costUsd: () => 0 },
@@ -122,4 +139,14 @@ export const creditsToCharge = (m: Model, s: Shape, actualSec: number | null, re
 export function nearestDuration(m: Model, wanted: number): number {
   if (m.durations.length === 0) return 0;
   return [...m.durations].reverse().find((d) => d <= wanted) ?? m.durations[0]!;
+}
+
+/** Shapes at least one video model makes. */
+export const VIDEO_SHAPES: readonly Aspect[] = ASPECTS.filter((a) => MODELS.some((m) => m.kind === "video" && !m.tool && m.provider !== "sandbox" && m.aspects.includes(a)));
+
+/** A shape a video model makes: the one asked for, or the standard one facing the same way (a 4:5 post becomes 9:16). */
+export function videoShape(a: Aspect): Aspect {
+  if (VIDEO_SHAPES.includes(a)) return a;
+  const [w, h] = a.split(":").map(Number) as [number, number];
+  return w > h ? "16:9" : w < h ? "9:16" : "1:1";
 }

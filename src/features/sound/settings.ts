@@ -3,7 +3,7 @@ import { DEFAULT_VOICE } from "@/lib/sound";
 
 export interface SoundSettings { use: AudioUse; text: string; voices: string[]; style: string; quality: Quality; durationSec: number; loop: boolean; tags: string[] }
 
-export const LENGTHS: Record<AudioUse, number[]> = { voice: [], music: [15, 30, 60, 120], sound: [3, 5, 10, 20] };
+export const LENGTHS: Record<AudioUse, number[]> = { voice: [], music: [15, 30, 60, 120], sound: [3, 5, 10, 20, 30] };
 
 export const MUSIC_TAGS = {
   Style: ["Cinematic", "Acoustic", "Lo-fi", "Electronic", "Jazz", "Indian classical", "Ambient", "Pop"],
@@ -23,7 +23,7 @@ export function switchTo(s: SoundSettings, use: AudioUse): SoundSettings {
 export function soundFrom(params: URLSearchParams): SoundSettings {
   const given = params.get("use");
   const use: AudioUse = given === "music" || given === "sound" ? given : "voice";
-  const start = switchTo(BLANK, use);
+  const start = { ...switchTo(BLANK, use), quality: use !== "sound" && params.get("quality") === "premium" ? "premium" as const : "standard" as const };
   const voices = (params.get("voices") ?? "").split(",").filter(Boolean).slice(0, 2);
   const seconds = Number(params.get("seconds"));
   return { ...start, text: (params.get("text") ?? "").slice(0, 3000), style: (params.get("style") ?? "").slice(0, 300), voices: voices.length > 0 ? voices : start.voices, durationSec: LENGTHS[use].includes(seconds) ? seconds : start.durationSec };

@@ -1,4 +1,4 @@
-import { creditsToReserve, findModel, SIZES, type Aspect } from "./models";
+import { billedMegapixels, creditsToReserve, findModel, SIZES, type Aspect } from "./models";
 import { PACKS, PLANS, type PlanId } from "./plans";
 
 /** The studio area a landing page belongs to, used to group the tools hub. */
@@ -56,7 +56,8 @@ export function creditsForModel(id: string, amount = 0, aspect: Aspect = "1:1"):
   if (!model) throw new Error(`unknown model ${id}`);
   const isVoice = model.use === "voice";
   // Picture tools priced by size are priced for a picture the studio makes in that shape.
-  const mp = (SIZES[aspect][0] * SIZES[aspect][1]) / 1e6;
+  const studio = (SIZES[aspect][0] * SIZES[aspect][1]) / 1e6;
+  const mp = id === "repaint" ? billedMegapixels(studio) : studio;
   return creditsToReserve(model, { aspect, durationSec: isVoice ? 0 : amount, chars: isVoice ? amount : undefined, mp });
 }
 

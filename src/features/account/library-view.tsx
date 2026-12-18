@@ -9,6 +9,7 @@ import { Choice, Empty, Problem } from "@/components/ui";
 import { ContactSheet, SheetSkeleton } from "@/features/gallery/contact-sheet";
 import { framesFromAssets } from "@/features/gallery/frames";
 import { PageHead } from "@/features/shell/shell";
+import { LibraryUpload } from "./library-upload";
 
 const FILTERS = { all: "", images: "&kind=image", videos: "&kind=video", sounds: "&kind=audio", objects: "&kind=model", approved: "&approved=1", uploads: "&source=upload" };
 type Filter = keyof typeof FILTERS;
@@ -22,7 +23,7 @@ export function LibraryView() {
   const clear = () => { setTyped(""); setQuery(""); };
   return (
     <>
-      <PageHead title="Library" />
+      <PageHead title="Library" action={<LibraryUpload onDone={() => { setQuery(""); setTyped(""); setFilter("uploads"); }} />} />
       <form onSubmit={find} role="search" className="relative mb-4 max-w-xl">
         <Search size={19} aria-hidden="true" className="absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
         <input aria-label="Search your library" className="input pr-28 pl-11" maxLength={200} value={typed} onChange={(e) => { setTyped(e.target.value); if (e.target.value === "") setQuery(""); }} placeholder="Find the apartment pictures at sunset" />

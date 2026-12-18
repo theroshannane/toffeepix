@@ -36,7 +36,7 @@ export default async function PricingPage() {
         <section id="plans" aria-labelledby="plans-title" className="mx-auto max-w-[1600px] scroll-mt-20 px-3 py-16 sm:px-5">
           <h2 id="plans-title" className="caps mb-5 text-[26px] sm:text-[34px]">All plans</h2>
           <PlanCards action={(id) => <Link href={id === "free" ? "/create" : buy} className="btn btn-light w-full">{id === "free" ? "Start making" : `Choose ${PLANS[id].name}`}</Link>} />
-          <p className="mt-4 text-sm text-muted">Image and video counts use our standard models.</p>
+          <p className="mt-4 text-sm text-muted">Image and video counts use our standard models. Payment is taken in Indian rupees; dollar prices are a guide, and your bank sets the exact amount.</p>
         </section>
         <section aria-labelledby="rules" className="pb-8">
           <div className="mx-auto max-w-[1600px] px-3 sm:px-5">

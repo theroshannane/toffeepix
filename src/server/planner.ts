@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ASPECTS, QUALITIES, type Quality } from "@/lib/models";
+import { ASPECTS, QUALITIES, type Quality, videoShape } from "@/lib/models";
 import type { Executor } from "./db/client";
 import { env } from "./env";
 import { AppError } from "./errors";
@@ -46,7 +46,7 @@ const MAX_STEPS = 8;
 
 function toContent(made: z.infer<typeof Drafted> & Partial<z.infer<typeof DraftedCampaign>>, quality: Quality): PlanContent {
   const steps = made.steps.slice(0, MAX_STEPS).map((s, i): Step => ({
-    id: `s${i + 1}`, title: s.title.slice(0, 120) || `Piece ${i + 1}`, kind: s.kind, prompt: s.prompt.slice(0, 4000), aspect: s.aspect,
+    id: `s${i + 1}`, title: s.title.slice(0, 120) || `Piece ${i + 1}`, kind: s.kind, prompt: s.prompt.slice(0, 4000), aspect: s.kind === "video" ? videoShape(s.aspect) : s.aspect,
     durationSec: s.kind === "video" ? Math.min(15, Math.max(5, Math.round(s.durationSec))) : 0, why: s.why.slice(0, 400), quality, include: true,
   }));
   if (steps.length === 0) throw new AppError("UPSTREAM", "The plan came back empty. Try adding more detail.");
@@ -123,7 +123,7 @@ export interface Quote { steps: QuotedStep[]; total: number; canRun: boolean }
 export async function quote(db: Executor, content: PlanContent): Promise<Quote> {
   const steps: QuotedStep[] = [];
   for (const step of content.steps) {
-    const [best] = await choices(db, { kind: step.kind, quality: step.quality, aspect: step.aspect, durationSec: step.durationSec, references: 0 });
+    const [best] = await choices(db, { kind: step.kind, quality: step.quality, aspect: step.kind === "video" ? videoShape(step.aspect) : step.aspect, durationSec: step.durationSec, references: 0 });
     steps.push(best ? { id: step.id, model: best.model.name, credits: best.credits, durationSec: best.durationSec, note: best.reason } : { id: step.id, model: null, credits: 0, durationSec: 0, note: "No model connected for this" });
   }
   const chosen = content.steps.filter((s) => s.include).map((s) => steps.find((q) => q.id === s.id)!);

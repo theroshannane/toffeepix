@@ -60,7 +60,7 @@ export function BillingView() {
       <section aria-labelledby="packs" className="mb-12">
         <h2 id="packs" className="text-2xl">Just credits</h2>
         <p className="mt-1 mb-5 text-muted">Last one year.</p>
-        <ul className="grid gap-3 sm:grid-cols-3">{PACKS.map((p) => <li key={p.id} className="card flex items-center justify-between gap-4 p-5"><p className="nums"><span className="display block text-2xl font-semibold">{p.credits.toLocaleString("en-US")}</span><span className="text-sm text-muted">${p.usd} or ₹{p.inr.toLocaleString("en-IN")}</span></p><div>{buyButton(p.id, "Buy", true)}</div></li>)}</ul>
+        <ul className="grid gap-3 sm:grid-cols-3">{PACKS.map((p) => <li key={p.id} className="card flex items-center justify-between gap-4 p-5"><p className="nums"><span className="display block text-2xl font-semibold">{p.credits.toLocaleString("en-US")}</span><span className="text-sm text-muted">₹{p.inr.toLocaleString("en-IN")}, about ${p.usd}</span></p><div>{buyButton(p.id, "Buy", true)}</div></li>)}</ul>
       </section>
 
       <section aria-labelledby="history">

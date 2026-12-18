@@ -1,3 +1,4 @@
+import { videoShape } from "@/lib/models";
 import { and, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
@@ -132,7 +133,7 @@ planning.post("/plans/:id/approve", async (c) => {
     if (price.total > total) throw new AppError("CONFLICT", `The price changed to ${price.total} credits. Check it and approve again.`, { total: price.total });
     const projectId = locked.projectId ?? (await tx.insert(projects).values({ workspaceId: who.workspaceId, name: content.title, brief: content.summary, createdBy: who.userId }).returning())[0]!.id;
     for (const step of content.steps.filter((s) => s.include)) {
-      await createJob(tx, who, { kind: step.kind, quality: step.quality, prompt: step.prompt, aspect: step.aspect, durationSec: step.durationSec, references: [], projectId, planId: locked.id, idempotencyKey: `plan:${locked.id}:${step.id}` });
+      await createJob(tx, who, { kind: step.kind, quality: step.quality, prompt: step.prompt, aspect: step.kind === "video" ? videoShape(step.aspect) : step.aspect, durationSec: step.durationSec, references: [], projectId, planId: locked.id, idempotencyKey: `plan:${locked.id}:${step.id}` });
     }
     await audit(tx, "plan.approved", who, locked.id, { credits: price.total });
     await track(tx, "plan_approved", who, { kind: locked.kind, credits: price.total });

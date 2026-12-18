@@ -5,7 +5,7 @@ import type { Plan, PlanStep } from "@/client/api";
 import { Field } from "@/components/ui";
 import { ASPECT_LABEL, QUALITY_LABEL } from "@/features/create/labels";
 import { frameNumber } from "@/features/gallery/frames";
-import { ASPECTS, QUALITIES, SIZES, type Aspect, type Quality } from "@/lib/models";
+import { ASPECTS, QUALITIES, SIZES, type Aspect, type Quality, VIDEO_SHAPES } from "@/lib/models";
 
 interface Props { step: PlanStep; index: number; price: Plan["quote"]["steps"][number] | undefined; onChange: (step: PlanStep) => void; disabled: boolean }
 
@@ -27,7 +27,7 @@ export function PieceCard({ step, index, price, onChange, disabled }: Props) {
         <summary className="w-fit py-1 text-sm font-medium text-accent-deep">Change this piece</summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <Field label="Description" className="sm:col-span-2">{(ids) => <textarea {...ids} className="input" rows={4} maxLength={4000} value={prompt} onChange={(e) => setPrompt(e.target.value)} onBlur={() => { const next = prompt.trim(); if (next.length >= 3 && next !== step.prompt) onChange({ ...step, prompt: next }); }} />}</Field>
-          <Field label="Shape">{(ids) => <select {...ids} className="input" value={step.aspect} disabled={disabled} onChange={(e) => onChange({ ...step, aspect: e.target.value as Aspect })}>{ASPECTS.map((a) => <option key={a} value={a}>{ASPECT_LABEL[a]}</option>)}</select>}</Field>
+          <Field label="Shape">{(ids) => <select {...ids} className="input" value={step.aspect} disabled={disabled} onChange={(e) => onChange({ ...step, aspect: e.target.value as Aspect })}>{(step.kind === "video" ? VIDEO_SHAPES : ASPECTS).map((a) => <option key={a} value={a}>{ASPECT_LABEL[a]}</option>)}</select>}</Field>
           <Field label="Quality" hint={price?.model ? `${price.model}. ${price.note}` : price?.note}>{(ids) => <select {...ids} className="input" value={step.quality} disabled={disabled} onChange={(e) => onChange({ ...step, quality: e.target.value as Quality })}>{QUALITIES.map((q) => <option key={q} value={q}>{QUALITY_LABEL[q]}</option>)}</select>}</Field>
         </div>
       </details>

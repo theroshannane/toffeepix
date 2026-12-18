@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { MODELS, creditsToCharge, creditsToReserve, findModel, nearestDuration } from "@/lib/models";
+import { MODELS, SIZES, VIDEO_SHAPES, billedMegapixels, creditsToCharge, creditsToReserve, findModel, nearestDuration, shrunkSize, videoShape } from "@/lib/models";
 import { CREDIT_COST_USD, MIN_GROSS_MARGIN, PACKS, PLANS, creditsFor, findSku } from "@/lib/plans";
 
 describe("prices", () => {
@@ -38,5 +38,41 @@ describe("prices", () => {
     expect(findSku("plan-free")).toBeNull();
     expect(findSku("plan-constructor")).toBeNull();
     expect(findSku("pack-500")?.inr).toBe(899);
+  });
+});
+
+describe("picture tools billed per started megapixel", () => {
+  test("a studio picture just over one megapixel is billed as one", () => {
+    for (const [w, h] of Object.values(SIZES)) expect(billedMegapixels((w * h) / 1e6)).toBe(1);
+  });
+
+  test("a picture well over a whole megapixel is not shrunk", () => {
+    expect(billedMegapixels(1.6)).toBe(1.6);
+    expect(shrunkSize(1400, 1200)).toEqual([1400, 1200]);
+  });
+
+  test("the shrunk size lands just under the megapixels it is billed for, in the same shape", () => {
+    for (const [w, h] of [...Object.values(SIZES), [2048, 2048] as [number, number]]) {
+      const [sw, sh] = shrunkSize(w, h);
+      expect(sw * sh).toBeLessThan(billedMegapixels((w * h) / 1e6) * 1e6);
+      expect(sw * sh).toBeGreaterThan(0.97 * billedMegapixels((w * h) / 1e6) * 1e6);
+      expect(Math.abs(sw / sh - w / h)).toBeLessThan(0.01);
+    }
+  });
+
+  test("repaint on a studio picture costs the same as at one megapixel", () => {
+    const repaint = findModel("repaint")!;
+    expect(creditsToReserve(repaint, { aspect: "1:1", durationSec: 0, mp: billedMegapixels(1.048576) })).toBe(creditsToReserve(repaint, { aspect: "1:1", durationSec: 0, mp: 1 }));
+  });
+});
+
+describe("video shapes", () => {
+  test("every shape a video model makes is kept", () => {
+    for (const a of VIDEO_SHAPES) expect(videoShape(a)).toBe(a);
+  });
+
+  test("a portrait post becomes a story-shaped video", () => {
+    expect(VIDEO_SHAPES).not.toContain("4:5");
+    expect(videoShape("4:5")).toBe("9:16");
   });
 });

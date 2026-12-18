@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { WaitNote } from "./wait-note";
 import { api, problem } from "@/client/api";
 import { Choice, Field, Problem, Spinner } from "@/components/ui";
 import { QUALITY_LABEL } from "@/features/create/labels";
@@ -33,7 +34,7 @@ export function CampaignForm() {
       {draft.isError && <div className="sm:col-span-2"><Problem>{problem(draft.error)}</Problem></div>}
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button type="submit" disabled={busy || form.brief.trim().length < 10} className="btn btn-violet">{busy ? <><Spinner label="Planning" />Planning your campaign</> : <>Plan the campaign<ArrowRight size={18} /></>}</button>
-        <p role="status" className="text-sm text-muted">{draft.isPending ? "Writing your campaign. This can take up to a minute." : "Planning is free. You approve the price before anything is made."}</p>
+        {draft.isPending ? <WaitNote doing="Writing your campaign" className="text-sm text-muted" /> : <p role="status" className="text-sm text-muted">Planning is free. You approve the price before anything is made.</p>}
       </div>
     </form>
   );

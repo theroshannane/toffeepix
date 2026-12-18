@@ -34,7 +34,7 @@ export function PlanCards({ current, action }: Props) {
               </div>
               <p className={`text-sm ${head.soft}`}>{p.forWhom}</p>
               <p className="nums mt-5"><span className="display text-[36px] leading-none font-bold">${p.usd}</span>{p.usd > 0 && <span className={`ml-1.5 text-sm ${head.soft}`}>for 30 days</span>}</p>
-              <p className={`nums mt-1 min-h-5 text-sm ${head.soft}`}>{p.inr > 0 ? `₹${p.inr.toLocaleString("en-IN")} in India` : "No card needed"}</p>
+              <p className={`nums mt-1 min-h-5 text-sm ${head.soft}`}>{p.inr > 0 ? `Charged as ₹${p.inr.toLocaleString("en-IN")} in rupees` : "No card needed"}</p>
               <div className="mt-5">{action(id)}</div>
             </div>
             <ul className="nums space-y-2 p-5 text-[14px]">

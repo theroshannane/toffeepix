@@ -1,4 +1,5 @@
-import { SIZES, underOneMegapixel } from "@/lib/models";
+import sharp from "sharp";
+import { shrunkSize, SIZES, underOneMegapixel } from "@/lib/models";
 import { DEFAULT_VOICE, readDialogue } from "@/lib/sound";
 import { env } from "../env";
 import { signedAssetUrl } from "../storage";
@@ -20,7 +21,25 @@ function speech(job: ProviderJob): Record<string, unknown> {
 }
 
 /** The endpoint and body for each model. Field names come from fal's published schemas. */
-export function falRequest(job: ProviderJob): { endpoint: string; body: Record<string, unknown> } {
+/** Files sent inline instead of by link, when they had to be changed first. */
+export interface Inline { image?: string; mask?: string }
+
+/** Repaint is billed per started megapixel, so a picture just over a whole megapixel, and its mask, go a little smaller. */
+async function repaintInline(job: ProviderJob): Promise<Inline> {
+  const [image, mask] = [job.references[0], job.files?.mask];
+  if (!image || !mask) return {};
+  const { width, height } = await sharp(image.path).metadata();
+  if (!width || !height) return {};
+  const [w, h] = shrunkSize(width, height);
+  if (w === width && h === height) return {};
+  const [picture, cover] = await Promise.all([
+    sharp(image.path).resize(w, h, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer(),
+    sharp(mask.path).resize(w, h, { fit: "fill" }).png().toBuffer(),
+  ]);
+  return { image: `data:image/jpeg;base64,${picture.toString("base64")}`, mask: `data:image/png;base64,${cover.toString("base64")}` };
+}
+
+export function falRequest(job: ProviderJob, inline: Inline = {}): { endpoint: string; body: Record<string, unknown> } {
   const refs = job.references.map((r) => signedAssetUrl(r.assetId));
   const [width, height] = SIZES[job.aspect];
   const file = (role: FileRole) => (job.files?.[role] ? signedAssetUrl(job.files[role].assetId) : undefined);
@@ -54,7 +73,7 @@ export function falRequest(job: ProviderJob): { endpoint: string; body: Record<s
         ? { endpoint: "fal-ai/object-removal/mask", body: { image_url: refs[0], mask_url: file("mask"), model: "best_quality" } }
         : { endpoint: "fal-ai/object-removal", body: { image_url: refs[0], prompt: job.prompt, model: "best_quality" } };
     case "repaint":
-      return { endpoint: "fal-ai/flux-pro/v1/fill", body: { prompt: job.prompt, image_url: refs[0], mask_url: file("mask"), num_images: 1, output_format: "jpeg" } };
+      return { endpoint: "fal-ai/flux-pro/v1/fill", body: { prompt: job.prompt, image_url: inline.image ?? refs[0], mask_url: inline.mask ?? file("mask"), num_images: 1, output_format: "jpeg" } };
     case "expand":
       return { endpoint: "fal-ai/flux-2-pro/outpaint", body: { image_url: refs[0], ...Object.fromEntries(Object.entries(job.expand ?? {}).map(([side, pixels]) => [`expand_${side}`, pixels])), output_format: "jpeg" } };
     case "upscale":
@@ -156,7 +175,7 @@ export const fal: Provider = {
   isConfigured: () => env.falKey !== "",
 
   async submit(job) {
-    const { endpoint, body } = falRequest(job);
+    const { endpoint, body } = falRequest(job, job.model.id === "repaint" ? await repaintInline(job) : {});
     const isPublic = env.appUrl.startsWith("https://");
     const hook = isPublic ? `?fal_webhook=${encodeURIComponent(`${env.appUrl}/api/v1/webhooks/fal`)}` : "";
     const res = await call(`${QUEUE}/${endpoint}${hook}`, { method: "POST", body: JSON.stringify(body) });

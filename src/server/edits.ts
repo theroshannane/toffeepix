@@ -1,5 +1,5 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import { findModel, nearestAspect, type Aspect, type Kind, type Quality } from "@/lib/models";
+import { findModel, nearestAspect, type Aspect, type Kind, type Quality, billedMegapixels } from "@/lib/models";
 import { findTool, type Tool } from "@/lib/tools";
 import { schema, type Db, type Executor } from "./db/client";
 import { AppError } from "./errors";
@@ -62,7 +62,7 @@ type Piece = Partial<NewJob>;
 function pictureTool(tool: Tool, source: Asset, aspect: Aspect | undefined): Piece {
   const [w, h] = [source.width ?? 1024, source.height ?? 1024];
   if (tool.id === "upscale" && mp(w, h) > MAX_UPSCALE_MP) throw invalid("This picture is already large enough to print.");
-  if (tool.id === "repaint") return { mp: mp(w, h) };
+  if (tool.id === "repaint") return { mp: billedMegapixels(mp(w, h)) };
   if (tool.id !== "expand") return {};
   if (!aspect) throw invalid("Choose a shape.");
   const expand = sidesFor(w, h, aspect);
