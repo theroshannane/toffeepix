@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DesignsView } from "@/features/designs/designs-view";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Design" };
+export const metadata: Metadata = pageMetadata("/designs");
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ words?: string; plan?: string; product?: string }> }) {
   const { words = "", plan = "", product = "" } = await searchParams;

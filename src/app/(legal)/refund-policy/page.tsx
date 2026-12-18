@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { company, contact, LegalPage, type Section } from "@/features/legal/legal-page";
 import { PACKS, PLANS } from "@/lib/plans";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Refund and cancellation policy" };
+export const metadata: Metadata = pageMetadata("/refund-policy");
 
 const paidPlans = Object.values(PLANS).filter((p) => p.inr > 0).map((p) => p.name);
 const listed = (names: string[]) => `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;

@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PlanCards } from "@/features/account/plan-cards";
 import { FilmStrip } from "@/features/landing/film-strip";
@@ -8,6 +9,10 @@ import { ExampleWall, FeatureRail, PromoTiles, SectionHead, Spotlight } from "@/
 import { env } from "@/server/env";
 import { currentUser } from "@/server/current-user";
 import { PLANS } from "@/lib/plans";
+import { pageMetadata } from "@/lib/seo";
+import { StructuredData } from "@/features/landing/structured-data";
+
+export const metadata: Metadata = pageMetadata("/");
 
 const LEDGER = [
   { note: "Kling v3 Pro: 5 second video", detail: "Set aside", amount: -105 },
@@ -26,6 +31,7 @@ export default async function LandingPage() {
   const isOpen = env.inviteCode === "";
   return (
     <>
+      <StructuredData />
       <SiteHeader isIn={isIn} />
       <main className="space-y-16 pt-6 sm:space-y-20">
         <div className={`${WRAP} space-y-8`}>

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { PAGES } from "@/lib/seo";
 import { env } from "@/server/env";
 
-/** Pages anyone can open without an account. Someone's own work never goes in here. */
-const PUBLIC_PAGES = ["", "/pricing", "/create", "/motion", "/film", "/sound", "/designs", "/objects", "/worlds", "/marketing", "/copilot", "/workflows", "/agents", "/templates", "/characters", "/products", "/looks", "/terms", "/privacy", "/refund-policy", "/contact"];
+/** Pages anyone can open without an account: the ones with search details. Someone's own work never goes in here. */
+const PUBLIC_PAGES = Object.keys(PAGES).map((path) => (path === "/" ? "" : path));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

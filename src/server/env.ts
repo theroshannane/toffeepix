@@ -53,6 +53,10 @@ export const env = {
   get mailWebhookUrl() { return process.env.MAIL_WEBHOOK_URL ?? ""; },
   get mailToken() { return process.env.MAIL_TOKEN ?? ""; },
   /** Google Analytics 4. Loaded only for visitors who say yes. Anything that is not a G- ID turns it off. */
+  /** Google Search Console HTML-tag token, so the site can be verified without DNS access. */
+  get googleSiteVerification() { return (process.env.GOOGLE_SITE_VERIFICATION ?? "").trim(); },
+  /** IndexNow key: the same text is served at /<key>.txt so Bing and others accept our pings. */
+  get indexNowKey() { const key = (process.env.INDEXNOW_KEY ?? "").trim(); return /^[a-zA-Z0-9-]{8,128}$/.test(key) ? key : ""; },
   get gaMeasurementId() { const id = (process.env.GA_MEASUREMENT_ID ?? "").trim(); return isMeasurementId(id) ? id : ""; },
   /** Shown on the legal and contact pages. The phone is left out until it is set. */
   get contactEmail() { return process.env.CONTACT_EMAIL ?? ""; },

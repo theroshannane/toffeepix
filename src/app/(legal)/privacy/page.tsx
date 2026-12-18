@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { ChangeAnalyticsChoice } from "@/features/analytics/consent";
 import { company, contact, LegalPage, type Section } from "@/features/legal/legal-page";
 import { env } from "@/server/env";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = pageMetadata("/privacy");
 
 const sections = (): Section[] => [
   { title: "What we keep", text: [`${company()} keeps what it needs to run your account:`], list: ["Your name, email and a scrambled copy of your password.", "What you write, upload and make here.", "The consent you give when you save a character based on a real person.", "Credits, payments and what each thing cost.", "Sign-in records: the time, your internet address and your browser."] },

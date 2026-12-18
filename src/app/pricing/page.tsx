@@ -6,8 +6,9 @@ import { SiteFooter, SiteHeader } from "@/features/landing/site-header";
 import { PLANS } from "@/lib/plans";
 import { currentUser } from "@/server/current-user";
 import { env } from "@/server/env";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Pricing", description: "Credits for pictures, video, sound and films, priced before you make. Failed work is free." };
+export const metadata: Metadata = pageMetadata("/pricing");
 
 const RULES = [
   { title: "The price first", text: "Every studio shows the credits before you press make. Change the quality or leave a piece out and the number changes with it." },

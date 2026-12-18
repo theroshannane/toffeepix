@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { company, contact, LegalPage, type Section } from "@/features/legal/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = pageMetadata("/terms");
 
 const sections = (): Section[] => [
   { title: "What this is", text: [`${company()} runs ToffeePix, a place to make pictures, video, sound and adverts with AI. It is a private preview, so things may change, break or stop.`, "You need an invite and must be 18 or older."] },

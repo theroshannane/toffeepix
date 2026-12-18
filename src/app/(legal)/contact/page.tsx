@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { company, contact, LegalPage, phone, type Section } from "@/features/legal/legal-page";
 import { env } from "@/server/env";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact", description: "How to reach the people who run ToffeePix." };
+export const metadata: Metadata = pageMetadata("/contact");
 
 const sections = (): Section[] => [
   { title: "Email", text: [`For help with a result, a payment, your account or a partnership, write to ${contact()}.`] },
