@@ -1,4 +1,4 @@
-/** Studio pages a visitor may open without an account, as on Higgsfield: everything that makes things. */
+/** Studio pages a visitor may open without an account: everything that makes things. */
 export const OPEN_PAGES = /^\/(create|motion|film|sound|designs|objects|worlds|copilot|marketing|workflows|agents|templates|characters|characters\/new|products|looks)$/;
 
 /** Every page inside the studio. The ones not open above hold someone's own work. */

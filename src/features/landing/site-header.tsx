@@ -1,7 +1,9 @@
 import { Tag as PriceTag } from "lucide-react";
 import Link from "next/link";
 import { LogoBadge, Wordmark } from "@/components/logo";
+import { LANDING_PAGES } from "@/content/landing";
 import { TopNav } from "@/features/shell/top-nav";
+import { linkLabel } from "@/lib/landing";
 
 const SOURCE = "https://github.com/theroshannane/toffeepix";
 
@@ -26,7 +28,7 @@ const COLUMNS = [
   { title: "Make", links: [{ href: "/create?kind=image", label: "Create image" }, { href: "/create?kind=video", label: "Create video" }, { href: "/film", label: "Short films" }, { href: "/sound", label: "Voices and music" }, { href: "/designs", label: "Posts" }] },
   { title: "Automate", links: [{ href: "/copilot", label: "Copilot" }, { href: "/marketing", label: "Campaigns" }, { href: "/workflows", label: "Workflows" }, { href: "/agents", label: "Agents" }, { href: "/templates", label: "Templates" }] },
   { title: "Kit", links: [{ href: "/characters", label: "Characters" }, { href: "/products", label: "Products" }, { href: "/looks", label: "Looks" }, { href: "/objects", label: "3D objects" }, { href: "/worlds", label: "Worlds" }] },
-  { title: "ToffeePix", links: [{ href: "/pricing", label: "Pricing" }, { href: SOURCE, label: "Source code" }, { href: "/terms", label: "Terms" }, { href: "/privacy", label: "Privacy" }, { href: "/refund-policy", label: "Refunds" }, { href: "/contact", label: "Contact" }] },
+  { title: "ToffeePix", links: [{ href: "/pricing", label: "Pricing" }, { href: "/tools", label: "All tools" }, { href: SOURCE, label: "Source code" }, { href: "/terms", label: "Terms" }, { href: "/privacy", label: "Privacy" }, { href: "/refund-policy", label: "Refunds" }, { href: "/contact", label: "Contact" }] },
 ];
 
 export function SiteFooter({ isOpen }: { isOpen: boolean }) {
@@ -44,6 +46,7 @@ export function SiteFooter({ isOpen }: { isOpen: boolean }) {
           </nav>
         ))}
       </div>
+      <div className="border-t border-line"><nav aria-label="Tools" className="mx-auto max-w-[1600px] px-3 py-10 sm:px-5"><p className="kicker text-soft"><Link href="/tools" className="hover:text-ink">All tools</Link></p><ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">{LANDING_PAGES.map((p) => <li key={p.slug}><Link href={`/${p.slug}`} className="text-muted transition-colors hover:text-ink">{linkLabel(p.slug)}</Link></li>)}</ul></nav></div>
       <div className="border-t border-line"><p className="mx-auto max-w-[1600px] px-3 py-5 text-[13px] text-muted sm:px-5">{isOpen ? "Every studio is open to try. You only sign up when you press make." : "Private preview"}</p></div>
     </footer>
   );

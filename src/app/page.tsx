@@ -5,6 +5,8 @@ import { PlanCards } from "@/features/account/plan-cards";
 import { FilmStrip } from "@/features/landing/film-strip";
 import { PriceTry } from "@/features/landing/price-try";
 import { SiteFooter, SiteHeader } from "@/features/landing/site-header";
+import { landingByCategory } from "@/content/landing";
+import { CATEGORY_LABEL, linkLabel } from "@/lib/landing";
 import { ExampleWall, FeatureRail, PromoTiles, SectionHead, Spotlight } from "@/features/shell/highlights";
 import { env } from "@/server/env";
 import { currentUser } from "@/server/current-user";
@@ -94,6 +96,11 @@ export default async function LandingPage() {
           <figure className="card p-6 sm:p-8"><figcaption className="text-sm text-muted">Your history, when something goes wrong</figcaption>
             <ul className="nums mt-4">{LEDGER.map((l) => <li key={l.detail} className="flex items-center justify-between gap-4 border-t border-line py-4"><span><span className="block font-medium">{l.note}</span><span className="text-sm text-muted">{l.detail}</span></span><span className={`display text-2xl font-bold ${l.amount > 0 ? "text-green-deep" : ""}`}>{l.amount > 0 ? `+${l.amount}` : l.amount}</span></li>)}<li className="flex items-center justify-between border-t-2 border-field pt-4"><span className="font-semibold">You paid</span><span className="display text-2xl font-bold text-accent">0</span></li></ul>
           </figure>
+        </section>
+              <section aria-labelledby="tools" className={WRAP}>
+          <h2 id="tools" className="caps text-[26px] sm:text-[34px]">Tools people search for</h2>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{landingByCategory().map(([category, pages]) => <nav key={category} aria-label={CATEGORY_LABEL[category]}><p className="kicker text-soft">{CATEGORY_LABEL[category]}</p><ul className="mt-3 space-y-2">{pages.map((p) => <li key={p.slug}><Link href={`/${p.slug}`} className="text-soft transition-colors hover:text-ink">{linkLabel(p.slug)}</Link></li>)}</ul></nav>)}</div>
+          <Link href="/tools" className="btn btn-plain mt-6">See every tool and price</Link>
         </section>
       </main>
       <SiteFooter isOpen={isOpen} />

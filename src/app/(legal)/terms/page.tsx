@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata("/terms");
 
 const sections = (): Section[] => [
-  { title: "What this is", text: [`${company()} runs ToffeePix, a place to make pictures, video, sound and adverts with AI. It is a private preview, so things may change, break or stop.`, "You need an invite and must be 18 or older."] },
+  { title: "What this is", text: [`${company()} runs ToffeePix, a place to make pictures, video, sound and adverts with AI. It is new, so features may change, and some may stop.`, "Anyone 18 or older may sign up and use it."] },
   { title: "Your account", text: ["Keep your password to yourself. You are responsible for what is done with your account. Tell us at once if someone else gets in."] },
   { title: "Credits", text: ["You pay with credits. The price shows before anything is made, and nothing starts until you approve it."], list: ["If something fails, every credit comes back by itself.", "If you do not like a result that worked, the credits are still spent.", "Credits from a 30 day plan end with it. Credits you buy last a year. Free credits are given once.", "Plans do not renew by themselves.", "Payments are not refunded, except when we charged you by mistake. The refund policy has the details.", "Credits cannot be moved to another account or turned into cash, except where the law says so."] },
   { title: "Who owns what you make", text: ["What you put in stays yours. As far as the law allows, what you make is yours too, including for paid work. In some countries AI work has little or no copyright, and someone else may get a similar result."] },
