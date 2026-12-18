@@ -59,8 +59,8 @@ export function AgentsView() {
       <PageHead title="Hand it to someone" action={<button type="button" onClick={() => setEditing(BLANK_AGENT)} className="btn btn-primary"><Plus size={18} />New agent</button>}>Each agent knows one job. Give it a task and it works through it, asking you before it spends anything.</PageHead>
       {isError && <Problem onRetry={() => void refetch()}>{problem(error)}</Problem>}
       {isPending && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="developing h-24 rounded-[20px]" />)}</div>}
-      {mine.length > 0 && <section aria-labelledby="own" className="mb-10"><h2 id="own" className="mb-3 text-xl">Your own</h2><ul className="-mx-4 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">{mine.map(row)}</ul></section>}
-      {ready.length > 0 && <section aria-labelledby="ready" className="mb-12">{mine.length > 0 && <h2 id="ready" className="mb-3 text-xl">Ready to go</h2>}<ul className="-mx-4 grid gap-1 sm:grid-cols-2 lg:grid-cols-3" aria-label="Ready to go">{ready.map(row)}</ul></section>}
+      {mine.length > 0 && <section aria-labelledby="own" className="mb-10"><h2 id="own" className="mb-3 text-xl">Your own</h2><ul className="-mx-3 grid gap-1 sm:-mx-4 sm:grid-cols-2 lg:grid-cols-3">{mine.map(row)}</ul></section>}
+      {ready.length > 0 && <section aria-labelledby="ready" className="mb-12">{mine.length > 0 && <h2 id="ready" className="mb-3 text-xl">Ready to go</h2>}<ul className="-mx-3 grid gap-1 sm:-mx-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Ready to go">{ready.map(row)}</ul></section>}
       {work.length > 0 && <section aria-labelledby="work"><h2 id="work" className="mb-3 text-xl">Lately</h2><RunList runs={work} /></section>}
       {open && <Task agent={open} onClose={() => setOpen(null)} onCopy={() => { setEditing(open.mine ? open : { ...open, name: `My ${open.name.toLowerCase()}` }); setOpen(null); }} />}
       {editing && <AgentForm agent={editing} onClose={() => setEditing(null)} />}
