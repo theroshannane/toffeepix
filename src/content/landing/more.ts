@@ -182,11 +182,11 @@ export const MORE_PAGES: LandingPage[] = [
     title: "Image to 3D: AI 3D Model Generator, GLB Export",
     description: "Turn one photo into a 3D model you can turn around, download as a GLB file and place in a scene. ToffeePix shows the price first and returns failed credits.",
     h1: "Image to 3D: turn a picture into a 3D model",
-    answer: "Image to 3D AI takes one picture and builds a 3D model from it. On ToffeePix you upload a photo of one object on a plain background, or describe it in words, choose Draft, Standard or Best, and get a GLB file you can turn around and download. A Draft object costs {credits:object-fast:0} credits, and new accounts start with {free} free credits.",
+    answer: "Image to 3D AI takes a picture and builds a 3D model from it. On ToffeePix you upload a photo of one object on a plain background, or up to 4 photos of it from different sides on Draft, or describe it in words, choose Draft, Standard or Best, and get a GLB file you can turn around and download. A Draft object costs {credits:object-fast:0} credits, and new accounts start with {free} free credits.",
     cta: { href: "/objects", label: "Open the 3D studio" },
     models: ["object-fast", "object-tripo", "object-hunyuan"],
     steps: [
-      { title: "Add a picture", text: "Open 3D objects and upload a JPEG, PNG or WebP, or pick one from your library. One object on a plain background works best." },
+      { title: "Add a picture", text: "Open 3D objects and upload a JPEG, PNG or WebP, or pick one from your library. One object on a plain background works best. On Draft you can add up to 4 pictures of the same object from different sides." },
       { title: "Add words if you like", text: "With a picture, words are optional. With no picture, describe the object, like a carved wooden chair with a woven seat." },
       { title: "Pick the quality", text: "Draft is quick and simple, Standard gives good shape and surface, and Best gives the most detail. The price shows before you make it." },
       { title: "Turn it, download it, use it", text: "When it arrives, drag to turn it, show its lines and download the GLB. You can also put it in a World to set a scene." },
@@ -196,7 +196,7 @@ export const MORE_PAGES: LandingPage[] = [
         heading: "How image to 3D works on ToffeePix",
         paragraphs: [
           "Three models sit behind the Quality switch. Draft uses Rodin 2.5 Fast for quick, simple shapes. Standard uses Tripo H3.1, which gives good shape and surface. Best uses Hunyuan 3D Pro from Tencent, which gives the most detail. Each one works from a picture or from words.",
-          "From a picture, the model reads one image, so give it a clear one: the whole object in view, on a plain background, with nothing else in the frame. Words are then optional.",
+          "Standard and Best read one picture, so give them a clear one: the whole object in view, on a plain background, with nothing else in the frame. Draft can read up to 4 pictures of the same object from different sides, which helps it get the back and sides right; when you add a second picture, the studio switches to Draft for you. Words are then optional.",
           "A new object takes a minute or two, and you can keep working in the meantime. It appears in your library when it is ready.",
         ],
       },
@@ -225,7 +225,7 @@ export const MORE_PAGES: LandingPage[] = [
     faqs: [
       { q: "Can I turn an image into 3D for free?", a: "New accounts get {free} free credits once, and a Draft object costs {credits:object-fast:0} credits, so your first image to 3D model is covered. Standard and Best cost more than the free credits, so they need a plan or a credit pack." },
       { q: "What file format does the AI 3D model generator export?", a: "GLB. Each object is saved as one GLB file that you can download from its details in your library." },
-      { q: "What kind of picture works best?", a: "One object on a plain background, with the whole thing in view. The 3D studio takes one picture per object." },
+      { q: "What kind of picture works best?", a: "One object on a plain background, with the whole thing in view. Standard and Best take one picture per object; Draft takes up to 4 pictures of the same object from different sides." },
       { q: "Can I make a 3D model from text instead of an image?", a: "Yes. Leave the picture out and describe the object in up to 1,000 letters. All three quality levels can work from words alone." },
       { q: "How long does image to 3D take?", a: "Usually a minute or two. The object appears in your library when it is ready, and you can carry on with other work meanwhile." },
       { q: "Which models does ToffeePix use for 3D?", a: "Rodin 2.5 Fast on Draft, Tripo H3.1 on Standard and Hunyuan 3D Pro from Tencent on Best. Each is run through a provider, and the price shows before you start." },

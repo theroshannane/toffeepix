@@ -9,10 +9,14 @@ import { QUALITY_LABEL } from "@/features/create/labels";
 import { ReferencePicker } from "@/features/create/reference-picker";
 import { ContactSheet, SheetSkeleton } from "@/features/gallery/contact-sheet";
 import { framesFromJobs } from "@/features/gallery/frames";
-import { QUALITIES, type Quality } from "@/lib/models";
+import { QUALITIES, objectViews, type Quality } from "@/lib/models";
 import { NotEnoughCredits } from "@/features/account/not-enough-credits";
 
-/** Makes a 3D object from words or a picture. */
+const viewsFor = objectViews;
+const MOST_VIEWS = Math.max(...QUALITIES.map(viewsFor));
+const MANY_VIEWS: Quality = QUALITIES.find((q) => viewsFor(q) === MOST_VIEWS) ?? "economy";
+
+/** Makes a 3D object from words or up to a few pictures. */
 export function ObjectsView({ start }: { start: { prompt: string; ref: string | null } }) {
   const client = useQueryClient();
   const say = useSay();
@@ -37,16 +41,27 @@ export function ObjectsView({ start }: { start: { prompt: string; ref: string | 
     void import("@/features/three/cover").then((m) => m.makeCover(bare)).then(() => refreshWork(client)).catch(() => undefined);
   }, [bare, client]);
 
+  // More views than a quality takes moves to the quality that reads them; a quality that takes fewer keeps the first ones and says so.
+  const pickPictures = (ids: string[]) => { reset(); setPictures(ids); if (ids.length > viewsFor(quality)) setQuality(MANY_VIEWS); };
+  const pickQuality = (q: Quality) => {
+    reset();
+    setQuality(q);
+    const room = viewsFor(q);
+    if (pictures.length <= room) return;
+    setPictures(pictures.slice(0, room));
+    say(`${QUALITY_LABEL[q]} takes ${room === 1 ? "one picture, so only the first one is kept" : `up to ${room} pictures, so the first ${room} are kept`}`);
+  };
+
   const ready = pictures.length > 0 || prompt.trim().length >= 3;
   const frames = framesFromJobs(jobs.data ?? []);
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
       <form className="card flex flex-col gap-5 p-5 lg:sticky lg:top-[76px]" onSubmit={(e) => { e.preventDefault(); if (ready && price?.enough) make.mutate(); }}>
-        <div><h1 className="caps text-2xl">3D object</h1><p className="mt-1 text-sm text-muted">From a picture or a few words. Turn it, download it, or stand it in a world.</p></div>
-        <ReferencePicker ids={pictures} max={1} onChange={(ids) => { reset(); setPictures(ids); }} hint="One thing on a plain background works best." />
+        <div><h1 className="caps text-2xl">3D object</h1><p className="mt-1 text-sm text-muted">From pictures or a few words. Turn it, download it, or stand it in a world.</p></div>
+        <ReferencePicker ids={pictures} max={MOST_VIEWS} onChange={pickPictures} hint={pictures.length > 1 ? `${pictures.length} views of the same thing. Only ${QUALITY_LABEL[MANY_VIEWS]} takes more than one picture.` : `One thing on a plain background works best. On ${QUALITY_LABEL[MANY_VIEWS]} you can add up to ${MOST_VIEWS} views of it, from different sides.`} />
         <Field label={pictures.length > 0 ? "Anything to add? (optional)" : "What is it?"}>{(ids) => <textarea {...ids} className="input" rows={3} maxLength={1000} value={prompt} onChange={(e) => { reset(); setPrompt(e.target.value); }} placeholder="A carved wooden chair with a woven seat" />}</Field>
-        <Choice<Quality> label="Quality" value={quality} onChange={(q) => { reset(); setQuality(q); }} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] }))} />
+        <Choice<Quality> label="Quality" value={quality} onChange={pickQuality} options={QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] }))} />
         <Ticket credits={price?.model ? price.total : null} label={price?.model ?? (price ? price.reason : "Working out the price")} note={!price ? "One moment" : price.enough ? `Leaves you ${price.balance - price.total} of ${price.balance}` : `You have ${price.balance}`} />
         {make.isError && <Problem>{problem(make.error)}</Problem>}
         {price?.model && !price.enough ? <NotEnoughCredits need={price.total} have={price.balance} /> : <button type="submit" disabled={!ready || !price?.enough || make.isPending} className="btn btn-primary min-h-[50px] text-base">{make.isPending && <Spinner label="Starting" />}Make it</button>}

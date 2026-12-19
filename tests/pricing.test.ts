@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { MODELS, SIZES, VIDEO_SHAPES, billedMegapixels, creditsToCharge, creditsToReserve, findModel, nearestDuration, shrunkSize, videoShape } from "@/lib/models";
+import { MODELS, SIZES, VIDEO_SHAPES, billedMegapixels, creditsToCharge, creditsToReserve, findModel, nearestDuration, objectViews, shrunkSize, videoShape } from "@/lib/models";
 import { CREDIT_COST_USD, MIN_GROSS_MARGIN, PACKS, PLANS, creditsFor, findSku } from "@/lib/plans";
 
 describe("prices", () => {
@@ -74,5 +74,14 @@ describe("video shapes", () => {
   test("a portrait post becomes a story-shaped video", () => {
     expect(VIDEO_SHAPES).not.toContain("4:5");
     expect(videoShape("4:5")).toBe("9:16");
+  });
+});
+
+describe("3D object views", () => {
+  test("only Draft takes several pictures of the same object", () => {
+    expect(objectViews("economy")).toBe(findModel("object-fast")!.maxReferences);
+    expect(objectViews("economy")).toBeGreaterThan(1);
+    expect(objectViews("standard")).toBe(1);
+    expect(objectViews("premium")).toBe(1);
   });
 });

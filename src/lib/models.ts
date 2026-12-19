@@ -150,3 +150,8 @@ export function videoShape(a: Aspect): Aspect {
   const [w, h] = a.split(":").map(Number) as [number, number];
   return w > h ? "16:9" : w < h ? "9:16" : "1:1";
 }
+
+/** How many pictures a 3D quality takes. Only one 3D model reads several views of the same thing. */
+export function objectViews(q: Quality): number {
+  return Math.max(1, ...MODELS.filter((m) => m.kind === "model" && !m.tool && m.provider !== "sandbox" && m.quality === q).map((m) => m.maxReferences));
+}

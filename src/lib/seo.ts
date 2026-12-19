@@ -15,7 +15,7 @@ export const PAGES: Record<string, PageSeo> = {
   "/film": { title: "Short film studio, shot by shot", description: "Turn an idea into a short film one shot at a time. Pick a style like documentary, travel film or luxury advert and approve each shot." },
   "/sound": { title: "Voice, music and sound studio", description: "Make voiceovers with one or two speakers, music tracks and sound effects from a few words. Choose from dozens of voices." },
   "/designs": { title: "Editable posts, stories and banners", description: "Get a whole set of posts, stories, banners or slides written and laid out in your colours. Every word and picture stays editable." },
-  "/objects": { title: "3D object studio: a model from a photo", description: "Make a 3D object from a picture or a few words. Turn it around, download it as a GLB file, or place it in a world." },
+  "/objects": { title: "3D object studio: a model from a photo", description: "Make a 3D object from a picture, several views of it, or a few words. Turn it around, download it as a GLB file, or place it in a world." },
   "/worlds": { title: "AI 3D world builder for matching scenes", description: "Describe a place or show a photo or floor plan. Walk around it, move things, change the hour, and every picture you take matches." },
   "/marketing": { title: "Campaign planner: one brief, every piece", description: "Plan who to talk to and what to say, then get the pictures and video for it. It uses only the facts you give and makes none up." },
   "/copilot": { title: "AI creative copilot: plan, price, approve", description: "Describe the job. Copilot breaks it into pieces, picks the models and shows the total price. Change what you like, then approve." },

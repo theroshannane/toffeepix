@@ -36,4 +36,10 @@ describe("router", () => {
   test("tools are never picked", () => {
     expect(rankModels({ ...image, quality: "standard", references: 1 }, all).map((c) => c.model.id)).not.toContain("background-remove");
   });
+
+  test("several pictures of a 3D object go to the model that reads them", () => {
+    const object = { kind: "model", quality: "premium", aspect: "1:1", durationSec: 0, references: 3 } as const;
+    expect(rankModels(object, all).map((c) => c.model.id)).toEqual(["object-fast"]);
+    expect(rankModels({ ...object, references: 1 }, all)[0]!.model.id).toBe("object-hunyuan");
+  });
 });
