@@ -1,6 +1,7 @@
 import sharp from "sharp";
 import { shrunkSize, SIZES, underOneMegapixel } from "@/lib/models";
 import { DEFAULT_VOICE, readDialogue } from "@/lib/sound";
+import { burnCaptions, captionLines, speechTrack, wordsFromScribe } from "../captions";
 import { env } from "../env";
 import { signedAssetUrl } from "../storage";
 import { ProviderError, type FileRole, type Output, type Provider, type ProviderJob, type StepResult } from "./types";
@@ -22,7 +23,7 @@ function speech(job: ProviderJob): Record<string, unknown> {
 
 /** The endpoint and body for each model. Field names come from fal's published schemas. */
 /** Files sent inline instead of by link, when they had to be changed first. */
-export interface Inline { image?: string; mask?: string }
+export interface Inline { image?: string; mask?: string; audio?: string }
 
 /** Repaint is billed per started megapixel, so a picture just over a whole megapixel, and its mask, go a little smaller. */
 async function repaintInline(job: ProviderJob): Promise<Inline> {
@@ -37,6 +38,24 @@ async function repaintInline(job: ProviderJob): Promise<Inline> {
     sharp(mask.path).resize(w, h, { fit: "fill" }).png().toBuffer(),
   ]);
   return { image: `data:image/jpeg;base64,${picture.toString("base64")}`, mask: `data:image/png;base64,${cover.toString("base64")}` };
+}
+
+/** Speech-to-text gets only the sound, small enough to send inline. A video with no sound is stopped here, before anything is paid. */
+async function speechInline(job: ProviderJob): Promise<Inline> {
+  const video = job.files?.video;
+  if (!video) throw new ProviderError("BAD_REQUEST", "There is no video to caption.", false);
+  const sound = await speechTrack(video.path);
+  if (!sound) throw new ProviderError("NO_SOUND", "This video has no sound, so there is nothing to caption.", false);
+  return { audio: `data:audio/mpeg;base64,${sound.toString("base64")}` };
+}
+
+/** Turns the words that were heard into captions on the video. */
+async function captioned(job: ProviderJob, body: unknown): Promise<StepResult> {
+  const video = job.files?.video;
+  if (!video) return { state: "failed", code: "MISSING_REFERENCE", message: "The video was deleted before the captions were added." };
+  const lines = captionLines(wordsFromScribe(body), job.durationSec);
+  if (lines.length === 0) return { state: "failed", code: "NO_SPEECH", message: "No speech was heard in this video, so no captions were added." };
+  return { state: "done", outputs: [{ bytes: await burnCaptions(video.path, lines) }] };
 }
 
 export function falRequest(job: ProviderJob, inline: Inline = {}): { endpoint: string; body: Record<string, unknown> } {
@@ -86,6 +105,8 @@ export function falRequest(job: ProviderJob, inline: Inline = {}): { endpoint: s
       return { endpoint: "fal-ai/bytedance-upscaler/upscale/video", body: { video_url: file("video"), target_resolution: "1080p", target_fps: 30 } };
     case "video-reframe":
       return { endpoint: "minimax/h3-max/reframe-video", body: { video_url: file("video"), aspect_ratio: job.aspect, resolution: "768p" } };
+    case "captions":
+      return { endpoint: "fal-ai/elevenlabs/speech-to-text", body: { audio_url: inline.audio ?? file("video"), tag_audio_events: false, diarize: false } };
     case "lip-sync":
       return { endpoint: "veed/lipsync/v2", body: { video_url: file("video"), audio_url: file("audio") } };
     case "motion-lite":
@@ -175,7 +196,8 @@ export const fal: Provider = {
   isConfigured: () => env.falKey !== "",
 
   async submit(job) {
-    const { endpoint, body } = falRequest(job, job.model.id === "repaint" ? await repaintInline(job) : {});
+    const inline = job.model.id === "repaint" ? await repaintInline(job) : job.model.id === "captions" ? await speechInline(job) : {};
+    const { endpoint, body } = falRequest(job, inline);
     const isPublic = env.appUrl.startsWith("https://");
     const hook = isPublic ? `?fal_webhook=${encodeURIComponent(`${env.appUrl}/api/v1/webhooks/fal`)}` : "";
     const res = await call(`${QUEUE}/${endpoint}${hook}`, { method: "POST", body: JSON.stringify(body) });
@@ -190,6 +212,7 @@ export const fal: Provider = {
     if (status.error) return { state: "failed", code: "MODEL_FAILED", message: status.error.slice(0, 300) };
     const result = await call(queueUrl(job.meta, "response_url"));
     if (result.status >= 400) return { state: "failed", code: "MODEL_FAILED", message: refusal(result.body) };
+    if (job.model.id === "captions") return captioned(job, result.body);
     return falOutputs(result.body);
   },
 

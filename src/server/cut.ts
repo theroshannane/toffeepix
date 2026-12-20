@@ -35,16 +35,22 @@ async function hasSound(file: CutFile): Promise<boolean> {
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** White words on a dark rounded plate, just as big as the words need. */
+export async function captionPlate(text: string, size: number, wrap: number): Promise<{ png: Buffer; width: number; height: number }> {
+  const words = await sharp({ text: { text: `<span foreground="#ffffff">${escape(text.slice(0, 220))}</span>`, font: `sans bold ${size}`, width: wrap, align: "centre", rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
+  const [width, height] = [words.info.width + size * 1.4, words.info.height + size].map(Math.round) as [number, number];
+  const plate = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="${size * 0.5}" fill="#0b1220" fill-opacity="0.72"/></svg>`);
+  const png = await sharp(plate).composite([{ input: words.data, left: Math.round((width - words.info.width) / 2), top: Math.round((height - words.info.height) / 2) }]).png().toBuffer();
+  return { png, width, height };
+}
+
 /** A see-through picture with the words on a dark plate near the bottom. */
 export async function captionPicture(text: string, [w, h]: [number, number]): Promise<Buffer> {
-  const size = Math.round(Math.min(w, h) / 22);
-  const words = await sharp({ text: { text: `<span foreground="#ffffff">${escape(text.slice(0, 220))}</span>`, font: `sans bold ${size}`, width: Math.round(w * 0.8), align: "centre", rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
-  const [pw, ph] = [words.info.width + size * 1.4, words.info.height + size].map(Math.round) as [number, number];
-  const plate = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}"><rect width="${pw}" height="${ph}" rx="${size * 0.5}" fill="#0b1220" fill-opacity="0.72"/></svg>`);
-  const top = Math.max(0, Math.round(h * 0.92) - ph);
-  const left = Math.max(0, Math.round((w - pw) / 2));
+  const plate = await captionPlate(text, Math.round(Math.min(w, h) / 22), Math.round(w * 0.8));
+  const top = Math.max(0, Math.round(h * 0.92) - plate.height);
+  const left = Math.max(0, Math.round((w - plate.width) / 2));
   return sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: plate, left, top }, { input: words.data, left: left + Math.round((pw - words.info.width) / 2), top: top + Math.round((ph - words.info.height) / 2) }]).png().toBuffer();
+    .composite([{ input: plate.png, left, top }]).png().toBuffer();
 }
 
 interface Part { file: CutFile; seconds: number; caption: string; isFirst: boolean; isLast: boolean; keepSound: boolean; size: [number, number]; out: string; dir: string; index: number }
@@ -126,12 +132,15 @@ async function render(cut: Cut, aspect: Aspect, files: CutFiles): Promise<Buffer
 
 let turn: Promise<unknown> = Promise.resolve();
 
-/** Makes the finished film. One at a time, so a few films together cannot use up the server's memory. */
-export function renderCut(cut: Cut, aspect: Aspect, files: CutFiles): Promise<Buffer> {
-  const mine = turn.then(() => render(cut, aspect, files));
+/** Runs heavy video work one piece at a time, so a few films together cannot use up the server's memory. */
+export function oneAtATime<T>(work: () => Promise<T>): Promise<T> {
+  const mine = turn.then(work);
   turn = mine.catch(() => undefined);
   return mine;
 }
+
+/** Makes the finished film. */
+export const renderCut = (cut: Cut, aspect: Aspect, files: CutFiles): Promise<Buffer> => oneAtATime(() => render(cut, aspect, files));
 
 const clock = (sec: number): string => {
   const ms = Math.round(sec * 1000);

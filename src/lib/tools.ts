@@ -84,6 +84,7 @@ export const TOOLS: Tool[] = [
   },
   { id: "clip-shape", name: "Change the shape", about: "Wide to tall, or tall to wide.", source: "video", makes: "video", models: ["video-reframe"], shapes: ["9:16", "16:9", "1:1", "4:3"], maxSeconds: 15, limit: "Clips up to 15 seconds. The new edges are invented." },
   { id: "clip-sharpen", name: "Sharper", about: "Brings a clip up to full HD.", source: "video", makes: "video", models: ["video-upscale"], maxSeconds: 60, limit: "It cannot bring back what was never there." },
+  { id: "clip-captions", name: "Add captions", about: "Writes what is said onto the video.", source: "video", makes: "video", models: ["captions"], maxSeconds: 120, limit: "Clips up to 2 minutes. Clear speech works best; check names and numbers before you post." },
   { id: "clip-lips", name: "Match lips to a voice", about: "Moves the mouth to fit a recording.", source: "video", makes: "video", models: ["lip-sync"], needs: "audio", maxSeconds: 60, agree: LIKENESS, limit: "One face, towards the camera, works best." },
 ];
 

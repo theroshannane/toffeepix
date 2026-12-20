@@ -399,6 +399,81 @@ export const VIDEO_PAGES: LandingPage[] = [
   },
 
   {
+    slug: "ai-caption-generator",
+    category: "video",
+    title: "AI Caption Generator: Auto Subtitles on Video",
+    description: "Add captions to a video automatically: the AI hears the speech and writes it onto the clip, in the language spoken. Clips up to 2 minutes, price shown first.",
+    h1: "AI caption generator: add subtitles to a video automatically",
+    answer: "An AI caption generator listens to the speech in a video and writes the words onto it, timed to when they are said. In ToffeePix, open a clip in your library, choose Edit, then Add captions. It hears the language by itself, works on clips of up to 2 minutes, and a 60 second clip costs {credits:captions:60} credits.",
+    cta: { href: "/library", label: "Open your library" },
+    models: ["captions"],
+    steps: [
+      { title: "Open the clip", text: "Find the video in your library: one you made in ToffeePix, or your own, added with Upload in Library. It needs sound with someone speaking." },
+      { title: "Choose Edit, then Add captions", text: "There is nothing to write and nothing to set. The speech is turned into words and the language is worked out for you." },
+      { title: "Check the price", text: "The price follows the clip's length and shows before you start. Then press Make it." },
+      { title: "Download the captioned version", text: "The captioned clip appears as a new version, ready for Reels, Shorts or a post. Your first one stays as it was." },
+    ],
+    sections: [
+      {
+        heading: "How the captions are made",
+        paragraphs: [
+          "Two things happen. First, the sound of your clip goes to ElevenLabs Scribe, a speech-to-text model, which writes down every word with the moment it was said. Then the ToffeePix server writes those words onto the video itself, a few at a time, so each caption appears as it is spoken and leaves when the next one starts.",
+          "Captions are short on purpose. A new one starts at each pause and at the end of each sentence, and none runs longer than about 32 letters or 3 seconds, so they can be read at a glance on a phone. Each one stays on screen for at least most of a second, so a quick word does not flash past.",
+          "The words are white and bold on a dark, see-through plate, which stays readable over bright and busy footage. On a tall video they sit a little higher than the bottom, clear of the buttons and text that Reels and Shorts lay over the lower part of the screen. On a wide video they sit near the bottom, where people expect subtitles.",
+        ],
+      },
+      {
+        heading: "Languages, including Hindi",
+        paragraphs: [
+          "You do not choose a language. The model hears which language is being spoken and writes the captions in it, in its own script. A video in Hindi gets captions in Devanagari, and English gets English. ToffeePix draws Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi, Odia and Arabic script as well as Latin letters.",
+          "The captions are in the language spoken. The tool does not translate, so a Hindi clip will not come out with English subtitles. If you need captions in another language, the clip needs a voice in that language first. You can record one, or make one with the voice generator after listening to a short test line, and Match lips to a voice can then fit a face to it.",
+          "Speech in two languages at once, as in Hinglish, is written as it is heard. Check the result before you post it, because mixed speech is the hardest for any speech-to-text model.",
+        ],
+      },
+      {
+        heading: "Burned in, so they show everywhere",
+        paragraphs: [
+          "These are open captions: the words become part of the picture. That is what makes them show up on Instagram, YouTube Shorts, WhatsApp and anywhere else a clip is played, whether or not the app supports subtitle files, and with the sound off, which is how most people first see a clip in a feed.",
+          "The other side is that they cannot be switched off or edited afterwards. Your first version is always kept, so if a word is wrong you still have the clip without captions. Names, brand names and numbers are the words most worth checking.",
+          "Short films work differently. There, each scene's line can be shown as a caption, and the download comes with a subtitles file that YouTube and editing programs can read.",
+        ],
+      },
+      {
+        heading: "Price, free credits and limits",
+        paragraphs: [
+          "Add captions is priced by the clip's length, rounded up to whole seconds:",
+          "Every new account gets {free} free credits once, with no card, which is enough to caption several clips. If no speech is heard, or the video has no sound, nothing is added and every credit comes back by itself.",
+        ],
+        bullets: [
+          "15 seconds: {credits:captions:15} credit.",
+          "30 seconds: {credits:captions:30} credits.",
+          "60 seconds: {credits:captions:60} credits.",
+          "2 minutes, the longest it takes: {credits:captions:120} credits.",
+          "Video files of up to 50 MB.",
+        ],
+      },
+      {
+        heading: "Getting the cleanest captions",
+        paragraphs: [
+          "Clear speech gives the best captions. One person talking close to the microphone, with music low or none, comes out almost word for word. Loud music, wind, several people talking over each other and very fast speech all make mistakes more likely.",
+          "Caption the final cut. If you plan to make a clip longer, change its shape or sharpen it, do that first and add captions last, so the words are not stretched, cropped or redrawn by a later step.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is there a free AI caption generator?", a: "ToffeePix gives every new account {free} credits once, with no card. Captioning a 60 second clip costs {credits:captions:60} credits, so the free credits cover several clips. After that, a plan or a credit pack." },
+      { q: "How do I add subtitles to a video automatically?", a: "Upload the video to your ToffeePix library, open it, choose Edit, then Add captions. The speech is written onto the video, timed to when each word is said, and saved as a new version." },
+      { q: "Can it make Hindi captions?", a: "Yes. The language is worked out from the speech, so a Hindi clip gets captions in Hindi, written in Devanagari. It does not translate, so English subtitles on a Hindi video need an English voice." },
+      { q: "Can I change the font, colour or position?", a: "Not yet. Captions are white and bold on a dark plate, near the bottom of wide videos and a little higher on tall ones, so the Reels and Shorts buttons do not cover them." },
+      { q: "Can I download an SRT file?", a: "Not from Add captions, which writes the words onto the picture. Short films in ToffeePix come with a subtitles file in SRT format when you download the film." },
+      { q: "How long can my video be?", a: "Up to 2 minutes, and the file can be up to 50 MB. ToffeePix prices it by the second, so a 30 second clip costs {credits:captions:30} credits." },
+      { q: "What if the captions get a word wrong?", a: "Your first version is kept, so you can go back to the clip without captions. Speech-to-text is very good on clear speech but can miss names and numbers, so check those before you post." },
+      { q: "Will it caption music lyrics?", a: "It writes down words it can hear clearly, so sung lines may come out, but music under speech makes mistakes more likely. It is made for talking." },
+    ],
+    related: ["ai-video-editor", "ai-lip-sync", "ai-voice-generator", "ai-short-film-generator", "ai-video-upscaler"],
+  },
+
+  {
     slug: "ai-video-extender",
     category: "video",
     title: "AI Video Extender: Make a Clip Longer",
@@ -519,7 +594,7 @@ export const VIDEO_PAGES: LandingPage[] = [
       { q: "Can I edit my own video?", a: "Yes. In Library, press Upload and add an MP4, MOV or WebM of up to 80 MB. It is checked, then saved under Uploads, and every edit tool can open it, within each tool's length limit. Only upload footage you have the right to use." },
       { q: "Does the AI video editor work online?", a: "Yes. ToffeePix runs in your browser, so there is nothing to install. Your clips, edits and versions all stay in your library." },
       { q: "Can I turn a wide video into a vertical one?", a: "Yes. Change the shape in ToffeePix turns a wide clip into a tall 9:16 one, or the other way round, and fills in the new edges. It works on clips of up to 15 seconds." },
-      { q: "Can I add captions?", a: "Yes, inside ToffeePix Short films. When the film is put together, the spoken lines can show as captions, and you can turn them off in the film's settings." },
+      { q: "Can I add captions?", a: "Yes, two ways. For any clip of up to 2 minutes, open it in ToffeePix, choose Edit, then Add captions: the speech is turned into words and written onto the video. Short films also show the spoken lines as captions, and you can turn them off in the film's settings." },
       { q: "Can I trim or cut a clip?", a: "Not frame by frame. ToffeePix edits whole clips by instruction, and Short films lets you reorder shots or leave some out before it joins them for free. For a fine trim, a desktop editor is still the better tool." },
       { q: "Does editing a clip change its sound?", a: "It can. Change something works on the whole clip, and the sound may change too. To put your own voice or music on it afterwards, Add sound in ToffeePix lays it over the video, free." },
     ],

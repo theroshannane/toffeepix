@@ -8,8 +8,8 @@ COPY . .
 RUN npm run build
 
 FROM node:22-alpine
-# ffmpeg checks video and cuts films; the fonts draw captions and sample pictures.
-RUN apk add --no-cache ffmpeg font-dejavu font-noto-devanagari font-noto-arabic fontconfig
+# ffmpeg checks video, cuts films and writes captions; the fonts draw captions in Latin, Indian and Arabic scripts.
+RUN apk add --no-cache ffmpeg font-dejavu font-noto-devanagari font-noto-arabic font-noto-bengali font-noto-gujarati font-noto-gurmukhi font-noto-kannada font-noto-malayalam font-noto-oriya font-noto-tamil font-noto-telugu fontconfig
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3040 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
