@@ -35,9 +35,59 @@ async function hasSound(file: CutFile): Promise<boolean> {
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** White words on a dark rounded plate, just as big as the words need. */
+/** Lays words out in rows no longer than `most` letters, filling each row before starting the next. */
+function fillRows(words: readonly string[], most: number): string[][] {
+  let row: string[] = [];
+  const rows = [row];
+  let used = 0;
+  for (const word of words) {
+    const next = row.length ? used + 1 + word.length : word.length;
+    if (row.length && next > most) {
+      row = [word];
+      rows.push(row);
+      used = word.length;
+    } else {
+      row.push(word);
+      used = next;
+    }
+  }
+  return rows;
+}
+
+/**
+ * Breaks a caption into the given number of lines of about the same length, so no short word is left alone
+ * on the last line. Text written without spaces is returned as it is, for the text engine to wrap.
+ */
+export function evenLines(text: string, lines: number): string {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (lines < 2 || words.length < 2) return text;
+  let low = Math.max(...words.map((w) => w.length));
+  let high = words.join(" ").length;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (fillRows(words, mid).length <= lines) high = mid;
+    else low = mid + 1;
+  }
+  return fillRows(words, low).map((row) => row.join(" ")).join("\n");
+}
+
+const MOST_TRIES = 3;
+
+/** White words on a dark rounded plate, just as big as the words need. Long captions are split into even lines. */
 export async function captionPlate(text: string, size: number, wrap: number): Promise<{ png: Buffer; width: number; height: number }> {
-  const words = await sharp({ text: { text: `<span foreground="#ffffff">${escape(text.slice(0, 220))}</span>`, font: `sans bold ${size}`, width: wrap, align: "centre", rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
+  const draw = (t: string, width?: number) =>
+    sharp({ text: { text: `<span foreground="#ffffff">${escape(t)}</span>`, font: `sans bold ${size}`, ...(width ? { width } : {}), align: "centre", rgba: true, dpi: 72 } })
+      .png().toBuffer({ resolveWithObject: true });
+  const clipped = text.slice(0, 220);
+  const oneLine = await draw(clipped);
+  let words = oneLine;
+  if (oneLine.info.width > wrap) {
+    // If a split line is still too wide the text engine wraps it again, so try one more line until it fits.
+    for (let lines = Math.ceil(oneLine.info.width / wrap), tries = 0; tries < MOST_TRIES; lines++, tries++) {
+      words = await draw(evenLines(clipped, lines), wrap);
+      if (words.info.height <= oneLine.info.height * (lines + 0.5)) break;
+    }
+  }
   const [width, height] = [words.info.width + size * 1.4, words.info.height + size].map(Math.round) as [number, number];
   const plate = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="${size * 0.5}" fill="#0b1220" fill-opacity="0.72"/></svg>`);
   const png = await sharp(plate).composite([{ input: words.data, left: Math.round((width - words.info.width) / 2), top: Math.round((height - words.info.height) / 2) }]).png().toBuffer();

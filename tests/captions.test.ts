@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { findModel, creditsToReserve } from "@/lib/models";
 import { findTool } from "@/lib/tools";
 import { burnCaptions, captionLines, speechTrack, wordsFromScribe, type Word } from "@/server/captions";
+import { captionPlate, evenLines } from "@/server/cut";
 
 const said = (text: string, start: number, end = start + 0.3): Word => ({ text, start, end });
 
@@ -56,6 +57,39 @@ describe("caption lines", () => {
   test("nothing said means no captions", () => {
     expect(captionLines([], 5)).toEqual([]);
     expect(captionLines([said("  ", 0)], 5)).toEqual([]);
+  });
+});
+
+describe("splitting a caption into even lines", () => {
+  test("no short word is left alone on the second line", () => {
+    expect(evenLines("Each line should appear as it is", 2)).toBe("Each line should\nappear as it is");
+  });
+
+  test("three lines come out about the same length, with every word kept in order", () => {
+    const text = "The quick brown fox jumps over the lazy dog while the farmer watches from the gate";
+    const rows = evenLines(text, 3).split("\n");
+    expect(rows).toHaveLength(3);
+    expect(rows.join(" ")).toBe(text);
+    const lengths = rows.map((r) => r.length);
+    expect(Math.max(...lengths) - Math.min(...lengths)).toBeLessThanOrEqual(10);
+  });
+
+  test("one line, one word, or text without spaces is left alone", () => {
+    expect(evenLines("Hello there", 1)).toBe("Hello there");
+    expect(evenLines("Supercalifragilistic", 2)).toBe("Supercalifragilistic");
+    expect(evenLines("今日はいい天気ですね", 2)).toBe("今日はいい天気ですね");
+  });
+
+  test("extra spaces do not make empty lines", () => {
+    expect(evenLines("  Each   line should appear as it   is ", 2)).toBe("Each line should\nappear as it is");
+  });
+
+  test("a caption that does not fit is drawn as two lines of about half the width", async () => {
+    const text = "Each line should appear as it is";
+    const wide = await captionPlate(text, 38, 10_000);
+    const split = await captionPlate(text, 38, Math.round(wide.width * 0.9));
+    expect(split.height).toBeGreaterThan(wide.height * 1.5);
+    expect(split.width).toBeLessThan(wide.width * 0.7);
   });
 });
 
