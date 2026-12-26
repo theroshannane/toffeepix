@@ -204,10 +204,10 @@ export const VIDEO_PAGES: LandingPage[] = [
   {
     slug: "motion-control-ai",
     category: "video",
-    title: "Motion Control AI: Copy a Movement",
-    description: "Film a movement once, then give it to the person in any picture. Motion control AI with DreamActor v2 or Kling v3 motion control, priced by the second.",
-    h1: "Motion control AI: copy a movement onto a picture",
-    answer: "Motion control AI takes the movement from one video and gives it to the person in a picture. In ToffeePix, open Copy a movement, choose the picture, choose a clip of up to 30 seconds, and pick Quick or Closer match. The price follows the clip's length: {credits:motion-lite:5} credits for 5 seconds on Quick.",
+    title: "Motion Control AI: Motion Transfer to a Photo",
+    description: "AI motion transfer: film a movement once, then give it to the person in any picture. With DreamActor v2 or Kling v3 motion control, priced by the second.",
+    h1: "Motion control AI: transfer a movement from a video to a picture",
+    answer: "Motion control AI, also called AI motion transfer, takes the movement from one video and gives it to the person in a picture. In ToffeePix, open Copy a movement, choose the picture, choose a clip of up to 30 seconds, and pick Quick or Closer match. The price follows the clip's length: {credits:motion-lite:5} credits for 5 seconds on Quick.",
     cta: { href: "/motion", label: "Copy a movement" },
     models: ["motion-lite", "motion-best"],
     steps: [
@@ -222,6 +222,13 @@ export const VIDEO_PAGES: LandingPage[] = [
         paragraphs: [
           "A motion control model splits the job in two. The movement comes from a video: a walk, a wave, a dance. The look comes from a picture: the face, the clothes, the style. The result is a new video of the person in your picture moving the way the person in the video did.",
           "That means you can film yourself once on a phone and give the same movement to anyone you have drawn, including a character you made in ToffeePix. The movement clip stays in your library, so you can use it again.",
+        ],
+      },
+      {
+        heading: "Motion transfer or motion control: is there a difference?",
+        paragraphs: [
+          "For this job, both names mean the same thing. Motion transfer describes the result: the movement is transferred from a video to a picture. Motion control is the name Kling gives its own model for it. ToffeePix calls the tool Copy a movement, because that is what you do with it.",
+          "Elsewhere, motion control can also mean steering the camera, which is a different job. For that, open the video studio and say in your own words how the camera should move.",
         ],
       },
       {
@@ -251,6 +258,8 @@ export const VIDEO_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
+      { q: "What is AI motion transfer?", a: "AI motion transfer takes the movement from a video and gives it to a person in a picture, so the person in the picture moves the same way. The face, clothes and style come from the picture. In ToffeePix the tool is called Copy a movement." },
+      { q: "How do I transfer motion from a video to a photo?", a: "Open Copy a movement, choose the photo, then choose a video of the movement, up to 30 seconds long. Pick Quick or Closer match, confirm you have the right to use both, check the price and press Make the video." },
       { q: "Is there a free motion control AI?", a: "ToffeePix gives every new account {free} credits once, with no card. A 3 second movement on Quick costs {credits:motion-lite:3} credits, so a short test is covered. Longer clips need a plan or a credit pack." },
       { q: "What is a motion control AI video generator?", a: "It makes a new video by copying the movement from one clip onto the person in a picture. In ToffeePix this is Copy a movement, which uses DreamActor v2 or Kling v3 motion control." },
       { q: "How long can the movement clip be?", a: "Up to 30 seconds in ToffeePix. The price is worked out from the clip's length, so a shorter clip costs less." },
